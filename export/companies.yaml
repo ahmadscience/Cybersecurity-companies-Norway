@@ -1,4 +1,4 @@
-generated: "2026-11-02"
+generated: "2026-12-14"
 last_verified: "2026-11-02"
 count: 88
 license: CC BY 4.0
@@ -6,11 +6,13 @@ attribution: Started in 2023 by Ahmad Abdur Rehman (https://ahmad.science/, http
 source_repository: https://github.com/ahmadscience/Cybersecurity-companies-Norway
 methodology: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md
 notes:
-  - security_staff is null when no in-house count has been established; null does not mean zero.
+  - For information only. Coverage may be incomplete and details may be inaccurate or out of date. Listing and order imply no endorsement or quality rating. The project provides no warranty. To the extent permitted by law, maintainers and contributors accept no liability for losses arising from use of this directory.
+  - Suggest a correction at https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=update-company.yml
+  - Missing security_staff means unknown. Exclude crowd-platform figures from employee counts.
   - "whenever security_staff is set, security_staff_basis says what kind of claim it is: company-site (published by the company), attestation (vouched for first-hand), estimate (the maintainer's guarded estimate, the weakest basis) or crowd-platform (a researcher pool, not staff)."
   - "security_staff is never taken from Enhetsregisteret: brreg_employees is a whole-entity headcount and cannot be split into security and non-security staff."
   - "delivery says whether the Norwegian work is done by the company's own staff, mixed, or resold to a partner network; null or unknown means it was not established."
-  - capabilities are the tags the company itself publishes, and specialty is a plain-language summary.
+  - capabilities summarise services described in the sources, and specialty is a plain-language summary.
   - office_in_norway is false only when no Norwegian entity was found, not when staff are absent.
   - brreg_* fields come from Enhetsregisteret, the Norwegian register of legal entities.
 companies:
@@ -138,341 +140,6 @@ companies:
         type: attestation
         checked: "2026-10-13"
         note: In-house security staff of 4 attested by Michael Markevich, founder and CEO (declared conflict of interest).
-  - id: mnemonic
-    name: Mnemonic
-    legal_name: MNEMONIC AS
-    website: https://www.mnemonic.no
-    category: norwegian
-    org_nr: "982089549"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 391
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 391
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.mnemonic.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Independent Norwegian security house: offensive testing, 24/7 MDR and threat intelligence."
-    capabilities:
-      - penetration-testing
-      - red-teaming
-      - vulnerability-assessment
-      - soc
-      - incident-response
-      - threat-intelligence
-      - threat-hunting
-      - malware-analysis
-      - digital-forensics
-      - vciso
-      - security-architecture
-      - ot-ics-security
-      - security-training
-    founded: "2000-05-05"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/982089549
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.mnemonic.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: netsecurity
-    name: Netsecurity
-    legal_name: NETSECURITY AS
-    website: https://www.netsecurity.no
-    category: norwegian
-    org_nr: "993856886"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 172
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    employees_total: 170
-    employees_source: https://www.netsecurity.no/om-oss
-    employees_note: "stated as \"170+ ansatte\" across 7 offices"
-    employees_as_of: "2026-09-22"
-    brreg_employees: 172
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.netsecurity.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: Norwegian security house with one of the largest SOCs in the Nordics and its own red team.
-    capabilities:
-      - soc
-      - incident-response
-      - red-teaming
-      - penetration-testing
-      - threat-intelligence
-      - threat-hunting
-      - vulnerability-assessment
-      - digital-forensics
-      - vciso
-    certifications:
-      - ISO 27001
-      - NSM-approved incident response
-    founded: "2009-02-24"
-    former_names:
-      - 1-NET SECURITY AS
-    notes: "Registry history: 1-NET SECURITY AS -> NETSECURITY AS."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/993856886
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.netsecurity.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: defendable
-    name: Defendable
-    legal_name: DEFENDABLE AS
-    website: https://www.defendable.no
-    category: norwegian
-    org_nr: "925880140"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 95
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    employees_total: 100
-    employees_source: https://www.defendable.no/about
-    employees_note: "stated as \"around 100 people across Norway\""
-    employees_as_of: "2026-09-22"
-    brreg_employees: 95
-    brreg_employees_as_of: "2026-08-11"
-    delivery: in-house
-    delivery_source: https://www.defendable.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: Norwegian MDR and incident response house, spun out of BDO Cybersecurity.
-    capabilities:
-      - soc
-      - incident-response
-      - threat-intelligence
-      - vulnerability-assessment
-      - digital-forensics
-      - tabletop-exercises
-      - security-training
-      - vciso
-    certifications:
-      - ISO 27001
-    founded: "2020-09-29"
-    former_names:
-      - BESEC AS
-    notes: "Registry history: BESEC AS -> DEFENDABLE AS. The company was spun out of BDO Cybersecurity and launched as an independent company in 2021."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925880140
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.defendable.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: telenor-cyberdefence
-    name: Telenor Cyberdefence
-    legal_name: TELENOR CYBERDEFENCE AS
-    website: https://www.telenorcyberdefence.com
-    category: norwegian
-    org_nr: "932975424"
-    office_in_norway: true
-    office_cities:
-      - Fornebu
-    security_staff: 88
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 88
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.telenorcyberdefence.com
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Telenor's security company: 24/7 SOC, incident response, testing and threat intelligence."
-    capabilities:
-      - soc
-      - incident-response
-      - threat-intelligence
-      - penetration-testing
-      - red-teaming
-      - vulnerability-assessment
-      - ot-ics-security
-      - tabletop-exercises
-    founded: "2024-01-01"
-    former_names:
-      - NFH 240157 AS
-      - TELENOR CYBERDEFENSE AS
-    notes: "Listed as \"Watchcom (now Telenor Cyberdefence)\". Telenor acquired Watchcom, and this entity carries the rename history TELENOR CYBERDEFENSE AS -> TELENOR CYBERDEFENCE AS."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/932975424
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.telenorcyberdefence.com
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: promon
-    name: Promon
-    legal_name: PROMON AS
-    website: https://www.promon.no
-    category: norwegian
-    org_nr: "989480138"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 75
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 75
-    brreg_employees_as_of: "2026-08-12"
-    delivery: in-house
-    delivery_source: https://www.promon.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Application hardening and mobile security house: app shielding, code review and testing."
-    capabilities:
-      - application-security
-      - mobile-security
-      - code-review
-      - penetration-testing
-      - security-architecture
-    founded: "2006-01-11"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/989480138
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.promon.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: sicra
-    name: Sicra
-    legal_name: SICRA AS
-    website: https://sicra.no
-    category: norwegian
-    org_nr: "932538067"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 54
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 54
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://sicra.no
-    specialty: Norwegian IT operations house with a SOC service for monitoring and response.
-    capabilities:
-      - soc
-      - incident-response
-      - cloud-security
-      - network-security
-      - compliance
-    founded: "2023-11-07"
-    former_names:
-      - WR START UP 540 AS
-      - SICRA 2 AS
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://sicra.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/932538067
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
   - id: ey-norge
     name: EY Norge
     legal_name: ERNST & YOUNG AS
@@ -527,991 +194,6 @@ companies:
         type: estimate
         checked: "2026-11-02"
         note: Estimated by the list maintainer (Ahmad Abdur Rehman) from market knowledge. EY publishes no security staff count, so this is a guarded estimate, labelled as one everywhere it appears.
-  - id: nlogic
-    name: nLogic
-    legal_name: NLOGIC AS
-    website: https://www.nlogic.no
-    category: norwegian
-    org_nr: "821678102"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 49
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 49
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.nlogic.no
-    specialty: Norwegian cloud and security provider with 24/7 monitoring and incident response.
-    capabilities:
-      - soc
-      - incident-response
-      - cloud-security
-      - network-security
-      - backup-recovery
-      - compliance
-    founded: "2018-09-25"
-    former_names:
-      - NLOGIC II AS
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.nlogic.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/821678102
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: orange-cyberdefense
-    name: Orange Cyberdefense
-    legal_name: ORANGE CYBERDEFENSE NORWAY AS
-    website: https://www.orangecyberdefense.com/no
-    category: nordic
-    org_nr: "981548280"
-    office_in_norway: true
-    office_cities:
-      - Lysaker
-    security_staff: 43
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 43
-    brreg_employees_as_of: "2026-06-13"
-    delivery: in-house
-    delivery_source: https://www.orangecyberdefense.com/no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: European security provider with a Norwegian SOC, incident response and pentest team.
-    capabilities:
-      - soc
-      - incident-response
-      - penetration-testing
-      - red-teaming
-      - vulnerability-assessment
-      - threat-intelligence
-      - digital-forensics
-      - vciso
-    certifications:
-      - ISO 27001
-    founded: "2000-02-01"
-    former_names:
-      - GATEWAY SECURITY AS
-      - SECURELINK NORWAY AS
-    notes: "Registry history: SECURELINK NORWAY AS -> GATEWAY SECURITY AS -> ORANGE CYBERDEFENSE NORWAY AS."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/981548280
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.orangecyberdefense.com/no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: gritera
-    name: Gritera Security
-    legal_name: GRITERA SECURITY AS
-    website: https://gritera.com/
-    category: norwegian
-    org_nr: "832332402"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 31
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "In-house security staff: 31 or more. Guarded estimate by the list maintainer, not published by the company: the headcount this entity filed with Enhetsregisteret, whose registered purpose is information security services only, so the whole payroll is security work."
-    brreg_employees: 31
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://gritera.com/en/about-us/
-    delivery_note: The company describes its own advisers as the ones doing the work, and names them on the service pages.
-    specialty: "Information security advisory house: security governance and GRC, identity and access management, technical security, and crisis management."
-    capabilities:
-      - risk-management
-      - compliance
-      - nis2-dora
-      - identity-access-management
-      - security-architecture
-      - crisis-management
-    founded: "2023-10-04"
-    notes: Part of the Gritera group, alongside Gritera Advisory, Analytics and Quality; this is the entity that sells the security work, which is what makes its registry headcount usable as a guarded estimate.
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://gritera.com/en/services/information-security/
-        type: company-site
-        checked: "2026-09-22"
-        note: Publishes service lines for governance, risk and compliance with ISO 27001, DORA and NIS2, identity and access management with Zero Trust models, technical security, and crisis management with ISO 22301
-      - url: https://gritera.com/en/about-us/
-        type: company-site
-        checked: "2026-09-22"
-        note: "Describes Gritera Security as the group's information security practice"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/832332402
-        type: registry
-        checked: "2026-09-22"
-        note: "Registered purpose: services related to information security, including IT governance and cyber security"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 31 or more. Guarded estimate by the list maintainer; not published by the company."
-  - id: ivolv
-    name: Ivolv
-    legal_name: IVOLV AS
-    website: https://ivolv.no
-    category: norwegian
-    org_nr: "927371022"
-    office_in_norway: true
-    office_cities:
-      - Stavanger
-    security_staff: 24
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 24
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://ivolv.no
-    specialty: "Rogaland IT and cyber security house: managed security services and advisory."
-    capabilities:
-      - soc
-      - incident-response
-      - cloud-security
-      - network-security
-      - compliance
-      - penetration-testing
-    founded: "2021-06-14"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://ivolv.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/927371022
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: triple-s
-    name: Triple-S
-    legal_name: TRIPLE-S AS
-    website: https://www.triple-s.no
-    category: norwegian
-    org_nr: "958971184"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 23
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 23
-    brreg_employees_as_of: "2026-05-12"
-    delivery: in-house
-    delivery_source: https://www.triple-s.no
-    specialty: Small specialist house for industrial control system and OT security.
-    capabilities:
-      - ot-ics-security
-      - network-security
-      - risk-management
-      - security-architecture
-      - vulnerability-assessment
-    founded: "1990-11-02"
-    former_names:
-      - TRIPLE-S AS INDUSTRY AUTOMATION
-      - TRIPLE-S AS
-      - GOODTECH PRODUCTS AS
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.triple-s.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/958971184
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: agenda-risk
-    name: Agenda Risk
-    legal_name: AGENDA RISK AS
-    website: https://www.agendarisk.no
-    category: norwegian
-    org_nr: "925206636"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 18
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 18
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.agendarisk.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Risk and security advisory: management systems, audits, forensics and compliance."
-    capabilities:
-      - risk-management
-      - compliance
-      - security-audit
-      - digital-forensics
-      - privacy-gdpr
-      - nis2-dora
-      - vciso
-    founded: "2020-06-05"
-    former_names:
-      - THAYSEN CONSULTING AS
-    notes: "Registry history: THAYSEN CONSULTING AS -> AGENDA RISK AS."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925206636
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.agendarisk.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: river-security
-    name: River Security
-    legal_name: RIVER SECURITY AS
-    website: https://riversecurity.eu
-    category: norwegian
-    org_nr: "925178810"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 17
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 17
-    brreg_employees_as_of: "2026-07-15"
-    delivery: in-house
-    delivery_source: https://riversecurity.eu
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Offensive security boutique: penetration testing, red teaming and OT testing for industry."
-    capabilities:
-      - penetration-testing
-      - red-teaming
-      - ot-ics-security
-      - application-security
-      - vulnerability-assessment
-      - security-architecture
-    certifications:
-      - ISO 27001
-    founded: "2020-06-05"
-    notes: The in-house security staff figure is an estimate by the list author and is not published on the company site; the registry headcount for the Norwegian entity is 17, and the entity does security work only.
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925178810
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://riversecurity.eu
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 17 or more. Estimated by the list maintainer, not published by the company."
-  - id: norma-cyber
-    name: NORMA Cyber
-    legal_name: NORDIC MARITIME CYBER RESILIENCE CENTRE AS
-    website: https://www.normacyber.no
-    category: norwegian
-    org_nr: "925216739"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 15
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 15
-    brreg_employees_as_of: "2026-08-11"
-    delivery: in-house
-    delivery_source: https://www.normacyber.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: Maritime cyber resilience centre for the Norwegian shipping industry.
-    capabilities:
-      - soc
-      - incident-response
-      - threat-intelligence
-      - penetration-testing
-      - tabletop-exercises
-      - security-training
-      - ot-ics-security
-      - compliance
-    founded: "2020-06-10"
-    former_names:
-      - ATHOMSTART INVEST 495 AS
-      - NORWEGIAN MARITIME CYBER RESILIENCE CENTRE AS
-    notes: Trading as NORMA Cyber; the registry entity is NORDIC MARITIME CYBER RESILIENCE CENTRE AS (formerly NORWEGIAN MARITIME CYBER RESILIENCE CENTRE AS).
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925216739
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.normacyber.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: semaphore
-    name: Semaphore
-    legal_name: SEMAPHORE CONSULTING PARTNERS AS
-    website: https://www.semaphore.no
-    category: norwegian
-    org_nr: "989925970"
-    office_in_norway: true
-    office_cities:
-      - Stabekk
-    security_staff: 14
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    employees_total: 20
-    employees_source: https://www.semaphore.no
-    employees_note: stated as just under 20 employees
-    employees_as_of: "2026-09-22"
-    brreg_employees: 14
-    brreg_employees_as_of: "2026-08-11"
-    delivery: in-house
-    delivery_source: https://www.semaphore.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Boutique testing house: penetration testing, red teaming and security assessments."
-    capabilities:
-      - penetration-testing
-      - red-teaming
-      - vulnerability-assessment
-      - security-audit
-      - social-engineering
-      - security-training
-    certifications:
-      - ISO/IEC 27001
-    founded: "2006-05-05"
-    former_names:
-      - SCIO AS
-    notes: Registry entity SEMAPHORE CONSULTING PARTNERS AS, Stabekk, whose former name was SCIO AS. A separate SEMAPHORE AS (org.nr 924505214, Oslo) also exists. Which one delivers the security testing in the list should be confirmed.
-    verification: partial
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/989925970
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.semaphore.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: secure-practice
-    name: Secure Practice
-    legal_name: SECURE PRACTICE AS
-    website: https://securepractice.no
-    category: norwegian
-    org_nr: "919420197"
-    office_in_norway: true
-    office_cities:
-      - Trondheim
-    security_staff: 14
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 14
-    brreg_employees_as_of: "2026-08-11"
-    delivery: in-house
-    delivery_source: https://securepractice.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Human risk and security culture: phishing simulation, awareness training and measuring."
-    capabilities:
-      - awareness-training
-      - security-training
-      - risk-management
-      - threat-intelligence
-      - compliance
-    founded: "2017-08-01"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/919420197
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://securepractice.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: bsure
-    name: Bsure
-    legal_name: BSURE AS
-    website: https://www.bsure.io/
-    category: norwegian
-    org_nr: "929419766"
-    office_in_norway: true
-    office_cities:
-      - Asker
-    security_staff: 13
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "In-house security staff: 13 or more. Guarded estimate by the list maintainer, not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work."
-    brreg_employees: 13
-    brreg_employees_as_of: "2026-05-11"
-    delivery: in-house
-    delivery_source: https://www.bsure.io/about-us
-    delivery_note: "The company builds and operates its own platform from Norway and defines its delivery as the platform itself, run read-only inside the customer's own subscription."
-    specialty: "Identity visibility for Microsoft Entra ID and Microsoft 365: every identity, what it can reach, and who is answerable for it."
-    capabilities:
-      - identity-access-management
-      - compliance
-    founded: "2022-05-03"
-    notes: "A Norwegian platform company rather than a consultancy: the delivery is software the customer runs, not consultants on site, and it is listed because identity visibility is the whole product rather than a feature of something else. Its own team builds, sells and supports it, and the entity is a security-only business, which is what makes the guarded estimate applicable."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.bsure.io/
-        type: company-site
-        checked: "2026-09-22"
-        note: Publishes identity visibility and risk scoring for Microsoft Entra ID, including access reach, compliance risk and unused licences
-      - url: https://www.bsure.io/about-us
-        type: company-site
-        checked: "2026-09-22"
-        note: "Founded in Norway in 2022; the platform runs in the customer's own subscription"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/929419766
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 13 or more. Guarded estimate by the list maintainer; not published by the company."
-  - id: fencenordic
-    name: Fencenordic
-    legal_name: FENCE AS
-    website: https://fence.no
-    category: norwegian
-    org_nr: "934279220"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 11
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 11
-    brreg_employees_as_of: "2026-07-15"
-    delivery: in-house
-    delivery_source: https://fence.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: "Norwegian MDR provider: 24/7 monitoring, incident response and managed detection."
-    capabilities:
-      - soc
-      - incident-response
-      - penetration-testing
-      - red-teaming
-      - vulnerability-management
-      - threat-intelligence
-      - endpoint-security
-      - security-training
-    certifications:
-      - NSM-approved incident response team
-    founded: "2024-09-23"
-    former_names:
-      - FENCE DRIFT AS
-    notes: "Listed as \"Fencenordic\"; the company now operates as Fence and this entity is the Norwegian legal entity (formerly FENCE DRIFT AS)."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/934279220
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://fence.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: o3c
-    name: O3C
-    legal_name: O3 CYBER AS
-    website: https://www.o3c.no/
-    category: norwegian
-    org_nr: "929553160"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 11
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "In-house security staff: 11 or more. Guarded estimate by the list maintainer, not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work."
-    brreg_employees: 11
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.o3c.no/
-    delivery_note: A boutique consultancy that describes advising, assessing and operating alongside its clients, which means its own consultants do the work.
-    specialty: Boutique consultancy for cloud, platform and AI security, working with Nordic enterprises and scale-ups.
-    capabilities:
-      - cloud-security
-      - container-security
-      - security-architecture
-      - ai-security
-      - application-security
-      - secure-development
-      - security-audit
-      - security-training
-    founded: "2022-06-30"
-    notes: O3 CYBER AS is the operating company; O3C TOPCO AS (org.nr 938170894) is the holding entity.
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.o3c.no/
-        type: company-site
-        checked: "2026-09-22"
-        note: Describes the practice as cloud, platform and AI security for Nordic enterprises and scale-ups, with platform security design, managed cloud security and work alongside client teams
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 11 or more. Guarded estimate by the list maintainer; not published by the company."
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/929553160
-        type: registry
-        checked: "2026-09-22"
-  - id: shift-security
-    name: Shift Security
-    legal_name: SHIFT SECURITY AS
-    website: https://shiftsecurity.no
-    category: norwegian
-    org_nr: "933831922"
-    office_in_norway: true
-    office_cities:
-      - Sætre
-    security_staff: 10
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 10
-    brreg_employees_as_of: "2026-08-12"
-    delivery: in-house
-    delivery_source: https://shiftsecurity.no
-    specialty: "Zero Trust and secure networking specialist: microsegmentation, SASE and managed security."
-    capabilities:
-      - network-security
-      - security-architecture
-      - cloud-security
-      - soc
-      - identity-access-management
-    founded: "2024-06-06"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://shiftsecurity.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/933831922
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: indykite
-    name: IndyKite
-    legal_name: INDYKITE NORWAY AS
-    website: https://www.indykite.com/
-    category: international
-    org_nr: "926277340"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 9
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "In-house security staff: 9 or more. Guarded estimate by the list maintainer, not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work."
-    brreg_employees: 9
-    brreg_employees_as_of: "2026-03-11"
-    delivery: in-house
-    delivery_source: https://www.indykite.com/
-    delivery_note: "The platform and its engineering are the company's own; the Norwegian entity is the group's development and delivery company."
-    specialty: Identity and authorisation platform that controls what people, services and AI agents are allowed to reach at runtime.
-    capabilities:
-      - identity-access-management
-      - ai-security
-    founded: "2020-12-09"
-    notes: "A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned. Identity and authorisation is the whole product, so the entity's registry headcount is usable as a guarded estimate."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.indykite.com/
-        type: company-site
-        checked: "2026-09-22"
-        note: Publishes a runtime control layer for AI agents and enterprise identity and authorisation, with context and policy decisions applied at request time
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/926277340
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 9 or more. Guarded estimate by the list maintainer; not published by the company."
-  - id: junglemap
-    name: Junglemap
-    legal_name: JUNGLEMAP AS
-    website: https://www.junglemap.no/
-    category: nordic
-    org_nr: "984590423"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 9
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "In-house security staff: 9 or more. Guarded estimate by the list maintainer, not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work."
-    brreg_employees: 9
-    brreg_employees_as_of: "2026-07-15"
-    delivery: in-house
-    delivery_source: https://www.junglemap.no/
-    delivery_note: "The Norwegian company delivers its own awareness courses and runs the platform it sells; the group's Swedish parent does not deliver the Norwegian work."
-    specialty: "Security awareness house: short recurring courses on cyber security, privacy, NIS2 and secure coding, with phishing simulations."
-    capabilities:
-      - awareness-training
-      - security-training
-      - privacy-gdpr
-      - nis2-dora
-    founded: "2002-05-10"
-    former_names:
-      - JUNGLEMAP AS
-      - NKI JUNGLEMAP AS
-    notes: "Awareness training is the whole business, so the Norwegian entity's registry headcount is usable as a guarded estimate. The brand belongs to the Swedish group Junglemap AB; this row is the Norwegian company that sells and supports it here, and it is grouped as nordic for that reason."
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.junglemap.no/
-        type: company-site
-        checked: "2026-09-22"
-        note: Publishes courses in cyber security, privacy and GDPR, the NIS2 directive, secure coding with OWASP, and phishing simulations on its platform
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/984590423
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 9 or more. Guarded estimate by the list maintainer; not published by the company."
-  - id: secure-nok
-    name: Secure-NOK
-    legal_name: SECURE-NOK AS
-    website: https://www.securenok.com
-    category: norwegian
-    org_nr: "924577002"
-    office_in_norway: true
-    office_cities:
-      - Sandnes
-    security_staff: 8
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 8
-    brreg_employees_as_of: "2026-03-11"
-    delivery: in-house
-    delivery_source: https://www.securenok.com
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: OT security monitoring for offshore and industrial environments.
-    capabilities:
-      - ot-ics-security
-      - soc
-      - incident-response
-      - vulnerability-assessment
-      - network-security
-    founded: "2020-01-14"
-    notes: "Trading as Secure-NOK. Two related entities exist: SECURE-NOK AS (org.nr 924577002, this row) and SECURE-NOK TECHNOLOGY AS (org.nr 996501965, formerly named SECURE-NOK AS). Both are registered in Sandnes; the split between them should be confirmed."
-    verification: partial
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/924577002
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.securenok.com
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: fm-cybersecurity
-    name: FM Cyber Security
-    legal_name: FM CYBERSECURITY AS
-    website: https://fmcybersecurity.com
-    category: norwegian
-    org_nr: "934418840"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 7
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 7
-    brreg_employees_as_of: "2026-02-12"
-    delivery: in-house
-    delivery_source: https://fmcybersecurity.com
-    specialty: Small Oslo MSSP delivering vendor-backed managed detection and response.
-    capabilities:
-      - soc
-      - incident-response
-      - threat-intelligence
-      - vulnerability-management
-      - identity-access-management
-    founded: "2024-10-27"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://fmcybersecurity.com
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/934418840
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: xlent-cyber-security
-    name: Xlent Cyber Security
-    legal_name: XLENT CYBER SECURITY AS
-    website: https://www.xlent.no
-    category: nordic
-    org_nr: "931938142"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 6
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    employees_total: 550
-    employees_source: https://www.xlent.no
-    employees_note: "group-wide: 550 employees in Norway and Sweden"
-    employees_as_of: "2026-09-22"
-    brreg_employees: 6
-    brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.xlent.no
-    specialty: "Norwegian arm of the Xlent group: security advisory and consultants on assignment."
-    capabilities:
-      - security-audit
-      - cloud-security
-      - compliance
-      - security-architecture
-      - identity-access-management
-    founded: "2023-06-21"
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://www.xlent.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/931938142
-        type: registry
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-  - id: binary-security
-    name: Binary Security
-    legal_name: BINARY SECURITY AS
-    website: https://www.binarysecurity.no
-    category: norwegian
-    org_nr: "933452212"
-    office_in_norway: true
-    office_cities:
-      - Oslo
-    security_staff: 5
-    security_staff_basis: estimate
-    security_staff_is_minimum: true
-    security_staff_scope: whole-company
-    security_staff_source: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-    security_staff_note: "Guarded estimate by the list maintainer (@ahmadscience) and not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work. It is the entity's headcount rather than a measured split, which is why it is an estimate and a floor."
-    brreg_employees: 5
-    brreg_employees_as_of: "2024-10-12"
-    delivery: in-house
-    delivery_source: https://www.binarysecurity.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
-    specialty: Small offensive house doing penetration testing, red teaming and cloud security reviews.
-    capabilities:
-      - penetration-testing
-      - red-teaming
-      - purple-teaming
-      - cloud-security
-      - application-security
-      - security-architecture
-    founded: "2024-04-16"
-    former_names:
-      - BINARY SECURITY B AS
-    notes: The in-house security staff figure is an estimate by the list author and is not published on the company site. The company is a small specialist boutique, so its registry headcount is a floor for security staff.
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://data.brreg.no/enhetsregisteret/api/enheter/933452212
-        type: registry
-        checked: "2026-09-22"
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.binarysecurity.no
-        type: company-site
-        checked: "2026-09-22"
-      - url: https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates
-        type: estimate
-        checked: "2026-09-22"
-        note: "In-house security staff: 5. Estimated by the list maintainer, not published by the company."
   - id: sopra-steria
     name: Sopra Steria
     legal_name: SOPRA STERIA AS
@@ -2090,6 +772,41 @@ companies:
       - url: https://www.tietoevry.com
         type: company-site
         checked: "2026-09-22"
+  - id: xlent-cyber-security
+    name: Xlent Cyber Security
+    legal_name: XLENT CYBER SECURITY AS
+    website: https://www.xlent.no
+    category: nordic
+    org_nr: "931938142"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    employees_total: 550
+    employees_source: https://www.xlent.no
+    employees_note: "group-wide: 550 employees in Norway and Sweden"
+    employees_as_of: "2026-09-22"
+    brreg_employees: 6
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.xlent.no
+    specialty: "Norwegian arm of the Xlent group: security advisory and consultants on assignment."
+    capabilities:
+      - security-audit
+      - cloud-security
+      - compliance
+      - security-architecture
+      - identity-access-management
+    founded: "2023-06-21"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.xlent.no
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/931938142
+        type: registry
+        checked: "2026-09-22"
   - id: iteam-braathe
     name: iTeam Braathe
     legal_name: ITEAM BRAATHE AS
@@ -2267,6 +984,54 @@ companies:
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/980893936
         type: registry
         checked: "2026-09-22"
+  - id: mnemonic
+    name: Mnemonic
+    legal_name: MNEMONIC AS
+    website: https://www.mnemonic.no
+    category: norwegian
+    org_nr: "982089549"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 391
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.mnemonic.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Independent Norwegian security house: offensive testing, 24/7 MDR and threat intelligence."
+    capabilities:
+      - penetration-testing
+      - red-teaming
+      - vulnerability-assessment
+      - soc
+      - incident-response
+      - threat-intelligence
+      - threat-hunting
+      - malware-analysis
+      - digital-forensics
+      - vciso
+      - security-architecture
+      - ot-ics-security
+      - security-training
+    founded: "2000-05-05"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/982089549
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.mnemonic.no
+        type: company-site
+        checked: "2026-09-22"
   - id: afry
     name: AFRY
     legal_name: AFRY NORWAY AS
@@ -2436,21 +1201,21 @@ companies:
   - id: accelerate-at-iver
     name: Accelerate at Iver
     legal_name: IVER ACCELERATE PREPARE AS
-    website: https://accelerate.iver.no
+    website: https://accelerate-iver.com/no/
     category: norwegian
     org_nr: "991319158"
     office_in_norway: true
     office_cities:
       - Oslo
     employees_total: 250
-    employees_source: https://accelerate.iver.no
-    employees_note: stated as 250 specialists
-    employees_as_of: "2026-09-22"
+    employees_source: https://accelerate-iver.com/no/
+    employees_note: 250 specialists across the Nordic consultancy. The registry figure covers one Norwegian entity.
+    employees_as_of: "2026-12-14"
     brreg_employees: 24
     brreg_employees_as_of: "2026-07-15"
     delivery: in-house
-    delivery_source: https://accelerate.iver.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    delivery_source: https://accelerate-iver.com/no/
+    delivery_note: Accelerate describes its Nordic specialists. Confirm the assigned team and any partners for each engagement.
     specialty: "Iver's Norwegian security and cloud unit, from Azure security to compliance and testing."
     capabilities:
       - cloud-security
@@ -2465,7 +1230,7 @@ companies:
       - AZTEK AS
       - AZTEK CLOUD PREPARE AS
     notes: "Listed in the 2025 edition as \"Aztek AS (now Accelerate at Iver)\". The registry rename history on this entity confirms AZTEK AS -> IVER ACCELERATE PREPARE AS."
-    verification: verified
+    verification: partial
     last_verified: "2026-09-22"
     verified_by: "@ahmadscience"
     sources:
@@ -2480,9 +1245,9 @@ companies:
         type: seed-list
         checked: "2026-09-22"
         note: original 2023 edition
-      - url: https://accelerate.iver.no
+      - url: https://accelerate-iver.com/no/
         type: company-site
-        checked: "2026-09-22"
+        checked: "2026-12-14"
   - id: miles
     name: Miles
     legal_name: MILES AS
@@ -2519,7 +1284,7 @@ companies:
   - id: itera
     name: Itera
     legal_name: ITERA NORGE AS
-    website: https://www.itera.no
+    website: https://www.itera.com/
     category: norwegian
     org_nr: "967948748"
     office_in_norway: true
@@ -2527,9 +1292,6 @@ companies:
       - Oslo
     brreg_employees: 231
     brreg_employees_as_of: "2026-09-14"
-    delivery: in-house
-    delivery_source: https://www.itera.no
-    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
     specialty: Norwegian consultancy with security testing, cloud security and architecture work.
     capabilities:
       - penetration-testing
@@ -2543,7 +1305,7 @@ companies:
       - NET WORKS AS
       - ITERA NETWORKS AS
     notes: "Registry history: NET WORKS AS -> ITERA NETWORKS AS -> ITERA NORGE AS."
-    verification: verified
+    verification: partial
     last_verified: "2026-09-22"
     verified_by: "@ahmadscience"
     sources:
@@ -2558,9 +1320,9 @@ companies:
         type: seed-list
         checked: "2026-09-22"
         note: original 2023 edition
-      - url: https://www.itera.no
+      - url: https://www.itera.com/
         type: company-site
-        checked: "2026-09-22"
+        checked: "2026-12-14"
   - id: norconsult-digital
     name: Norconsult Digital
     website: https://norconsultdigital.no
@@ -2587,6 +1349,60 @@ companies:
     verified_by: "@ahmadscience"
     sources:
       - url: https://norconsultdigital.no
+        type: company-site
+        checked: "2026-09-22"
+  - id: netsecurity
+    name: Netsecurity
+    legal_name: NETSECURITY AS
+    website: https://www.netsecurity.no
+    category: norwegian
+    org_nr: "993856886"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    employees_total: 170
+    employees_source: https://www.netsecurity.no/om-oss
+    employees_note: "stated as \"170+ ansatte\" across 7 offices"
+    employees_as_of: "2026-09-22"
+    brreg_employees: 172
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.netsecurity.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: Norwegian security house with one of the largest SOCs in the Nordics and its own red team.
+    capabilities:
+      - soc
+      - incident-response
+      - red-teaming
+      - penetration-testing
+      - threat-intelligence
+      - threat-hunting
+      - vulnerability-assessment
+      - digital-forensics
+      - vciso
+    certifications:
+      - ISO 27001
+      - NSM-approved incident response
+    founded: "2009-02-24"
+    former_names:
+      - 1-NET SECURITY AS
+    notes: "Registry history: 1-NET SECURITY AS -> NETSECURITY AS."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/993856886
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.netsecurity.no
         type: company-site
         checked: "2026-09-22"
   - id: ikomm
@@ -2740,6 +1556,58 @@ companies:
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/936273580
         type: registry
         checked: "2026-09-22"
+  - id: defendable
+    name: Defendable
+    legal_name: DEFENDABLE AS
+    website: https://www.defendable.no
+    category: norwegian
+    org_nr: "925880140"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    employees_total: 100
+    employees_source: https://www.defendable.no/about
+    employees_note: "stated as \"around 100 people across Norway\""
+    employees_as_of: "2026-09-22"
+    brreg_employees: 95
+    brreg_employees_as_of: "2026-08-11"
+    delivery: in-house
+    delivery_source: https://www.defendable.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: Norwegian MDR and incident response house, spun out of BDO Cybersecurity.
+    capabilities:
+      - soc
+      - incident-response
+      - threat-intelligence
+      - vulnerability-assessment
+      - digital-forensics
+      - tabletop-exercises
+      - security-training
+      - vciso
+    certifications:
+      - ISO 27001
+    founded: "2020-09-29"
+    former_names:
+      - BESEC AS
+    notes: "Registry history: BESEC AS -> DEFENDABLE AS. The company was spun out of BDO Cybersecurity and launched as an independent company in 2021."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925880140
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.defendable.no
+        type: company-site
+        checked: "2026-09-22"
   - id: move
     name: Move
     legal_name: MOVE AS
@@ -2824,6 +1692,53 @@ companies:
       - url: https://www.capraconsulting.no
         type: company-site
         checked: "2026-09-22"
+  - id: telenor-cyberdefence
+    name: Telenor Cyberdefence
+    legal_name: TELENOR CYBERDEFENCE AS
+    website: https://www.telenorcyberdefence.com
+    category: norwegian
+    org_nr: "932975424"
+    office_in_norway: true
+    office_cities:
+      - Fornebu
+    brreg_employees: 88
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.telenorcyberdefence.com
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Telenor's security company: 24/7 SOC, incident response, testing and threat intelligence."
+    capabilities:
+      - soc
+      - incident-response
+      - threat-intelligence
+      - penetration-testing
+      - red-teaming
+      - vulnerability-assessment
+      - ot-ics-security
+      - tabletop-exercises
+    founded: "2024-01-01"
+    former_names:
+      - NFH 240157 AS
+      - TELENOR CYBERDEFENSE AS
+    notes: "Listed as \"Watchcom (now Telenor Cyberdefence)\". Telenor acquired Watchcom, and this entity carries the rename history TELENOR CYBERDEFENSE AS -> TELENOR CYBERDEFENCE AS."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/932975424
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.telenorcyberdefence.com
+        type: company-site
+        checked: "2026-09-22"
   - id: proactima
     name: Proactima
     legal_name: PROACTIMA AS
@@ -2893,6 +1808,46 @@ companies:
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/980172015
         type: registry
         checked: "2026-09-22"
+  - id: promon
+    name: Promon
+    legal_name: PROMON AS
+    website: https://www.promon.no
+    category: norwegian
+    org_nr: "989480138"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 75
+    brreg_employees_as_of: "2026-08-12"
+    delivery: in-house
+    delivery_source: https://www.promon.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Application hardening and mobile security house: app shielding, code review and testing."
+    capabilities:
+      - application-security
+      - mobile-security
+      - code-review
+      - penetration-testing
+      - security-architecture
+    founded: "2006-01-11"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/989480138
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.promon.no
+        type: company-site
+        checked: "2026-09-22"
   - id: forvis-mazars
     name: Forvis Mazars
     legal_name: FORVIS MAZARS AS
@@ -2928,6 +1883,40 @@ companies:
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/979605994
         type: registry
         checked: "2026-09-22"
+  - id: sicra
+    name: Sicra
+    legal_name: SICRA AS
+    website: https://sicra.no
+    category: norwegian
+    org_nr: "932538067"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 54
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://sicra.no
+    specialty: Norwegian IT operations house with a SOC service for monitoring and response.
+    capabilities:
+      - soc
+      - incident-response
+      - cloud-security
+      - network-security
+      - compliance
+    founded: "2023-11-07"
+    former_names:
+      - WR START UP 540 AS
+      - SICRA 2 AS
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://sicra.no
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/932538067
+        type: registry
+        checked: "2026-09-22"
   - id: kyndryl-norge
     name: Kyndryl Norge
     legal_name: KYNDRYL NORWAY AS
@@ -2961,6 +1950,40 @@ companies:
         type: company-site
         checked: "2026-09-22"
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/926410350
+        type: registry
+        checked: "2026-09-22"
+  - id: nlogic
+    name: nLogic
+    legal_name: NLOGIC AS
+    website: https://www.nlogic.no
+    category: norwegian
+    org_nr: "821678102"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 49
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.nlogic.no
+    specialty: Norwegian cloud and security provider with 24/7 monitoring and incident response.
+    capabilities:
+      - soc
+      - incident-response
+      - cloud-security
+      - network-security
+      - backup-recovery
+      - compliance
+    founded: "2018-09-25"
+    former_names:
+      - NLOGIC II AS
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.nlogic.no
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/821678102
         type: registry
         checked: "2026-09-22"
   - id: blinq
@@ -3001,6 +2024,257 @@ companies:
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/915902170
         type: registry
         checked: "2026-09-22"
+  - id: orange-cyberdefense
+    name: Orange Cyberdefense
+    legal_name: ORANGE CYBERDEFENSE NORWAY AS
+    website: https://www.orangecyberdefense.com/no
+    category: nordic
+    org_nr: "981548280"
+    office_in_norway: true
+    office_cities:
+      - Lysaker
+    brreg_employees: 43
+    brreg_employees_as_of: "2026-06-13"
+    delivery: in-house
+    delivery_source: https://www.orangecyberdefense.com/no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: European security provider with a Norwegian SOC, incident response and pentest team.
+    capabilities:
+      - soc
+      - incident-response
+      - penetration-testing
+      - red-teaming
+      - vulnerability-assessment
+      - threat-intelligence
+      - digital-forensics
+      - vciso
+    certifications:
+      - ISO 27001
+    founded: "2000-02-01"
+    former_names:
+      - GATEWAY SECURITY AS
+      - SECURELINK NORWAY AS
+    notes: "Registry history: SECURELINK NORWAY AS -> GATEWAY SECURITY AS -> ORANGE CYBERDEFENSE NORWAY AS."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/981548280
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.orangecyberdefense.com/no
+        type: company-site
+        checked: "2026-09-22"
+  - id: gritera
+    name: Gritera Security
+    legal_name: GRITERA SECURITY AS
+    website: https://gritera.com/
+    category: norwegian
+    org_nr: "832332402"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 31
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://gritera.com/en/about-us/
+    delivery_note: The company describes its own advisers as the ones doing the work, and names them on the service pages.
+    specialty: "Information security advisory house: security governance and GRC, identity and access management, technical security, and crisis management."
+    capabilities:
+      - risk-management
+      - compliance
+      - nis2-dora
+      - identity-access-management
+      - security-architecture
+      - crisis-management
+    founded: "2023-10-04"
+    notes: Part of the Gritera group, alongside Gritera Advisory, Analytics and Quality; this is the entity that sells the security work.
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://gritera.com/en/services/information-security/
+        type: company-site
+        checked: "2026-09-22"
+        note: Publishes service lines for governance, risk and compliance with ISO 27001, DORA and NIS2, identity and access management with Zero Trust models, technical security, and crisis management with ISO 22301
+      - url: https://gritera.com/en/about-us/
+        type: company-site
+        checked: "2026-09-22"
+        note: "Describes Gritera Security as the group's information security practice"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/832332402
+        type: registry
+        checked: "2026-09-22"
+        note: "Registered purpose: services related to information security, including IT governance and cyber security"
+  - id: ivolv
+    name: Ivolv
+    legal_name: IVOLV AS
+    website: https://ivolv.no
+    category: norwegian
+    org_nr: "927371022"
+    office_in_norway: true
+    office_cities:
+      - Stavanger
+    brreg_employees: 24
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://ivolv.no
+    specialty: "Rogaland IT and cyber security house: managed security services and advisory."
+    capabilities:
+      - soc
+      - incident-response
+      - cloud-security
+      - network-security
+      - compliance
+      - penetration-testing
+    founded: "2021-06-14"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://ivolv.no
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/927371022
+        type: registry
+        checked: "2026-09-22"
+  - id: triple-s
+    name: Triple-S
+    legal_name: TRIPLE-S AS
+    website: https://www.triple-s.no
+    category: norwegian
+    org_nr: "958971184"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 23
+    brreg_employees_as_of: "2026-05-12"
+    delivery: in-house
+    delivery_source: https://www.triple-s.no
+    specialty: Small specialist house for industrial control system and OT security.
+    capabilities:
+      - ot-ics-security
+      - network-security
+      - risk-management
+      - security-architecture
+      - vulnerability-assessment
+    founded: "1990-11-02"
+    former_names:
+      - TRIPLE-S AS INDUSTRY AUTOMATION
+      - TRIPLE-S AS
+      - GOODTECH PRODUCTS AS
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.triple-s.no
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/958971184
+        type: registry
+        checked: "2026-09-22"
+  - id: semaphore
+    name: Semaphore
+    legal_name: SEMAPHORE CONSULTING PARTNERS AS
+    website: https://www.semaphore.no
+    category: norwegian
+    org_nr: "989925970"
+    office_in_norway: true
+    office_cities:
+      - Stabekk
+    employees_total: 20
+    employees_source: https://www.semaphore.no
+    employees_note: stated as just under 20 employees
+    employees_as_of: "2026-09-22"
+    brreg_employees: 14
+    brreg_employees_as_of: "2026-08-11"
+    delivery: in-house
+    delivery_source: https://www.semaphore.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Boutique testing house: penetration testing, red teaming and security assessments."
+    capabilities:
+      - penetration-testing
+      - red-teaming
+      - vulnerability-assessment
+      - security-audit
+      - social-engineering
+      - security-training
+    certifications:
+      - ISO/IEC 27001
+    founded: "2006-05-05"
+    former_names:
+      - SCIO AS
+    notes: Registry entity SEMAPHORE CONSULTING PARTNERS AS, Stabekk, whose former name was SCIO AS. A separate SEMAPHORE AS (org.nr 924505214, Oslo) also exists. Which one delivers the security testing in the list should be confirmed.
+    verification: partial
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/989925970
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.semaphore.no
+        type: company-site
+        checked: "2026-09-22"
+  - id: agenda-risk
+    name: Agenda Risk
+    legal_name: AGENDA RISK AS
+    website: https://www.agendarisk.no
+    category: norwegian
+    org_nr: "925206636"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 18
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.agendarisk.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Risk and security advisory: management systems, audits, forensics and compliance."
+    capabilities:
+      - risk-management
+      - compliance
+      - security-audit
+      - digital-forensics
+      - privacy-gdpr
+      - nis2-dora
+      - vciso
+    founded: "2020-06-05"
+    former_names:
+      - THAYSEN CONSULTING AS
+    notes: "Registry history: THAYSEN CONSULTING AS -> AGENDA RISK AS."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925206636
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.agendarisk.no
+        type: company-site
+        checked: "2026-09-22"
   - id: eprovider
     name: eProvider
     legal_name: EPROVIDER AS
@@ -3035,6 +2309,49 @@ companies:
         note: Publishes a SOC service operating 24/7, active security monitoring with immediate response, a cyber security platform and advanced email security
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/921809220
         type: registry
+        checked: "2026-09-22"
+  - id: river-security
+    name: River Security
+    legal_name: RIVER SECURITY AS
+    website: https://riversecurity.eu
+    category: norwegian
+    org_nr: "925178810"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 17
+    brreg_employees_as_of: "2026-07-15"
+    delivery: in-house
+    delivery_source: https://riversecurity.eu
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Offensive security boutique: penetration testing, red teaming and OT testing for industry."
+    capabilities:
+      - penetration-testing
+      - red-teaming
+      - ot-ics-security
+      - application-security
+      - vulnerability-assessment
+      - security-architecture
+    certifications:
+      - ISO 27001
+    founded: "2020-06-05"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925178810
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://riversecurity.eu
+        type: company-site
         checked: "2026-09-22"
   - id: knowit-secure
     name: Knowit Cybersecurity & Law
@@ -3081,6 +2398,426 @@ companies:
         checked: "2026-09-22"
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/913513657
         type: registry
+        checked: "2026-09-22"
+  - id: norma-cyber
+    name: NORMA Cyber
+    legal_name: NORDIC MARITIME CYBER RESILIENCE CENTRE AS
+    website: https://www.normacyber.no
+    category: norwegian
+    org_nr: "925216739"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 15
+    brreg_employees_as_of: "2026-08-11"
+    delivery: in-house
+    delivery_source: https://www.normacyber.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: Maritime cyber resilience centre for the Norwegian shipping industry.
+    capabilities:
+      - soc
+      - incident-response
+      - threat-intelligence
+      - penetration-testing
+      - tabletop-exercises
+      - security-training
+      - ot-ics-security
+      - compliance
+    founded: "2020-06-10"
+    former_names:
+      - ATHOMSTART INVEST 495 AS
+      - NORWEGIAN MARITIME CYBER RESILIENCE CENTRE AS
+    notes: Trading as NORMA Cyber; the registry entity is NORDIC MARITIME CYBER RESILIENCE CENTRE AS (formerly NORWEGIAN MARITIME CYBER RESILIENCE CENTRE AS).
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/925216739
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.normacyber.no
+        type: company-site
+        checked: "2026-09-22"
+  - id: secure-practice
+    name: Secure Practice
+    legal_name: SECURE PRACTICE AS
+    website: https://securepractice.no
+    category: norwegian
+    org_nr: "919420197"
+    office_in_norway: true
+    office_cities:
+      - Trondheim
+    brreg_employees: 14
+    brreg_employees_as_of: "2026-08-11"
+    delivery: in-house
+    delivery_source: https://securepractice.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Human risk and security culture: phishing simulation, awareness training and measuring."
+    capabilities:
+      - awareness-training
+      - security-training
+      - risk-management
+      - threat-intelligence
+      - compliance
+    founded: "2017-08-01"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/919420197
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://securepractice.no
+        type: company-site
+        checked: "2026-09-22"
+  - id: bsure
+    name: Bsure
+    legal_name: BSURE AS
+    website: https://www.bsure.io/
+    category: norwegian
+    org_nr: "929419766"
+    office_in_norway: true
+    office_cities:
+      - Asker
+    brreg_employees: 13
+    brreg_employees_as_of: "2026-05-11"
+    delivery: in-house
+    delivery_source: https://www.bsure.io/about-us
+    delivery_note: "The company builds and operates its own platform from Norway and defines its delivery as the platform itself, run read-only inside the customer's own subscription."
+    specialty: "Identity visibility for Microsoft Entra ID and Microsoft 365: every identity, what it can reach, and who is answerable for it."
+    capabilities:
+      - identity-access-management
+      - compliance
+    founded: "2022-05-03"
+    notes: "A Norwegian platform company rather than a consultancy: the delivery is software the customer runs, not consultants on site, and it is listed because identity visibility is the whole product rather than a feature of something else. Its own team builds, sells and supports it."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.bsure.io/
+        type: company-site
+        checked: "2026-09-22"
+        note: Publishes identity visibility and risk scoring for Microsoft Entra ID, including access reach, compliance risk and unused licences
+      - url: https://www.bsure.io/about-us
+        type: company-site
+        checked: "2026-09-22"
+        note: "Founded in Norway in 2022; the platform runs in the customer's own subscription"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/929419766
+        type: registry
+        checked: "2026-09-22"
+  - id: fencenordic
+    name: Fencenordic
+    legal_name: FENCE AS
+    website: https://fence.no
+    category: norwegian
+    org_nr: "934279220"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 11
+    brreg_employees_as_of: "2026-07-15"
+    delivery: in-house
+    delivery_source: https://fence.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: "Norwegian MDR provider: 24/7 monitoring, incident response and managed detection."
+    capabilities:
+      - soc
+      - incident-response
+      - penetration-testing
+      - red-teaming
+      - vulnerability-management
+      - threat-intelligence
+      - endpoint-security
+      - security-training
+    certifications:
+      - NSM-approved incident response team
+    founded: "2024-09-23"
+    former_names:
+      - FENCE DRIFT AS
+    notes: "Listed as \"Fencenordic\"; the company now operates as Fence and this entity is the Norwegian legal entity (formerly FENCE DRIFT AS)."
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/934279220
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://fence.no
+        type: company-site
+        checked: "2026-09-22"
+  - id: o3c
+    name: O3C
+    legal_name: O3 CYBER AS
+    website: https://www.o3c.no/
+    category: norwegian
+    org_nr: "929553160"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 11
+    brreg_employees_as_of: "2026-09-14"
+    delivery: in-house
+    delivery_source: https://www.o3c.no/
+    delivery_note: A boutique consultancy that describes advising, assessing and operating alongside its clients, which means its own consultants do the work.
+    specialty: Boutique consultancy for cloud, platform and AI security, working with Nordic enterprises and scale-ups.
+    capabilities:
+      - cloud-security
+      - container-security
+      - security-architecture
+      - ai-security
+      - application-security
+      - secure-development
+      - security-audit
+      - security-training
+    founded: "2022-06-30"
+    notes: O3 CYBER AS is the operating company; O3C TOPCO AS (org.nr 938170894) is the holding entity.
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.o3c.no/
+        type: company-site
+        checked: "2026-09-22"
+        note: Describes the practice as cloud, platform and AI security for Nordic enterprises and scale-ups, with platform security design, managed cloud security and work alongside client teams
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/929553160
+        type: registry
+        checked: "2026-09-22"
+  - id: shift-security
+    name: Shift Security
+    legal_name: SHIFT SECURITY AS
+    website: https://shiftsecurity.no
+    category: norwegian
+    org_nr: "933831922"
+    office_in_norway: true
+    office_cities:
+      - Sætre
+    brreg_employees: 10
+    brreg_employees_as_of: "2026-08-12"
+    delivery: in-house
+    delivery_source: https://shiftsecurity.no
+    specialty: "Zero Trust and secure networking specialist: microsegmentation, SASE and managed security."
+    capabilities:
+      - network-security
+      - security-architecture
+      - cloud-security
+      - soc
+      - identity-access-management
+    founded: "2024-06-06"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://shiftsecurity.no
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/933831922
+        type: registry
+        checked: "2026-09-22"
+  - id: indykite
+    name: IndyKite
+    legal_name: INDYKITE NORWAY AS
+    website: https://www.indykite.com/
+    category: international
+    org_nr: "926277340"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 9
+    brreg_employees_as_of: "2026-03-11"
+    delivery: in-house
+    delivery_source: https://www.indykite.com/
+    delivery_note: "The platform and its engineering are the company's own; the Norwegian entity is the group's development and delivery company."
+    specialty: Identity and authorisation platform that controls what people, services and AI agents are allowed to reach at runtime.
+    capabilities:
+      - identity-access-management
+      - ai-security
+    founded: "2020-12-09"
+    notes: A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned.
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.indykite.com/
+        type: company-site
+        checked: "2026-09-22"
+        note: Publishes a runtime control layer for AI agents and enterprise identity and authorisation, with context and policy decisions applied at request time
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/926277340
+        type: registry
+        checked: "2026-09-22"
+  - id: junglemap
+    name: Junglemap
+    legal_name: JUNGLEMAP AS
+    website: https://www.junglemap.no/
+    category: nordic
+    org_nr: "984590423"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 9
+    brreg_employees_as_of: "2026-07-15"
+    delivery: in-house
+    delivery_source: https://www.junglemap.no/
+    delivery_note: "The Norwegian company delivers its own awareness courses and runs the platform it sells; the group's Swedish parent does not deliver the Norwegian work."
+    specialty: "Security awareness house: short recurring courses on cyber security, privacy, NIS2 and secure coding, with phishing simulations."
+    capabilities:
+      - awareness-training
+      - security-training
+      - privacy-gdpr
+      - nis2-dora
+    founded: "2002-05-10"
+    former_names:
+      - JUNGLEMAP AS
+      - NKI JUNGLEMAP AS
+    notes: The brand belongs to the Swedish group Junglemap AB; this row is the Norwegian company that sells and supports it here, and it is grouped as nordic for that reason.
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://www.junglemap.no/
+        type: company-site
+        checked: "2026-09-22"
+        note: Publishes courses in cyber security, privacy and GDPR, the NIS2 directive, secure coding with OWASP, and phishing simulations on its platform
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/984590423
+        type: registry
+        checked: "2026-09-22"
+  - id: secure-nok
+    name: Secure-NOK
+    legal_name: SECURE-NOK AS
+    website: https://www.securenok.com
+    category: norwegian
+    org_nr: "924577002"
+    office_in_norway: true
+    office_cities:
+      - Sandnes
+    brreg_employees: 8
+    brreg_employees_as_of: "2026-03-11"
+    delivery: in-house
+    delivery_source: https://www.securenok.com
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: OT security monitoring for offshore and industrial environments.
+    capabilities:
+      - ot-ics-security
+      - soc
+      - incident-response
+      - vulnerability-assessment
+      - network-security
+    founded: "2020-01-14"
+    notes: "Trading as Secure-NOK. Two related entities exist: SECURE-NOK AS (org.nr 924577002, this row) and SECURE-NOK TECHNOLOGY AS (org.nr 996501965, formerly named SECURE-NOK AS). Both are registered in Sandnes; the split between them should be confirmed."
+    verification: partial
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/924577002
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.securenok.com
+        type: company-site
+        checked: "2026-09-22"
+  - id: fm-cybersecurity
+    name: FM Cyber Security
+    legal_name: FM CYBERSECURITY AS
+    website: https://fmcybersecurity.com
+    category: norwegian
+    org_nr: "934418840"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 7
+    brreg_employees_as_of: "2026-02-12"
+    delivery: in-house
+    delivery_source: https://fmcybersecurity.com
+    specialty: Small Oslo MSSP delivering vendor-backed managed detection and response.
+    capabilities:
+      - soc
+      - incident-response
+      - threat-intelligence
+      - vulnerability-management
+      - identity-access-management
+    founded: "2024-10-27"
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://fmcybersecurity.com
+        type: company-site
+        checked: "2026-09-22"
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/934418840
+        type: registry
+        checked: "2026-09-22"
+  - id: binary-security
+    name: Binary Security
+    legal_name: BINARY SECURITY AS
+    website: https://www.binarysecurity.no
+    category: norwegian
+    org_nr: "933452212"
+    office_in_norway: true
+    office_cities:
+      - Oslo
+    brreg_employees: 5
+    brreg_employees_as_of: "2024-10-12"
+    delivery: in-house
+    delivery_source: https://www.binarysecurity.no
+    delivery_note: "Delivery model recorded from the company's own description of how it staffs the work."
+    specialty: Small offensive house doing penetration testing, red teaming and cloud security reviews.
+    capabilities:
+      - penetration-testing
+      - red-teaming
+      - purple-teaming
+      - cloud-security
+      - application-security
+      - security-architecture
+    founded: "2024-04-16"
+    former_names:
+      - BINARY SECURITY B AS
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://data.brreg.no/enhetsregisteret/api/enheter/933452212
+        type: registry
+        checked: "2026-09-22"
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.binarysecurity.no
+        type: company-site
         checked: "2026-09-22"
   - id: northgrc
     name: NorthGRC
@@ -3394,12 +3131,11 @@ companies:
     office_in_norway: true
     office_cities:
       - Vikersund
-    specialty: Small Norwegian security company; services not published.
-    capabilities:
-      - security-audit
-      - compliance
+    specialty: Named in a DFØ penetration testing contract award. Confirm current services directly.
+    capabilities: []
     founded: "2020-10-20"
-    verification: verified
+    notes: The award documents prior work. A current service catalogue has not been established.
+    verification: partial
     last_verified: "2026-09-22"
     verified_by: "@ahmadscience"
     sources:
@@ -3414,6 +3150,10 @@ companies:
         type: seed-list
         checked: "2026-09-22"
         note: original 2023 edition
+      - url: https://op.europa.eu/en/web/public-procurement/procurement-details/-/procurement/693b657b-3d79-48d2-8d9e-a400fae0421b
+        type: other
+        checked: "2026-12-14"
+        note: DFØ contract award naming Kovert AS in Vikersund.
   - id: mily
     name: Mily
     legal_name: MILY SCIENTIFIC AS
@@ -3423,10 +3163,8 @@ companies:
     office_in_norway: true
     office_cities:
       - Oslo
-    specialty: Small Oslo security company; services not published.
-    capabilities:
-      - security-audit
-      - compliance
+    specialty: Oslo provider from the original directory. Current services could not be confirmed.
+    capabilities: []
     founded: "2020-10-19"
     former_names:
       - PETER NICOLAISEN HOLDING AS
@@ -3494,7 +3232,7 @@ companies:
       - vulnerability-assessment
       - security-training
     founded: "2025-06-22"
-    notes: "A new and very small company: the registry has no employee figure and directory listings put it at one to four people, so the in-house security staff column stays ??. Its registered purpose covers IT work as well as IT security, which would rule out a guarded estimate even if a headcount existed."
+    notes: The registry does not provide a headcount for this entity.
     verification: verified
     last_verified: "2026-09-22"
     verified_by: "@ahmadscience"
@@ -3509,32 +3247,25 @@ companies:
   - id: sun-security
     name: Sun Security
     legal_name: SUN SECURITY AS
-    website: https://www.sunsecurity.no
     category: norwegian
     org_nr: "929371585"
     office_in_norway: true
     office_cities:
       - Oslo
     brreg_employees_as_of: "2024-11-16"
-    delivery: in-house
-    delivery_source: https://www.sunsecurity.no
-    specialty: "Architecture and assessment specialist: system design, risk assessment and security audit."
-    capabilities:
-      - security-architecture
-      - risk-management
-      - security-audit
-      - vulnerability-assessment
-      - compliance
+    specialty: Security architecture, information security management and risk assessments for IT and OT systems.
+    capabilities: []
     founded: "2022-05-04"
     former_names:
       - ISACHSEN HOLDING AS
-    verification: verified
+    notes: Services are drawn from the Proff company profile. A working company website and delivery arrangements could not be confirmed.
+    verification: partial
     last_verified: "2026-09-22"
     verified_by: "@ahmadscience"
     sources:
-      - url: https://www.sunsecurity.no
-        type: company-site
-        checked: "2026-09-22"
+      - url: https://www.proff.no/selskap/sun-security-as/-/it-konsulenter-og-r%C3%A5dgivning/IFDBNPD03DC
+        type: other
+        checked: "2026-12-14"
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/929371585
         type: registry
         checked: "2026-09-22"
@@ -3587,42 +3318,6 @@ companies:
         checked: "2026-09-22"
       - url: https://data.brreg.no/enhetsregisteret/api/enheter/930577294
         type: registry
-        checked: "2026-09-22"
-  - id: synack
-    name: Synack
-    website: https://www.synack.com
-    category: international
-    office_in_norway: false
-    office_cities: []
-    security_staff: 1500
-    security_staff_basis: crowd-platform
-    security_staff_source: https://www.synack.com
-    security_staff_note: The Synack Red Team is a crowd of 1,500+ contracted security researchers, not employees
-    delivery: partner-network
-    delivery_source: https://www.synack.com
-    delivery_note: "The company's own materials describe work being resold or subcontracted rather than staffed from its own payroll."
-    specialty: Crowdsourced penetration testing platform drawing on a large vetted researcher pool.
-    capabilities:
-      - penetration-testing
-      - red-teaming
-      - crowdsourced-testing
-      - vulnerability-assessment
-      - attack-surface-management
-    notes: No Norwegian entity registered; serves Norwegian customers remotely.
-    verification: verified
-    last_verified: "2026-09-22"
-    verified_by: "@ahmadscience"
-    sources:
-      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
-        type: seed-list
-        checked: "2026-09-22"
-        note: 2025 edition of the list this directory is based on
-      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
-        type: seed-list
-        checked: "2026-09-22"
-        note: original 2023 edition
-      - url: https://www.synack.com
-        type: company-site
         checked: "2026-09-22"
   - id: breachlock
     name: BreachLock
@@ -3775,5 +3470,41 @@ companies:
     verified_by: "@ahmadscience"
     sources:
       - url: https://www.nccgroup.com
+        type: company-site
+        checked: "2026-09-22"
+  - id: synack
+    name: Synack
+    website: https://www.synack.com
+    category: international
+    office_in_norway: false
+    office_cities: []
+    security_staff: 1500
+    security_staff_basis: crowd-platform
+    security_staff_source: https://www.synack.com
+    security_staff_note: The Synack Red Team is a crowd of 1,500+ contracted security researchers, not employees
+    delivery: partner-network
+    delivery_source: https://www.synack.com
+    delivery_note: "The company's own materials describe work being resold or subcontracted rather than staffed from its own payroll."
+    specialty: Crowdsourced penetration testing platform drawing on a large vetted researcher pool.
+    capabilities:
+      - penetration-testing
+      - red-teaming
+      - crowdsourced-testing
+      - vulnerability-assessment
+      - attack-surface-management
+    notes: No Norwegian entity registered; serves Norwegian customers remotely.
+    verification: verified
+    last_verified: "2026-09-22"
+    verified_by: "@ahmadscience"
+    sources:
+      - url: https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/
+        type: seed-list
+        checked: "2026-09-22"
+        note: 2025 edition of the list this directory is based on
+      - url: https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/
+        type: seed-list
+        checked: "2026-09-22"
+        note: original 2023 edition
+      - url: https://www.synack.com
         type: company-site
         checked: "2026-09-22"

@@ -102,7 +102,7 @@
     },
     "delivery": {
       "enum": ["in-house", "mixed", "partner-network", "unknown", null],
-      "description": "How the Norwegian work is actually delivered: in-house = the company's own employees do it; mixed = mostly own staff with subcontractors for peaks or specialisms; partner-network = there is no real delivery team, work is resold or subcontracted to another provider; unknown = not established. This is the field that separates a provider from a reseller. Requires delivery_source when set."
+      "description": "How the Norwegian work is actually delivered: in-house = the company's own employees do it; mixed = mostly own staff with subcontractors for peaks or specialisms; partner-network = work is resold or subcontracted to another provider; unknown = not established. This is the field that separates a provider from a reseller. Requires delivery_source when set."
     },
     "delivery_source": { "type": ["string", "null"], "format": "uri" },
     "delivery_note": {
@@ -116,8 +116,7 @@
     },
     "capabilities": {
       "type": "array",
-      "minItems": 1,
-      "description": "The capability tags: what the company itself says it can do. Only add what the company offers, from its own pages. This is the column buyers filter on.",
+      "description": "Use an empty array with an explanation in notes for partial or unverified entries without published services. The capability tags: what the company itself says it can do. Only add what the company offers, from its own pages. This is the column buyers filter on.",
       "items": {
         "enum": [
           "penetration-testing",

@@ -175,6 +175,7 @@ a:hover { text-decoration-style: solid; background: color-mix(in oklab, var(--ac
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none } }
 
 .lede { margin: 1rem 0 0; max-width: 88ch; color: var(--text-dim); font-size: .92rem; }
+.buyer-note { margin: .8rem 0 0; max-width: 106ch; font-size: .84rem; }
 .byline { margin: .9rem 0 0; color: var(--text-faint); font-size: .8rem; }
 
 .stats {

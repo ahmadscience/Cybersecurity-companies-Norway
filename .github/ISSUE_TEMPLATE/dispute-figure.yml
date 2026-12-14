@@ -6,6 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
+        **This issue will be public.** Share public links only. Leave out personal contact details,
+        employee names, client information and confidential documents.
+
+  - type: markdown
+    attributes:
+      value: |
         Use this if a figure about **your own company** is wrong and you want it corrected or
         removed. This is the formal path, and it takes precedence over the general update form. If you
         want the whole row gone, use the removal form instead: that is honoured too, and it does not
@@ -60,7 +66,9 @@ body:
     id: position
     attributes:
       label: Your position, and why
-      description: Explain the discrepancy if the list is citing a public source.
+      description: |
+        Request a correction or withdrawal. For a replacement number, give the date, entity,
+        geography and roles counted. Explain discrepancies with published figures.
     validations:
       required: true
 

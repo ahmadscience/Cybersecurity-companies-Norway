@@ -6,6 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
+        **This issue will be public.** Share public links only. Leave out personal contact details,
+        employee names, client information and confidential documents.
+
+  - type: markdown
+    attributes:
+      value: |
         Any company can be removed from this list, for any reason or for none.
 
         What happens next:
@@ -18,8 +24,7 @@ body:
           pretending otherwise would not be honest.
         - Being listed was never an accusation, and leaving is not an admission of anything.
 
-        If you would rather not post this publicly, say so and a maintainer will arrange a private
-        route.
+        For a private request, [message the maintainer](https://www.linkedin.com/in/ahmadscience/) instead.
 
   - type: input
     id: company
@@ -59,17 +64,6 @@ body:
     validations:
       required: false
 
-  - type: input
-    id: contact
-    attributes:
-      label: How can a maintainer confirm this with you?
-      description: |
-        A work email address, a phone number, or a public post from a company channel. This is only
-        used to confirm the request, and it is not published.
-      placeholder: "name@example.no, or a link to a public statement"
-    validations:
-      required: false
-
   - type: textarea
     id: reason
     attributes:
@@ -84,4 +78,4 @@ body:
       label: Confirmation
       options:
         - label: I understand the row will be deleted from the dataset and from the generated files, and that the old entry stays visible in the git history.
-        - label: Optional: please do not mention this removal in the changelog at all.
+        - label: Please do not mention this removal in the changelog at all.

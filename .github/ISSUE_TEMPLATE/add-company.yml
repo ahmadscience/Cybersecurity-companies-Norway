@@ -6,6 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
+        **This issue will be public.** Share public links only. Leave out personal contact details,
+        employee names, client information and confidential documents.
+
+  - type: markdown
+    attributes:
+      value: |
         Thanks for adding a company. **Every number needs a source URL**: a row with no evidence
         cannot be merged, because the value of this list is that its facts can be checked.
 
@@ -119,7 +125,7 @@ body:
         penetration-testing
         incident-response
     validations:
-      required: true
+      required: false
 
   - type: input
     id: specialty
@@ -153,7 +159,7 @@ body:
     id: affiliation
     attributes:
       label: Are you connected to this company?
-      description: Working for or with the company is fine: it just has to be visible.
+      description: Working for or with the company is welcome. Please disclose your connection.
       options:
         - "No"
         - "Yes: I work for or with this company"

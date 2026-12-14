@@ -2,7 +2,7 @@
   "id": "accelerate-at-iver",
   "name": "Accelerate at Iver",
   "legal_name": "IVER ACCELERATE PREPARE AS",
-  "website": "https://accelerate.iver.no",
+  "website": "https://accelerate-iver.com/no/",
   "category": "norwegian",
   "org_nr": "991319158",
   "office_in_norway": true,
@@ -10,14 +10,14 @@
     "Oslo"
   ],
   "employees_total": 250,
-  "employees_source": "https://accelerate.iver.no",
-  "employees_note": "stated as 250 specialists",
-  "employees_as_of": "2026-09-22",
+  "employees_source": "https://accelerate-iver.com/no/",
+  "employees_note": "250 specialists across the Nordic consultancy. The registry figure covers one Norwegian entity.",
+  "employees_as_of": "2026-12-14",
   "brreg_employees": 24,
   "brreg_employees_as_of": "2026-07-15",
   "delivery": "in-house",
-  "delivery_source": "https://accelerate.iver.no",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
+  "delivery_source": "https://accelerate-iver.com/no/",
+  "delivery_note": "Accelerate describes its Nordic specialists. Confirm the assigned team and any partners for each engagement.",
   "specialty": "Iver's Norwegian security and cloud unit, from Azure security to compliance and testing.",
   "capabilities": [
     "cloud-security",
@@ -34,7 +34,7 @@
     "AZTEK CLOUD PREPARE AS"
   ],
   "notes": "Listed in the 2025 edition as \"Aztek AS (now Accelerate at Iver)\". The registry rename history on this entity confirms AZTEK AS -> IVER ACCELERATE PREPARE AS.",
-  "verification": "verified",
+  "verification": "partial",
   "last_verified": "2026-09-22",
   "verified_by": "@ahmadscience",
   "sources": [
@@ -56,9 +56,9 @@
       "note": "original 2023 edition"
     },
     {
-      "url": "https://accelerate.iver.no",
+      "url": "https://accelerate-iver.com/no/",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     }
   ]
 }

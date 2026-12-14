@@ -8,13 +8,10 @@
   "office_cities": [
     "Vikersund"
   ],
-  "specialty": "Small Norwegian security company; services not published.",
-  "capabilities": [
-    "security-audit",
-    "compliance"
-  ],
+  "specialty": "Named in a DFØ penetration testing contract award. Confirm current services directly.",
+  "capabilities": [],
   "founded": "2020-10-20",
-  "verification": "verified",
+  "verification": "partial",
   "last_verified": "2026-09-22",
   "verified_by": "@ahmadscience",
   "sources": [
@@ -34,6 +31,13 @@
       "type": "seed-list",
       "checked": "2026-09-22",
       "note": "original 2023 edition"
+    },
+    {
+      "url": "https://op.europa.eu/en/web/public-procurement/procurement-details/-/procurement/693b657b-3d79-48d2-8d9e-a400fae0421b",
+      "type": "other",
+      "checked": "2026-12-14",
+      "note": "DFØ contract award naming Kovert AS in Vikersund."
     }
-  ]
+  ],
+  "notes": "The award documents prior work. A current service catalogue has not been established."
 }

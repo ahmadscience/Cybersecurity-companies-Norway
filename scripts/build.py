@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import html
 import io
 import json
 import re
@@ -118,7 +119,7 @@ DELIVERY_CHIP = {
     "mixed": ("chip-mixed", "mixed",
               "Mostly the company's own staff, with subcontractors for peaks or specialisms"),
     "partner-network": ("chip-partner", "partner-sourced",
-                        "No real delivery team in Norway: work is resold or subcontracted to another provider"),
+                        "Work is resold or subcontracted to another provider"),
     "unknown": ("chip-registry", "unknown",
                 "How the work is delivered has not been established"),
 }
@@ -145,9 +146,23 @@ def pretty_legal(name: str) -> str:
     return text.replace("&", "&").strip()
 
 
+DISCLAIMER = (
+    "For information only. Coverage may be incomplete and details may be inaccurate or out of date. "
+    "Listing and order imply no endorsement or quality rating. The project provides no warranty. "
+    "To the extent permitted by law, maintainers and contributors accept no liability for losses "
+    "arising from use of this directory."
+)
+
+
+def in_house_staff(record: dict):
+    if record.get("security_staff_basis") != "crowd-platform":
+        return record.get("security_staff")
+    return None
+
+
 def headcount(record: dict):
     """The employee figure to order by: the company's own, else the registry's."""
-    return record.get("employees_total") or record.get("brreg_employees") or 0
+    return record["employees_total"] if record.get("employees_total") is not None else record.get("brreg_employees") or 0
 
 
 def rank_key(record: dict):
@@ -161,7 +176,7 @@ def rank_key(record: dict):
     pool is a real number but it is not a payroll, so it sorts below every
     company with staff while keeping its own label.
     """
-    staff = record.get("security_staff")
+    staff = in_house_staff(record)
     basis = record.get("security_staff_basis")
     # 0 = confirmed by the company or a named person, 1 = labelled estimate,
     # 2 = no in-house figure at all.
@@ -190,10 +205,10 @@ def load_companies() -> list[dict]:
     return records
 
 
-def staff_issue_url(name: str) -> str:
-    """A prefilled issue so a reader can fill in a missing in-house staff count."""
+def update_url(name: str, subject: str = "Update") -> str:
+    """Prefill the public correction form with the listing name."""
     query = urllib.parse.urlencode(
-        {"template": "update-company.yml", "title": f"In-house security staff for {name}"}
+        {"template": "update-company.yml", "company": name, "title": f"{subject}: {name}"}
     )
     return f"https://github.com/{REPO}/issues/new?{query}"
 
@@ -230,25 +245,23 @@ def employees_cell(record: dict, for_html: bool) -> str:
     if total is not None:
         chip = '<span class="chip chip-site" title="Stated by the company">site</span>' if for_html else " (site)"
         value = f'<span class="num-strong">{total:,}</span> {chip}' if for_html else f"{total:,}{chip}"
+        if as_of:
+            value += f'<span class="as-of">as of {as_of}</span>' if for_html else f"<br><sub>{as_of}</sub>"
         if brreg is not None and brreg != total:
             registry = (
                 f'<span class="as-of">registry: {brreg:,}'
                 + (f" ({brreg_as_of})" if brreg_as_of else "")
                 + "</span>"
-            ) if for_html else f"<br><sub>registry: {brreg:,}</sub>"
+            ) if for_html else f"<br><sub>registry: {brreg:,} {brreg_as_of or ''}</sub>"
             value += registry
-        elif for_html and as_of:
-            value += f'<span class="as-of">as of {as_of}</span>'
-        elif not for_html and as_of:
-            value += f"<br><sub>site, {as_of}</sub>"
         return value
 
     chip = '<span class="chip chip-registry" title="Headcount reported to Enhetsregisteret for this legal entity">registry</span>' if for_html else " (registry)"
     value = f'<span class="num-strong">{brreg:,}</span> {chip}' if for_html else f"{brreg:,}{chip}"
     if for_html and brreg_as_of:
         value += f'<span class="as-of">as of {brreg_as_of}</span>'
-    elif not for_html:
-        value += "<br><sub>registry</sub>"
+    elif not for_html and brreg_as_of:
+        value += f"<br><sub>{brreg_as_of}</sub>"
     return value
 
 
@@ -261,11 +274,11 @@ def staff_cell(record: dict, for_html: bool) -> str:
     staff = record.get("security_staff")
     if staff is None:
         if for_html:
-            url = staff_issue_url(record["name"])
+            url = html.escape(update_url(record["name"], "In-house security staff"))
             return (
                 '<span class="unknown" title="No in-house security staff count has been established for this company">??</span>'
                 f' <a class="fill" href="{url}" rel="noopener" '
-                'title="We could not find this number - send it in and it gets added">add it</a>'
+                'title="Suggest a sourced staff count for review">add it</a>'
             )
         return "??"
 
@@ -274,6 +287,7 @@ def staff_cell(record: dict, for_html: bool) -> str:
     css, text, title = STAFF_BASIS_CHIP.get(basis, ("chip-registry", basis or "unknown", "Basis not recorded"))
     if record.get("security_staff_scope") and record["security_staff_scope"] != "security-only":
         title += f". This figure counts {STAFF_SCOPE_LABEL.get(record['security_staff_scope'], record['security_staff_scope'])}"
+        text += " · " + STAFF_SCOPE_LABEL[record["security_staff_scope"]]
     if for_html:
         return (f'<span class="num-strong num-tester">{label}</span> '
                 f'<span class="chip {css}" title="{title}">{text}</span>')
@@ -297,7 +311,7 @@ def capabilities_cell(record: dict, for_html: bool, limit: int = 4) -> str:
         out = f'<p class="specialty">{specialty}</p>' if specialty else ""
         if capabilities:
             labels = [CAPABILITY_LABELS.get(c, c) for c in capabilities]
-            shown, rest = labels[:limit], len(labels) - limit
+            shown, rest = labels[:limit], max(0, len(labels) - limit)
             tags = "".join(f'<span class="service-tag">{label}</span>' for label in shown)
             if rest:
                 tags += f'<span class="service-more">+{rest} more</span>'
@@ -305,8 +319,8 @@ def capabilities_cell(record: dict, for_html: bool, limit: int = 4) -> str:
         else:
             out += '<span class="muted">Not stated</span>'
         return out
-    if not capabilities and not specialty:
-        return "Not stated"
+    if not capabilities:
+        return specialty or "Not stated"
     labels = [CAPABILITY_LABELS.get(c, c) for c in capabilities]
     shown, rest = labels[:3], max(0, len(labels) - 3)
     tags = " · ".join(shown) + (f' <sub>+{rest}</sub>' if rest else "")
@@ -340,26 +354,27 @@ def company_cell(record: dict, for_html: bool) -> str:
         if len(former) > 2:
             shown += f" and {len(former) - 2} more"
         bits.append("formerly " + shown)
-    flagged = record.get("verification") == "unverified"
+    flagged = record.get("verification") in {"unverified", "partial"}
     if for_html:
         button = (f'<button type="button" class="expand" aria-expanded="false" '
                   f'aria-controls="detail-{record["id"]}">{name}</button>')
         out = button
         if flagged:
-            out += ' <span class="chip chip-flag" title="See the notes">unverified</span>'
+            out += ' <span class="chip chip-flag" title="See the notes">' + record["verification"] + "</span>"
         if bits:
             out += f'<span class="company-meta">{" · ".join(bits)}</span>'
         if website:
             out += f'<a class="company-site" href="{website}" rel="noopener">{website.replace("https://", "").rstrip("/")}</a>'
+        out += f'<a class="company-site" href="{html.escape(update_url(name))}" aria-label="Suggest a correction for {html.escape(name)}">Suggest a correction</a>'
         return out
     out = f"**{name}**"
     if flagged:
-        out += " ⚠️"
+        out += f' <sub>({record["verification"]})</sub>'
     if bits:
         out += f"<br><sub>{' · '.join(bits)}</sub>"
     if website:
         out += f"<br>[{website.replace('https://', '').rstrip('/')}]({website})"
-    return out
+    return out + f"<br><sub>[Suggest a correction]({update_url(name)})</sub>"
 
 
 def org_cell(record: dict, for_html: bool) -> str:
@@ -437,18 +452,20 @@ def site_rows(records: list[dict], today: date, ranks: dict[str, int]) -> str:
     for record in records:
         days = days_since(record.get("last_verified"), today)
         state = staleness(days)
+        staff = in_house_staff(record)
+        has_employees = record.get("employees_total") is not None or record.get("brreg_employees") is not None
         attrs = {
             "data-name": record["name"].lower(),
             "data-rank": ranks.get(record["id"], 0),
             "data-category": record["category"],
             "data-category-label": CATEGORY_LABELS.get(record["category"], record["category"]),
             "data-office": "true" if record.get("office_in_norway") else "false",
-            "data-employees": record.get("employees_total") or record.get("brreg_employees") or "",
-            "data-staff": record.get("security_staff") or "",
+            "data-employees": headcount(record) if has_employees else "",
+            "data-staff": staff if staff is not None else "",
             "data-staff-basis": record.get("security_staff_basis") or "",
             "data-delivery": record.get("delivery") or "",
-            "data-has-employees": "true" if (record.get("employees_total") is not None or record.get("brreg_employees") is not None) else "false",
-            "data-has-staff": "true" if record.get("security_staff") is not None else "false",
+            "data-has-employees": "true" if has_employees else "false",
+            "data-has-staff": "true" if staff is not None else "false",
             "data-org": record.get("org_nr") or "",
             "data-capabilities": " ".join(record.get("capabilities") or []),
             "data-capability-count": str(len(record.get("capabilities") or [])),
@@ -458,7 +475,7 @@ def site_rows(records: list[dict], today: date, ranks: dict[str, int]) -> str:
             "data-search": search_blob(record),
             "data-verified-state": state,
         }
-        attr_text = " ".join(f'{key}="{value}"' for key, value in attrs.items())
+        attr_text = " ".join(f'{key}="{html.escape(str(value))}"' for key, value in attrs.items())
         out.append(f'          <tr class="data-row" {attr_text}>')
         out.append(f'            <td class="cell-company" data-label="Company">{company_cell(record, True)}</td>')
         out.append(f'            <td class="num" data-label="In-house security staff">{staff_cell(record, True)}</td>')
@@ -621,10 +638,12 @@ def main() -> int:
     # more rows carry a registry figure, which is a different claim.
     with_employees = [r for r in records if r.get("employees_total") is not None]
     with_any_headcount = [r for r in records if r.get("employees_total") is not None or r.get("brreg_employees") is not None]
-    with_staff = [r for r in records if r.get("security_staff") is not None]
+    with_staff = [r for r in records if in_house_staff(r) is not None]
     confirmed_staff = [r for r in records if r.get("security_staff_basis") in {"company-site", "attestation"}]
     estimated_staff = [r for r in records if r.get("security_staff_basis") == "estimate"]
-    last_updated = max((r.get("last_verified") or "") for r in records)
+    # A source refresh need not imply a full review of the listing.
+    last_verified = max(r["last_verified"] for r in records)
+    last_updated = max(last_verified, max(s["checked"] for r in records for s in r["sources"]))
     # The build output must depend only on the data, not on the day it runs, or
     # `--check` would report every checkout as stale the next morning.
     generated = last_updated
@@ -645,7 +664,7 @@ def main() -> int:
         "ATTESTED_STAFF": sum(1 for r in records if r.get("security_staff_basis") == "attestation"),
         "ESTIMATED_STAFF": len(estimated_staff),
         "CROWD_STAFF": sum(1 for r in records if r.get("security_staff_basis") == "crowd-platform"),
-        "UNKNOWN_STAFF": sum(1 for r in records if r.get("security_staff") is None),
+        "UNKNOWN_STAFF": len(records) - len(with_staff),
         "IN_HOUSE": sum(1 for r in records if r.get("delivery") == "in-house"),
         "MIXED": sum(1 for r in records if r.get("delivery") == "mixed"),
         "PARTNER": sum(1 for r in records if r.get("delivery") == "partner-network"),
@@ -660,10 +679,12 @@ def main() -> int:
         "LAST_UPDATED": last_updated,
         "GENERATED": generated,
         "REPO": REPO,
+        "DISCLAIMER": DISCLAIMER,
         "SITE_URL": SITE_URL,
         # shields.io splits a badge on single dashes, so a date needs them doubled.
         "LAST_UPDATED_BADGE": last_updated.replace("-", "--"),
     }
+    counts["WITH_PARTNERS"] = counts["PARTNER"] + counts["MIXED"]
     # A badge that reads "confirmed-0" looks broken rather than honest, so it is
     # only drawn when there is something behind it.
     counts["CONFIRMED_BADGE"] = (
@@ -704,12 +725,12 @@ def main() -> int:
     )
     stats = "\n      ".join([
         stat_tile(counts["TOTAL"], "companies listed"),
-        stat_tile(counts["WITH_STAFF"], "in-house staff counts known"),
-        stat_tile(counts["CONFIRMED_STAFF"], "of those confirmed"),
+        stat_tile(counts["WITH_STAFF"], "staff figures incl. estimates"),
+        stat_tile(counts["CONFIRMED_STAFF"], "published or attested"),
         stat_tile(counts["ESTIMATED_STAFF"], "labelled estimates"),
         stat_tile(counts["UNKNOWN_STAFF"], "staff count still unknown"),
         stat_tile(f"{counts['CAPABILITY_TAGS']}", "capability tags in use"),
-        stat_tile(counts["WITH_OFFICE"], "with an office in Norway"),
+        stat_tile(counts["WITH_OFFICE"], "with Norwegian presence"),
         stat_tile(counts["WITH_ANY_HEADCOUNT"], "with a headcount figure"),
     ])
 
@@ -721,7 +742,7 @@ def main() -> int:
         "{{DESCRIPTION}}",
         # Kept under about 155 characters so search results show it whole.
         f"Open directory of {counts['TOTAL']} cybersecurity companies in Norway: in-house security staff, "
-        "capabilities and a source behind every claim.",
+        "capabilities and links to sources.",
     )
     site = site.replace(
         "{{LEDE}}",
@@ -738,9 +759,9 @@ def main() -> int:
         "name": "Cybersecurity and information security companies in Norway",
         "alternateName": ["Cybersikkerhetsselskaper i Norge", "Pentest companies in Norway"],
         "description": (
-            f"A verified, community-maintained directory of {counts['TOTAL']} cybersecurity and information "
+            f"A community-maintained directory of {counts['TOTAL']} cybersecurity and information "
             "security providers serving Norway, with in-house staff counts, delivery models, capability tags "
-            "and a source behind every claim."
+            "and links to sources."
         ),
         "url": SITE_URL,
         "sameAs": f"https://github.com/{REPO}",
@@ -788,14 +809,16 @@ def main() -> int:
 
     metadata = {
         "generated": generated,
-        "last_verified": last_updated,
+        "last_verified": last_verified,
         "count": len(records),
         "license": "CC BY 4.0",
         "attribution": "Started in 2023 by Ahmad Abdur Rehman (https://ahmad.science/, https://www.linkedin.com/in/ahmadscience/) as a list of penetration testing companies in Norway. Continued as an open dataset covering cybersecurity and information security companies.",
         "source_repository": f"https://github.com/{REPO}",
         "methodology": "https://github.com/" + REPO + "/blob/main/docs/methodology.md",
         "notes": [
-            "security_staff is null when no in-house count has been established; null does not mean zero.",
+            DISCLAIMER,
+            f"Suggest a correction at https://github.com/{REPO}/issues/new?template=update-company.yml",
+            "Missing security_staff means unknown. Exclude crowd-platform figures from employee counts.",
             "whenever security_staff is set, security_staff_basis says what kind of claim it is: "
             "company-site (published by the company), attestation (vouched for first-hand), estimate "
             "(the maintainer's guarded estimate, the weakest basis) or crowd-platform (a researcher pool, not staff).",
@@ -803,7 +826,7 @@ def main() -> int:
             "cannot be split into security and non-security staff.",
             "delivery says whether the Norwegian work is done by the company's own staff, mixed, or resold to a "
             "partner network; null or unknown means it was not established.",
-            "capabilities are the tags the company itself publishes, and specialty is a plain-language summary.",
+            "capabilities summarise services described in the sources, and specialty is a plain-language summary.",
             "office_in_norway is false only when no Norwegian entity was found, not when staff are absent.",
             "brreg_* fields come from Enhetsregisteret, the Norwegian register of legal entities.",
         ],
@@ -830,12 +853,15 @@ Generated from [`data/companies/`](../data/companies) by `scripts/build.py`. Do 
 as a list of penetration testing companies in Norway, and is published under [CC BY 4.0](../LICENSE).
 If you reuse it, credit the author and link to <https://github.com/{REPO}>.
 
-Field notes: `security_staff` is `null` when no in-house count has been established, null means
-"not stated" and never zero; whenever it is set, `security_staff_basis` says whether the figure is
+{DISCLAIMER}
+
+[Suggest a correction](https://github.com/{REPO}/issues/new?template=update-company.yml).
+Check `security_staff_basis` before comparing figures. Missing values mean unknown.
+A figure can be
 `company-site` (published), `attestation` (vouched for first-hand), `estimate` (the maintainer's
 guarded estimate) or `crowd-platform` (a researcher pool, not staff). Registry headcounts live in
 `brreg_employees` and are never presented as security staff. `delivery` is `in-house`, `mixed`,
-`partner-network` or `unknown`. `capabilities` are the company's own tags and `specialty` is a
+`partner-network` or `unknown`. `capabilities` summarise services described in the sources and `specialty` is a
 plain-language summary. `office_in_norway` is `false` only when no Norwegian entity was found.
 
 Dataset version: {last_updated}.
@@ -878,8 +904,8 @@ Dataset version: {last_updated}.
         print(f"wrote {path.relative_to(ROOT)}")
     print(f"\n{len(records)} companies · {counts['WITH_OFFICE']} with a Norwegian office · "
           f"{counts['WITH_STAFF']} with an in-house staff count "
-          f"({counts['CONFIRMED_STAFF']} confirmed, {counts['ESTIMATED_STAFF']} estimated, "
-          f"{counts['CROWD_STAFF']} crowd) · {counts['UNKNOWN_STAFF']} still unknown · "
+          f"({counts['CONFIRMED_STAFF']} confirmed, {counts['ESTIMATED_STAFF']} estimated) · "
+          f"crowd pools: {counts['CROWD_STAFF']} · {counts['UNKNOWN_STAFF']} still unknown · "
           f"{counts['PARTNER']} partner-sourced, {counts['MIXED']} mixed, {counts['IN_HOUSE']} in-house · "
           f"{counts['CAPABILITY_TAGS']} capability tags used")
     return 0

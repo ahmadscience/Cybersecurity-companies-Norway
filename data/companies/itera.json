@@ -2,7 +2,7 @@
   "id": "itera",
   "name": "Itera",
   "legal_name": "ITERA NORGE AS",
-  "website": "https://www.itera.no",
+  "website": "https://www.itera.com/",
   "category": "norwegian",
   "org_nr": "967948748",
   "office_in_norway": true,
@@ -11,9 +11,6 @@
   ],
   "brreg_employees": 231,
   "brreg_employees_as_of": "2026-09-14",
-  "delivery": "in-house",
-  "delivery_source": "https://www.itera.no",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
   "specialty": "Norwegian consultancy with security testing, cloud security and architecture work.",
   "capabilities": [
     "penetration-testing",
@@ -29,7 +26,7 @@
     "ITERA NETWORKS AS"
   ],
   "notes": "Registry history: NET WORKS AS -> ITERA NETWORKS AS -> ITERA NORGE AS.",
-  "verification": "verified",
+  "verification": "partial",
   "last_verified": "2026-09-22",
   "verified_by": "@ahmadscience",
   "sources": [
@@ -51,9 +48,9 @@
       "note": "original 2023 edition"
     },
     {
-      "url": "https://www.itera.no",
+      "url": "https://www.itera.com/",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     }
   ]
 }

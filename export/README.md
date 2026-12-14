@@ -13,12 +13,15 @@ Generated from [`data/companies/`](../data/companies) by `scripts/build.py`. Do 
 as a list of penetration testing companies in Norway, and is published under [CC BY 4.0](../LICENSE).
 If you reuse it, credit the author and link to <https://github.com/ahmadscience/Cybersecurity-companies-Norway>.
 
-Field notes: `security_staff` is `null` when no in-house count has been established, null means
-"not stated" and never zero; whenever it is set, `security_staff_basis` says whether the figure is
+For information only. Coverage may be incomplete and details may be inaccurate or out of date. Listing and order imply no endorsement or quality rating. The project provides no warranty. To the extent permitted by law, maintainers and contributors accept no liability for losses arising from use of this directory.
+
+[Suggest a correction](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=update-company.yml).
+Check `security_staff_basis` before comparing figures. Missing values mean unknown.
+A figure can be
 `company-site` (published), `attestation` (vouched for first-hand), `estimate` (the maintainer's
 guarded estimate) or `crowd-platform` (a researcher pool, not staff). Registry headcounts live in
 `brreg_employees` and are never presented as security staff. `delivery` is `in-house`, `mixed`,
-`partner-network` or `unknown`. `capabilities` are the company's own tags and `specialty` is a
+`partner-network` or `unknown`. `capabilities` summarise services described in the sources and `specialty` is a
 plain-language summary. `office_in_norway` is `false` only when no Norwegian entity was found.
 
-Dataset version: 2026-11-02.
+Dataset version: 2026-12-14.

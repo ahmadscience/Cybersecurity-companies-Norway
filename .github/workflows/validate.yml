@@ -23,19 +23,33 @@ jobs:
       - name: Validate the dataset
         run: python3 scripts/validate.py
 
+      - name: Test directory rules and correction links
+        run: python3 -m unittest discover -s tests
+
       - name: Check that generated files are current
         run: python3 scripts/build.py --check
+
+      - name: Parse GitHub issue forms
+        run: |
+          ruby -ryaml -e '
+            Dir[".github/ISSUE_TEMPLATE/*.yml"].each do |path|
+              form = YAML.safe_load(File.read(path))
+              next if File.basename(path) == "config.yml"
+              abort "Invalid issue form in #{path}" unless form["body"].is_a?(Array) && !form["body"].empty?
+            end
+          '
 
       - name: Confirm the YAML export actually parses
         # The YAML export is written by a hand-rolled emitter, so it is parsed
         # back with a real YAML parser (Ruby ships on the runner) rather than
         # trusted. Generating valid YAML is easy to get subtly wrong.
         run: |
-          ruby -ryaml -e '
+          ruby -ryaml -rjson -e '
             # Safe loading on purpose: if this ever needs unsafe_load_file again,
             # something in the export is being reinterpreted rather than kept as
             # the plain value the JSON export carries.
             data = YAML.load_file("export/companies.yaml")
+            abort "YAML differs from JSON" unless data == JSON.parse(File.read("export/companies.json"))
             abort "count mismatch" unless data["count"] == data["companies"].length
             abort "missing id" unless data["companies"].all? { |c| c["id"] }
             abort "missing sources" unless data["companies"].all? { |c| c["sources"].is_a?(Array) && !c["sources"].empty? }

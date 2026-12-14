@@ -44,13 +44,17 @@
         started 2023 by <a href="https://ahmad.science/">Ahmad Abdur Rehman</a> as a pentest list, widened here, maintained in the open
       </p>
 
+      <p class="buyer-note"><strong>Disclaimer.</strong> {{DISCLAIMER}}</p>
+      <p class="buyer-note"><strong>Before buying</strong>, confirm who will do the work, which tasks go to partners,
+        where data will be handled and what the contract covers. Check references and certification scope.</p>
       <ul class="stats">
         {{STATS}}
       </ul>
 
       <p class="hero-actions">
         <a class="button button-primary" href="#companies">[ browse the list ]</a>
-        <a class="button" href="#notice-heading">[ caveats ]</a>
+        <a class="button" href="#notice-heading">[ how to read the data ]</a>
+        <a class="button" href="https://github.com/{{REPO}}/issues/new?template=update-company.yml">[ correct a listing ]</a>
         <a class="button" href="export/companies.csv">[ csv ]</a>
         <a class="button" href="export/companies.json">[ json ]</a>
         <button class="button" type="button" id="palette-toggle">palette: paper</button>
@@ -92,12 +96,12 @@
 
     <div class="chips" role="group" aria-label="Filter shortcuts">
       <button class="chip chip-filter is-active" type="button" data-filter="category" data-value="">all {{TOTAL}}</button>
-      <button class="chip chip-filter" type="button" data-filter="office" data-value="true">office in norway {{WITH_OFFICE}}</button>
-      <button class="chip chip-filter" type="button" data-filter="staff" data-value="confirmed">confirmed staff count {{CONFIRMED_STAFF}}</button>
-      <button class="chip chip-filter" type="button" data-filter="staff" data-value="known">any staff count {{WITH_STAFF}}</button>
+      <button class="chip chip-filter" type="button" data-filter="office" data-value="true">Norwegian registration or address {{WITH_OFFICE}}</button>
+      <button class="chip chip-filter" type="button" data-filter="staff" data-value="confirmed">published or attested {{CONFIRMED_STAFF}}</button>
+      <button class="chip chip-filter" type="button" data-filter="staff" data-value="known">staff figures incl. estimates {{WITH_STAFF}}</button>
       <button class="chip chip-filter" type="button" data-filter="staff" data-value="unknown">staff count unknown {{UNKNOWN_STAFF}}</button>
       <button class="chip chip-filter" type="button" data-filter="delivery" data-value="in-house">delivers in-house {{IN_HOUSE}}</button>
-      <button class="chip chip-filter" type="button" data-filter="delivery" data-value="partner">partner-sourced {{PARTNER}}</button>
+      <button class="chip chip-filter" type="button" data-filter="delivery" data-value="partner">partner or mixed {{WITH_PARTNERS}}</button>
       <button class="chip chip-filter" type="button" data-filter="headcount" data-value="true">has headcount figure {{WITH_ANY_HEADCOUNT}}</button>
       <button class="chip chip-filter" type="button" data-filter="category" data-value="norwegian">norwegian {{COUNT_NORWEGIAN}}</button>
       <button class="chip chip-filter" type="button" data-filter="category" data-value="nordic">nordic {{COUNT_NORDIC}}</button>
@@ -109,7 +113,7 @@
 
   <section id="companies">
     <div id="tier-primary">
-      <h2 class="section-heading"><span class="prompt">&gt;</span> with a physical office in Norway <span class="count">{{COUNT_PRIMARY}}</span></h2>
+      <h2 class="section-heading"><span class="prompt">&gt;</span> Norwegian registration or address <span class="count">{{COUNT_PRIMARY}}</span></h2>
       <div class="table-scroll">
         <table class="companies" id="table-primary">
           <caption class="visually-hidden">Cybersecurity providers with a registered Norwegian presence, ordered by confirmed in-house security staff, then estimates, then employees</caption>
@@ -137,11 +141,9 @@
     </div>
 
     <div id="tier-secondary" class="tier-secondary">
-      <h2 class="section-heading"><span class="prompt">&gt;</span> no physical office in Norway <span class="count">{{COUNT_SECONDARY}}</span></h2>
+      <h2 class="section-heading"><span class="prompt">&gt;</span> no Norwegian registration or address established <span class="count">{{COUNT_SECONDARY}}</span></h2>
       <p class="tier-note">
-        Lower priority: these providers deliver to Norwegian customers remotely or from abroad. Some are
-        excellent and several are cheaper than local alternatives. Two are crowdsourcing platforms rather
-        than consultancies, which is a different buying model entirely.
+        Confirm the contracting entity, support hours and delivery location with each provider.
       </p>
       <div class="table-scroll">
         <table class="companies" id="table-secondary">
@@ -180,7 +182,7 @@
   <section class="panel" aria-labelledby="order-heading">
     <h2 id="order-heading" class="panel-heading">How the list is ordered</h2>
     <ol class="order-list">
-      <li><strong>Tier first:</strong> companies with a physical office in Norway are listed first; those without one are in a separate, lower-priority section below.</li>
+      <li>A Norwegian registration or published address puts a provider in the first group. Check whether the office is staffed.</li>
       <li><strong>In-house security staff is the primary signal.</strong> Companies whose count is confirmed sort above those with an estimate, which sort above those where nothing could be established. Within each group, more staff sorts higher. A crowdsourced researcher pool is not a payroll, so those rows sort below every company with staff. Unknown shows <span class="unknown">??</span> rather than a guess.</li>
       <li><strong>Employees: the secondary signal</strong>, used where staff counts tie or are missing.</li>
       <li><strong>A missing number is not a zero.</strong> A company with <span class="unknown">??</span> sorts below one with a number because no number has been established, which is a fact about what is known, not about its skill.</li>
@@ -202,8 +204,7 @@
         So each row says how the work is delivered: <span class="chip chip-inhouse">in-house</span> when
         the company's own employees do it, <span class="chip chip-mixed">mixed</span> when it is mostly
         own staff with subcontractors for peaks or specialisms, and
-        <span class="chip chip-partner">partner-sourced</span> when there is no real delivery team here
-        and the work goes to another provider. <span class="unknown">?</span> means we have not
+        <span class="chip chip-partner">partner-sourced</span> when the provider resells or subcontracts work. <span class="unknown">?</span> means we have not
         established it, which says something about our research and nothing about the company. A partner
         network is a legitimate way to buy: it is just a different thing to buy, and it should not be a
         surprise after the contract is signed.
@@ -214,10 +215,10 @@
   <section class="notice" aria-labelledby="notice-heading">
     <h2 id="notice-heading" class="notice-heading">! read this before you rely on any number here</h2>
     <ul>
-      <li><strong>These numbers are aggregated and some of them are wrong.</strong> They come from public sources, from the Norwegian register of legal entities, and from people who know the market. Figures age, companies reorganise, and headcounts shrink as well as grow.</li>
-      <li><strong>AI-assisted tooling was used for the data passes</strong>: fetching pages, cross-checking registry records and drafting entries. The original list was plain manual research by the author, and every fact here is reviewed by a human before it lands, but treat it as a starting point for your own checks, not as due diligence.</li>
+      <li>Open a company name to inspect sources and dates. A listing may be based on a company statement, registry record or contributor report. AI-assisted research and drafting can introduce errors.</li>
+      <li>A “confirmed” figure is published or attested and may lack independent verification. The maintainer works at Experis and supplied its figure. Digital Trust’s founder supplied its figure.</li>
       <li><strong>The estimates are the weakest numbers here.</strong> They are labelled <span class="chip chip-estimated">estimated</span> everywhere they appear, and they can be replaced by a published figure or a named attestation at any time. A registry headcount is never used as a security staff count, because the registry reports whole entities.</li>
-      <li><strong>Ordering is by published numbers, not quality</strong>, and <strong>nothing here is a recommendation</strong>. No company is endorsed, ranked or paid for, and no vendor's work has been tested.</li>
+      <li><strong>Order reflects available figures</strong>, and <strong>nothing here is a recommendation</strong>. No company is endorsed, ranked or paid for, and no vendor's work has been tested.</li>
     </ul>
   </section>
 
@@ -239,20 +240,18 @@
         before the number.
       </p>
       <p>
-        Numbers are never invented. Where a figure is unknown the row says <span class="unknown">??</span>,
-        and CI fails the build if a number appears without a source URL behind it. Rows are re-checked
-        annually: CI warns at 12 months and fails at 24. Click any company name for its notes, its
+        Where the staff count is unknown the row says <span class="unknown">??</span>,
+        and automated checks flag records older than 12 months and reject those older than 24 months. Click any company name for its notes, its
         capability tags and its sources.
       </p>
       <p>
-        Vendors may correct facts about their own company but not remove competitors, and any company can
-        ask to be removed from the list entirely: the row is deleted from the dataset and every generated
-        file, with a line in the changelog recording that a removal request was honoured. Being listed is
-        not an accusation and leaving is not an admission of anything.
+        Anyone can suggest a correction with a public source. Include the date, legal entity, location
+        and roles counted. Disclose any affiliation. Companies may withdraw a figure or their listing.
+        GitHub issues are public. Leave out confidential information.
       </p>
       <p class="contribute">
         <a class="button button-primary" href="https://github.com/{{REPO}}/blob/main/CONTRIBUTING.md">[ add a company ]</a>
-        <a class="button" href="https://github.com/{{REPO}}/issues/new/choose">[ report a correction ]</a>
+        <a class="button" href="https://github.com/{{REPO}}/issues/new?template=dispute-figure.yml">[ dispute a figure ]</a>
         <a class="button" href="https://github.com/{{REPO}}/issues/new?template=remove-company.yml">[ ask to be removed ]</a>
         <a class="button" href="https://github.com/{{REPO}}">[ repository ]</a>
       </p>

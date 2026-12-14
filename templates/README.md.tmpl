@@ -1,48 +1,40 @@
 # Cybersecurity and information security companies in Norway
 
 [![validate](https://github.com/{{REPO}}/actions/workflows/validate.yml/badge.svg)](https://github.com/{{REPO}}/actions/workflows/validate.yml)
-[![companies](https://img.shields.io/badge/companies-{{TOTAL}}-blue)](#with-a-physical-office-in-norway)
-[![in-house%20staff%20counts](https://img.shields.io/badge/in--house%20staff%20counts-{{WITH_STAFF}}-green)](#with-a-physical-office-in-norway)
+[![companies](https://img.shields.io/badge/companies-{{TOTAL}}-blue)](#norwegian-registration-or-address)
+[![in-house%20staff%20counts](https://img.shields.io/badge/in--house%20staff%20counts-{{WITH_STAFF}}-green)](#norwegian-registration-or-address)
 {{CONFIRMED_BADGE}}
 [![last updated](https://img.shields.io/badge/last%20updated-{{LAST_UPDATED_BADGE}}-green)](#how-this-list-is-maintained)
 [![license: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](LICENSE)
 
-> **Started in 2023 by [Ahmad Abdur Rehman](https://ahmad.science/).** The original list covered
-> penetration testing companies in Norway: 39 of them in the
-> [2023 edition](https://ahmad.science/2023/02/24/33-pentest-firma-i-norge-sikkerhetstesting-inntrengingstesting/)
-> and past 50 in the
-> [2025 edition](https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/).
-> Three years of maintaining it showed how narrow "pentest" had become as a description of the market,
-> so this edition widens the scope to cybersecurity and information security providers, keeps every
-> company from the pentest list that belongs here, and credits the author who started it.
->
-> **Hiring, or scoping a security job?** The author is on
-> [LinkedIn](https://www.linkedin.com/in/ahmadscience/).
+Use this open directory to [find providers by service]({{SITE_URL}}) and explore Norway’s
+cybersecurity industry. Started in 2023 by [Ahmad Abdur Rehman](https://ahmad.science/),
+it grew from the penetration testing lists linked in [Credits](#credits-and-licence).
 
-A crowd-sourced directory of companies that sell cybersecurity and information security work **to
-customers in Norway**: penetration testing, red teaming and security assessment, 24/7 SOC and incident
-response, cloud and OT security, identity and access, forensics, GRC, privacy and security training.
+> **Disclaimer.** {{DISCLAIMER}}
 
-Two things make it useful rather than just long. First, every row says how many **in-house security
-staff** the company has, or that nobody has established it, because a lot of Norwegian security work is
-sold by companies that subcontract it to somebody else. Second, every row carries **capability tags**
-so a buyer can filter for what they actually need instead of reading {{TOTAL}} company blurbs.
+**Before buying**, ask who will do the work, which tasks go to partners, where data will be
+handled and what the contract covers. Check relevant references and certification scope directly.
+Employee totals can cover an entire group. Most security team sizes are unknown.
 
-The list comes first and the reasoning follows: the ordering rules, the caveats and the AI disclosure
-are further down this page.
+[Correct a listing](https://github.com/{{REPO}}/issues/new?template=update-company.yml) ·
+[Dispute a figure](https://github.com/{{REPO}}/issues/new?template=dispute-figure.yml) ·
+[Add a provider](https://github.com/{{REPO}}/issues/new?template=add-company.yml) ·
+[Request removal](https://github.com/{{REPO}}/issues/new?template=remove-company.yml)
 
 ## At a glance
 
-| | | 
+| Metric | Value |
 |---|---|
 | Companies listed | **{{TOTAL}}** |
-| In-house security staff counts known | **{{WITH_STAFF}}** |
+| Staff figures including estimates | **{{WITH_STAFF}}** |
 | Of those, confirmed (published or attested first-hand) | **{{CONFIRMED_STAFF}}** ({{PUBLISHED_STAFF}} published by the company, {{ATTESTED_STAFF}} attested) |
-| Labelled estimates, nobody standing behind them | **{{ESTIMATED_STAFF}}** |
-| Staff count still unknown | **{{UNKNOWN_STAFF}}** |
-| Delivering with their own staff | **{{IN_HOUSE}}** (plus {{MIXED}} mixed) |
-| Sourced through a partner network | **{{PARTNER}}** |
-| With an office in Norway | **{{WITH_OFFICE}}** |
+| Maintainer estimates | **{{ESTIMATED_STAFF}}** |
+| In-house count unknown (including crowd platforms) | **{{UNKNOWN_STAFF}}** |
+| Reported in-house delivery | **{{IN_HOUSE}}** (plus {{MIXED}} mixed) |
+| Reported partner delivery | **{{PARTNER}}** |
+| Delivery unknown | **{{DELIVERY_UNKNOWN}}** |
+| With a Norwegian registration or address | **{{WITH_OFFICE}}** |
 | With a confirmed Norwegian company registration | **{{WITH_ORG_NR}}** |
 | Publishing their own headcount | **{{WITH_EMPLOYEES}}** |
 | With any headcount figure (theirs or the registry's) | **{{WITH_ANY_HEADCOUNT}}** |
@@ -51,17 +43,14 @@ are further down this page.
 
 ## How to read the columns
 
-- **In-house security staff**: the consultants, testers, analysts and engineers on the company's own
-  payroll whose job is security. It is the number that answers "can they do this themselves", and it is
-  the hardest number to get: almost nobody publishes it, so the marker says what kind of claim it is and
-  the marker is worth more than the number:
+- **In-house security staff** covers people employed to deliver security work. Check the scope
+  label for broader figures. A `+` indicates a reported minimum. “Confirmed” identifies the
+  source of the claim. It does not imply an independent audit or availability for a project.
   - `published`: the company states the figure itself. **Confirmed**.
   - `attested`: a named person vouches for it first-hand, usually because they work there or have run the
     work themselves, and the company does not publish it. **Also confirmed**, and the source line says
     who and why they would know.
-  - `estimated`: nobody could confirm it, so the maintainer put a **guarded estimate** in, from having
-    worked in this market. It is rounded, it is labelled `estimated` everywhere it appears, and it should
-    be treated as a starting point rather than a fact.
+  - `estimated` is the maintainer’s assessment and may be wrong.
   - `crowd`: a crowdsourced platform's pool of contracted researchers, which is not a payroll. Those rows
     sort below every company with staff testers.
   - `??`: no number has been established yet. Click through to send it in.
@@ -71,14 +60,14 @@ are further down this page.
   count: it covers everyone, including people who never touch security work.
 - **Office in Norway**: `yes` requires a registered Norwegian entity or a published Norwegian address.
   `no` means no Norwegian entity was found, which is not the same as "no Norwegian staff".
-- **Delivery**: how the Norwegian work is actually done. `in-house` means the company's own employees do
+- **Delivery**: reported delivery model, which may vary by contract. `in-house` means the company's own employees do
   it, `mixed` means mostly own staff with subcontractors for peaks or specialisms, and `partner-sourced`
-  means there is no real delivery team here and the work is resold or subcontracted to somebody else.
+  means the provider resells or subcontracts work.
   `?` means it has not been established, which is a fact about the research rather than about the company.
   This column exists because a provider and a reseller look identical on a services page and are very
   different things to buy from.
 - **Speciality and capabilities**: one plain-language line on what the company is actually known for,
-  then the capability tags it publishes. The tags are the filter to use: they include offensive work
+  then tags summarising services described in the sources. The tags are the filter to use: they include offensive work
   (penetration testing, red teaming, purple teaming, social engineering, attack surface management,
   physical security, crypto audits), defensive work (SOC/MDR, incident response, threat intelligence,
   threat hunting, forensics, malware analysis, endpoint, network, email, IAM, PKI, data protection,
@@ -86,17 +75,15 @@ are further down this page.
   compliance, risk, privacy/GDPR, NIS2/DORA readiness, virtual CISO, training, tabletop exercises).
 - **Org. no.**: the nine-digit Norwegian organisasjonsnummer for the entity that delivers the Norwegian
   work, the reliable way to tell providers apart after renames and acquisitions.
-- **Last updated**: when a human last checked the row. Green within 6 months, amber to 12, red beyond.
+- **Last updated**: date of the recorded row review. Green within 6 months, amber to 12, red beyond.
 
-## With a physical office in Norway
+## Norwegian registration or address
 
 {{TABLE_PRIMARY}}
 
-## No physical office in Norway
+## No Norwegian registration or address established
 
-Lower priority here, and for good reason: these providers deliver to Norwegian customers remotely or from
-abroad. Some are excellent and several are much cheaper than local alternatives. Two of them are
-crowdsourcing platforms rather than consultancies, which is a different buying model entirely.
+Check the contracting entity, support hours and delivery location with each provider.
 
 {{TABLE_SECONDARY}}
 
@@ -110,11 +97,10 @@ traced to today's legal entity. Examples currently in the data:
 
 ## How this list is ordered
 
-1. **Tier first.** Companies with a physical office in Norway are listed first because that is what most
-   Norwegian buyers need. Companies without one are in a separate, lower-priority section.
-2. **In-house security staff, the primary signal.** A company that can staff the work itself sorts above
-   one whose count is only an estimate, which sorts above one where no count has been established. More
-   staff sorts higher within those groups. A crowdsourced researcher pool is not a payroll, so those rows
+1. **Local presence.** A Norwegian registration or published address puts a provider in the first group.
+   Verify whether a staffed office is available if your project requires one.
+2. **In-house staff figures.** Published or attested figures come first, followed by estimates
+   and then unknown counts. Larger figures sort higher within those groups. A crowdsourced researcher pool is not a payroll, so those rows
    sort below every company with staff. Where the number is not known the row shows `??` rather than a
    guess, and there is an [issue form](https://github.com/{{REPO}}/issues/new?template=update-company.yml)
    to send it in.
@@ -129,13 +115,13 @@ different propositions, and neither is ranked by quality here. Use the columns, 
 
 ## Read this before you rely on any number here
 
-- **These are aggregated numbers, and some of them are wrong.** They are collected from public sources,
-  from the Norwegian register of legal entities, and from people who know the market. Figures age,
-  companies reorganise, and headcounts shrink as well as grow.
-- **AI-assisted tooling was used for the data passes**: fetching pages, cross-checking registry records and
-  drafting entries. The original list was plain manual research by the author, and the facts in this
-  repository are reviewed by a human before they land, but treat every figure here as a starting point for
-  your own check rather than as due diligence.
+- **Sources vary.** A registration confirms an entity exists. It cannot establish team size,
+  service quality or availability. Service tags may be incomplete. Check dates and sources in the
+  [directory]({{SITE_URL}}) by opening a company name.
+- **AI-assisted research** includes fetching pages, comparing registry data and drafting entries.
+  Errors may survive review.
+- **Disclosure.** The maintainer works at Experis and supplied its staff figure. Digital Trust’s
+  founder supplied its figure. Both are first-hand statements.
 - **The estimates are the weakest numbers in the dataset.** They carry an `estimated` label wherever they
   appear, they are documented in [docs/methodology.md](docs/methodology.md#guarded-estimates), and they can
   be replaced by a published figure or a named attestation at any time.
@@ -149,9 +135,11 @@ different propositions, and neither is ranked by quality here. Use the columns, 
 
 ## Corrections, additions and removals
 
-- **Corrections with a source are the most valuable contribution there is.** Open an issue or a pull
-  request; a URL beats a memory every time.
-- **Vendors may correct their own row** and may not delete a competitor's.
+- Anyone can [suggest an update](https://github.com/{{REPO}}/issues/new?template=update-company.yml)
+  or submit a pull request. Give the source, date, legal entity, geography and roles counted.
+  Disclose your affiliation. GitHub issues and pull requests are public. Omit private information.
+- Companies can [dispute a claim or withdraw a number](https://github.com/{{REPO}}/issues/new?template=dispute-figure.yml)
+  without leaving the directory. See [how we review evidence](docs/methodology.md).
 - **Any company can ask to be removed from this list**, no reason required, and the removal is honoured.
   Open an issue with the [removal form](https://github.com/{{REPO}}/issues/new?template=remove-company.yml)
   and the row is deleted from the dataset and from every generated file on merge, with a line in
@@ -165,10 +153,8 @@ different propositions, and neither is ranked by quality here. Use the columns, 
 - **Data lives in [`data/companies/`](data/companies)**, one JSON file per company. That file is the single
   source of truth; this README, the [website]({{SITE_URL}}) and the CSV/JSON/YAML exports are all generated
   from it, so they cannot disagree.
-- **Every figure carries its source and its basis**, and CI fails the build if a number appears without
-  one. `scripts/validate.py` is the enforcement.
-- **Registry headcounts can never be passed off as security staff counts.** The validator refuses it,
-  because Enhetsregisteret reports the whole entity and not what it does.
+- CI checks staff figures for a matching source and basis. Reviewers check whether the source
+  supports the claim. Registry totals belong in the employees column.
 - **A delivery model cannot be asserted without a source**, and `partner-sourced` or `mixed` has to say how
   that was established.
 - **Rows are re-checked annually.** CI warns when a row is over 12 months old and fails at 24.

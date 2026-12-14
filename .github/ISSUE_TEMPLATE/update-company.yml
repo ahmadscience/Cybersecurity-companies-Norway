@@ -6,6 +6,12 @@ body:
   - type: markdown
     attributes:
       value: |
+        **This issue will be public.** Share public links only. Leave out personal contact details,
+        employee names, client information and confidential documents.
+
+  - type: markdown
+    attributes:
+      value: |
         Corrections are the most useful thing anyone can send. You may correct facts about your own
         company, just say so below. You may not use this to remove or disparage a competitor. If you
         want the company taken off the list entirely, use the removal form instead.
@@ -53,7 +59,10 @@ body:
     id: correct
     attributes:
       label: What should it say?
-      placeholder: 180 employees as of September 2026
+      description: |
+        For staff figures, include the date, legal entity, country or group, and whether the count
+        covers all employees or only security staff. Say if it is a minimum or includes contractors.
+      placeholder: Example AS had 12 in-house security staff in Norway in September 2026.
     validations:
       required: true
 
@@ -61,7 +70,7 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: A URL is what makes a correction mergeable. If nothing is published, say so: that itself is useful information.
+      description: A URL is what makes a correction mergeable. If nothing is published, say so and explain how you know.
       placeholder: https://example.no/om-oss
     validations:
       required: true

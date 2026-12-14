@@ -17,12 +17,6 @@
     "identity-access-management",
     "ai-security"
   ],
-  "security_staff": 9,
-  "security_staff_basis": "estimate",
-  "security_staff_is_minimum": true,
-  "security_staff_scope": "whole-company",
-  "security_staff_source": "https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates",
-  "security_staff_note": "In-house security staff: 9 or more. Guarded estimate by the list maintainer, not published by the company: the headcount this entity filed with Enhetsregisteret, which is a security-only business, so the whole payroll is security work.",
   "founded": "2020-12-09",
   "verification": "verified",
   "last_verified": "2026-09-22",
@@ -38,15 +32,9 @@
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/926277340",
       "type": "registry",
       "checked": "2026-09-22"
-    },
-    {
-      "url": "https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md#guarded-estimates",
-      "type": "estimate",
-      "checked": "2026-09-22",
-      "note": "In-house security staff: 9 or more. Guarded estimate by the list maintainer; not published by the company."
     }
   ],
-  "notes": "A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned. Identity and authorisation is the whole product, so the entity's registry headcount is usable as a guarded estimate.",
+  "notes": "A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned.",
   "brreg_employees": 9,
   "brreg_employees_as_of": "2026-03-11"
 }

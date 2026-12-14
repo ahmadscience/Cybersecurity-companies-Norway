@@ -1,15 +1,18 @@
 # Contributing
 
-Thank you for helping keep this list accurate. Corrections with a source are the most valuable
-contribution there is, more valuable than additions.
+[Correct a listing](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=update-company.yml)
+or [dispute your company's figures](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=dispute-figure.yml).
+Include a public source, the date, the legal entity and whether the figure covers Norway or a wider group.
+Distinguish security employees from total headcount and contractors. Disclose your connection.
+Issues and pull requests are public. Keep confidential information out of them.
 
-- **Adding a company:** [open an issue](../../issues/new/choose) or add one JSON file by hand.
+- **Adding a company:** [open an issue](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new/choose) or add one JSON file by hand.
 - **Fixing a fact:** same thing, and say what was wrong.
 - **Adding a capability tag or a speciality line:** welcome, as long as it is what the company itself
   publishes.
 - **Correcting your own company's row:** open an issue. You may correct your own facts; you may not
   delete or disparage a competitor.
-- **Asking to be removed:** open an issue with the [removal form](../../issues/new?template=remove-company.yml).
+- **Asking to be removed:** open an issue with the [removal form](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=remove-company.yml).
   No reason is required and the removal is honoured.
 - **Reporting a dead company or a rename:** open an issue with the new name and, if you have one, the
   link to the announcement.
@@ -163,7 +166,7 @@ something concrete to chase. Rows in that state are visible in the site's "Unver
 ## Removing a company
 
 Any company can ask to be removed. Open an issue with the
-[removal form](../../issues/new?template=remove-company.yml), or contact a maintainer privately if you
+[removal form](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=remove-company.yml), or contact a maintainer privately if you
 would rather not post in public. The row is deleted from the dataset and every generated file, and the
 changelog records that a removal request was honoured without naming who asked. A company can also ask
 for a single figure to be dropped while staying listed.

@@ -6,6 +6,17 @@ its most useful output.
 
 ## Unreleased
 
+### Directory review, 14 December 2026
+
+- Kept 26 registry totals in Employees and withdrew the corresponding security team estimates.
+  Contracted researcher pools are excluded from in-house statistics, filters and sorting.
+- Repaired the issue forms and added public correction links to each listing. Added a disclaimer,
+  buyer guidance and a reminder to keep private information out of public issues.
+- Updated sources for Accelerate, Itera and Sun Security. Added the DFØ award for Kovert.
+  Removed unsupported service tags for Kovert, Mily and Sun Security pending confirmation.
+- Fixed service overflow labels and partner filter counts. The dataset date includes source updates
+  while individual review dates remain separate.
+
 ### Added
 
 - **Digital Trust AS** (org.nr 931464191), contributed by its founder and CEO Michael Markevich

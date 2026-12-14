@@ -193,6 +193,13 @@ def main() -> int:
         if record.get("security_staff") is not None and basis is None:
             error(f"{where}: security_staff is set but security_staff_basis is missing")
         own_sources = record.get("sources") if isinstance(record.get("sources"), list) else []
+        if basis and record.get("security_staff") is None:
+            error(f"{where}: staff basis requires a figure")
+        if record.get("security_staff") is not None:
+            expected_type = "company-site" if basis == "crowd-platform" else basis
+            if not any(isinstance(s, dict) and s.get("type") == expected_type
+                       and s.get("url") == record.get("security_staff_source") for s in own_sources):
+                error(f"{where}: staff source must match the cited URL and evidence type")
         if basis == "attestation":
             vouched = [s for s in own_sources if isinstance(s, dict) and s.get("type") == "attestation"]
             if not vouched:
@@ -200,6 +207,11 @@ def main() -> int:
             elif not any(s.get("note") for s in vouched):
                 error(f"{where}: an attestation source must name who vouches for the figure")
         if basis == "estimate":
+            if record.get("security_staff_scope") == "whole-company" or (
+                record.get("brreg_employees") is not None
+                and record.get("security_staff") == record["brreg_employees"]
+            ):
+                error(f"{where}: a whole-entity headcount cannot establish an estimated security team size")
             estimated = [s for s in own_sources if isinstance(s, dict) and s.get("type") == "estimate"]
             if not estimated:
                 error(f"{where}: basis is estimate but no source of type 'estimate' says who estimated it")
@@ -241,8 +253,10 @@ def main() -> int:
                     warn(f"{where}: specialty should read as a sentence (no full stop needed at the end is fine)")
 
         capabilities = record.get("capabilities")
-        if not isinstance(capabilities, list) or not capabilities:
-            error(f"{where}: capabilities must be a non-empty list")
+        if not isinstance(capabilities, list):
+            error(f"{where}: capabilities must be a list")
+        elif not capabilities and (record.get("verification") == "verified" or not record.get("notes")):
+            error(f"{where}: explain missing capabilities in notes and mark the row partial or unverified")
         else:
             for capability in capabilities:
                 if capability not in CAPABILITIES:
@@ -300,7 +314,7 @@ def main() -> int:
         "with Norwegian office": count(lambda r: r.get("office_in_norway") is True),
         "with registry entity": len(org_numbers),
         "publishing a headcount": count(lambda r: r.get("employees_total") is not None),
-        "with a staff count": count(lambda r: r.get("security_staff") is not None),
+        "with a staff count": count(lambda r: r.get("security_staff") is not None and r.get("security_staff_basis") != "crowd-platform"),
         "with a confirmed staff count": count(lambda r: r.get("security_staff_basis") in {"company-site", "attestation"}),
         "with an estimated staff count": count(lambda r: r.get("security_staff_basis") == "estimate"),
         "delivering in-house": count(lambda r: r.get("delivery") == "in-house"),

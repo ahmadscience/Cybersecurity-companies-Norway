@@ -54,7 +54,7 @@ This has to be said plainly, because a clean table invites more trust than the d
 - **The original 2023 list was plain manual research.** The author built the 2023 edition by hand, and
   the 2025 edition extended it the same way. The AI-assisted pass is a property of the later dataset
   editions, not of the list's origins.
-- **Most staff counts are guarded estimates, and they say so.** They are labelled `estimated`
+- **Most security staff counts are unknown.** Maintainer estimates are labelled `estimated`
   wherever they appear and documented under "Guarded estimates" below.
 - **Corrections are welcome and expected.** If a figure is wrong, an issue with a source fixes it;
   that is why corrections are tracked in [`CHANGELOG.md`](../CHANGELOG.md).
@@ -116,15 +116,15 @@ strength:
 |---|---|---|
 | `company-site` | The company states a count itself. Carries a `security_staff_source`. | Yes |
 | `attestation` | A count vouched for first-hand by a named person who knows the company, typically someone who works there, rather than published by the company. The attester is named in the row. | Yes, but it is one person's word |
-| `estimate` | A **guarded estimate** by the list maintainer, from market knowledge and the registry record, with no company statement and no first-hand count behind it. Labelled `estimated` everywhere it appears. | No |
-| `crowd` | A crowdsourced platform's number of contracted researchers. A real published figure, but a crowd is not a payroll, so it does not count as in-house staff and does not lift a row in the order. | Not staff |
+| `estimate` | A **guarded estimate** by the list maintainer, from market knowledge, with no company statement and no first-hand count behind it. Labelled `estimated` everywhere it appears. | No |
+| `crowd-platform` | A crowdsourced platform's number of contracted researchers. A real published figure, but a crowd is not a payroll, so it does not count as in-house staff and does not lift a row in the order. | Not staff |
 
 "Confirmed" therefore means exactly one of two things: the company said it, or a named person vouched
-for it. Everything else is an estimate and is labelled as one.
+for it. This describes provenance and carries no independent assurance.
 
 Rules that hold for every value:
 
-- a `+` (as in `391+`) means the count is a stated **minimum**, and `security_staff_is_minimum` is set;
+- a `+` (as in `40+`) means the count is a stated **minimum**, and `security_staff_is_minimum` is set;
 - `security_staff_scope` records what the number actually counts when it is not a clean security-only
   figure: `security-only`, `security-and-it` (the team also does general IT), or `whole-company` (a
   company-wide figure that includes security staff);
@@ -140,24 +140,17 @@ was found, a fact about publishing rather than about skill.
 
 ### Guarded estimates
 
-A lot of security work in Norway is sold by companies that do not deliver it themselves, and the
-companies that do deliver it mostly do not publish how many people they employ to do it. Leaving every
-one of those rows as `??` would make the primary column useless exactly where a buyer most needs it,
-so a **guarded estimate** is used, under strict conditions:
+A registry total counts everyone employed by the entity, including support roles. Even a specialist
+firm’s total cannot establish a minimum security team size. Keep that figure in `brreg_employees`.
+If it is the only evidence, leave `security_staff` unset.
 
-- **It is only used for security-only businesses**, where the company's registered headcount is a
-  close proxy for its security staff because everyone on the payroll works on security. Nothing is
-  inferred for companies that also do general IT, consulting or managed services: those rows stay `??`.
-- **The estimate is the registry headcount, set as a floor**, with `security_staff_is_minimum` and
-  `security_staff_scope: whole-company` so nobody can read it as a measured split between security and
-  non-security staff.
-- **It says where it came from.** The row carries a source of type `estimate` whose note names the
-  maintainer, says the figure is not published by the company, and explains the derivation.
-- **It is the weakest basis above unknown**, and it is replaced the moment anything better arrives: a
-  published figure, a named attestation, or a correction with a source.
+An estimate must identify the estimator and explain the basis, date and scope. Use a source of type
+`estimate` and state what is uncertain. The validator rejects whole-company estimates and estimates
+that repeat the registry total. Reviewers check the reasoning. Prefer a published count or a named
+first-hand statement when available. A company may ask us to withdraw a figure.
 
-`security_staff_basis: estimate` is the label that makes this safe to publish. An estimate sorted and
-labelled like a number is useful; an estimate dressed up as a published figure is not.
+Researcher pools stay labelled `crowd-platform` in exports for compatibility. Exclude them from
+in-house totals and comparisons. Their in-house count is unknown.
 
 ### Delivery
 
@@ -168,7 +161,7 @@ page:
 |---|---|
 | `in-house` | The company's own employees deliver the work. |
 | `mixed` | Mostly own staff, with subcontractors for peaks or specialisms. |
-| `partner-network` | There is no real delivery team in Norway: the work is resold or subcontracted to another provider. |
+| `partner-network` | Work is resold or subcontracted to another provider. |
 | `unknown` | Not established. Shown as `?`. |
 
 **A delivery model cannot be asserted without a source** (`delivery_source`), and the weaker claims
@@ -214,8 +207,7 @@ Where no Norwegian entity exists, the field is `null` rather than borrowed from 
 
 ## How the list is ordered
 
-1. **Tier first.** Companies with a physical office in Norway are listed first, because that is what most
-   Norwegian buyers need. Companies without one are in a separate, lower-priority section.
+1. Providers with a Norwegian registration or published address appear first.
 2. **How well the staff figure is established**: confirmed counts (published or attested) first, then
    labelled estimates, then rows where no count could be established.
 3. **How many staff**, most first, within those groups.
