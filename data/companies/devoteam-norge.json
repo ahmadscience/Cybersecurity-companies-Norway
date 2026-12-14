@@ -9,19 +9,15 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.devoteam.com/no/",
-  "specialty": "Consultancy with a cyber trust practice: cloud security, identity and compliance.",
+  "specialty": "Cloud security controls, identity governance and compliance.",
   "capabilities": [
     "cloud-security",
     "identity-access-management",
-    "compliance",
-    "security-audit",
-    "security-architecture"
+    "compliance"
   ],
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.devoteam.com/no/",
@@ -31,15 +27,27 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980172015",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.devoteam.com/no/tjenester/cybersikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.devoteam.com/no/amazon-web-services/sikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "brreg_employees": 75,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 72,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "1998-07-01",
   "former_names": [
     "FORNEBU MANAGEMENT CONSULTING AS",
     "FORNEBU CONSULTING AS",
     "DEVOTEAM FORNEBU CONSULTING AS"
-  ]
+  ],
+  "notes": "The Norwegian service pages were reviewed through indexed text because direct requests were blocked."
 }

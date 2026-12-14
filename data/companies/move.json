@@ -9,37 +9,46 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://move.no",
-  "specialty": "Norwegian infrastructure consultancy with a practical, business-anchored security practice.",
+  "specialty": "Security operations, network architecture and risk advisory. Proact acquisition announced, subject to approval.",
   "capabilities": [
-    "cloud-security",
-    "identity-access-management",
+    "soc",
     "network-security",
-    "compliance",
     "security-architecture",
-    "penetration-testing"
+    "risk-management",
+    "compliance"
   ],
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://move.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/957597076",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://move.no/cybersecurity",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://move.no/aktuelt/move-blir-en-del-av-proact-ab",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "brreg_employees": 100,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 101,
+  "brreg_employees_as_of": "2026-11-11",
   "founded": "1990-04-10",
   "former_names": [
     "SYSTEM SENTERET AS",
     "MOVE SYSTEMS AS"
-  ]
+  ],
+  "notes": "Move announced the proposed transaction on 3 December 2026. It described Swedish approval as outstanding and expected closing around year-end."
 }

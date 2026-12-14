@@ -5,31 +5,49 @@
   "category": "norwegian",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Sandvika"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://norconsultdigital.no",
-  "specialty": "Public-sector IT house whose security consultants cover information security and audit.",
+  "specialty": "IT security for digital systems, with emphasis on data protection and reducing operational risk.",
   "capabilities": [
-    "security-audit",
-    "compliance",
-    "security-architecture",
-    "privacy-gdpr",
-    "risk-management"
+    "risk-management",
+    "data-security"
   ],
-  "notes": "Norconsult Digital is the IT company in the Norconsult group and states that it is an approved evaluation body with security-cleared consultants; the delivering entity needs confirming.",
-  "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "notes": "The website footer identifies Norconsult Digital AS. The registered address is in Sandvika.",
+  "verification": "verified",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://norconsultdigital.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/944101233",
+      "type": "registry",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://norconsultdigital.no/om-oss/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://norconsultdigital.no/tjenester/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "employees_total": 200,
-  "employees_source": "https://norconsultdigital.no",
-  "employees_note": "stated as over 200 employees",
-  "employees_as_of": "2026-09-22"
+  "employees_source": "https://norconsultdigital.no/om-oss/",
+  "employees_note": "Over 200 people across the company.",
+  "employees_as_of": "2026-12-14",
+  "org_nr": "944101233",
+  "legal_name": "NORCONSULT DIGITAL AS",
+  "founded": "1987-06-30",
+  "former_names": [
+    "Techno Cad AS",
+    "NORCONSULT INFORMASJONSSYSTEMER AS"
+  ]
 }

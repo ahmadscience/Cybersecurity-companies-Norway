@@ -7,26 +7,39 @@
   "office_cities": [
     "Bodø"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://spadeconsulting.no",
-  "specialty": "Northern Norway security and privacy consultancy: NIS2, GDPR and AI governance.",
+  "specialty": "Privacy and regulatory advice, staff awareness and tabletop exercises.",
   "capabilities": [
     "compliance",
     "privacy-gdpr",
     "nis2-dora",
-    "security-audit",
-    "vciso",
-    "awareness-training"
+    "awareness-training",
+    "tabletop-exercises"
   ],
-  "notes": "Small specialist consultancy based in Bodo; no Norwegian company registration was matched with confidence, so the row carries the company's own site as its source.",
-  "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "notes": "The organisation number on the website matches the sole proprietorship in Bodø.",
+  "verification": "verified",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://spadeconsulting.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915212352",
+      "type": "registry",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://spadeconsulting.no/cyber-tabletop",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
+  ],
+  "org_nr": "915212352",
+  "legal_name": "SPADE CONSULTING AMUND KRISTIANSEN",
+  "former_names": [
+    "BODØ KRISTIANSEN CLOTHING"
   ]
 }

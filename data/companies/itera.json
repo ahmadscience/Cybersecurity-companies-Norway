@@ -9,31 +9,24 @@
   "office_cities": [
     "Oslo"
   ],
-  "brreg_employees": 231,
-  "brreg_employees_as_of": "2026-09-14",
-  "specialty": "Norwegian consultancy with security testing, cloud security and architecture work.",
-  "capabilities": [
-    "penetration-testing",
-    "vulnerability-assessment",
-    "cloud-security",
-    "security-audit",
-    "security-architecture",
-    "devsecops"
-  ],
+  "brreg_employees": 228,
+  "brreg_employees_as_of": "2026-11-12",
+  "specialty": "Itera discusses secure cloud design. A current dedicated testing service remains unconfirmed.",
+  "capabilities": [],
   "founded": "1993-11-16",
   "former_names": [
     "NET WORKS AS",
     "ITERA NETWORKS AS"
   ],
-  "notes": "Registry history: NET WORKS AS -> ITERA NETWORKS AS -> ITERA NORGE AS.",
+  "notes": "The company discusses cloud security practices. The review did not establish a current separately offered security service.",
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/967948748",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -49,6 +42,11 @@
     },
     {
       "url": "https://www.itera.com/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.itera.com/no/skyteknologi-er-sikkert",
       "type": "company-site",
       "checked": "2026-12-14"
     }

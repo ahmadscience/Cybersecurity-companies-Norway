@@ -9,10 +9,7 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.truesec.com",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "Swedish security house whose Norwegian arm covers testing, incident response and MDR.",
+  "specialty": "Truesec acquired Binary Security in Oslo. The group offers offensive testing, incident response and managed detection.",
   "capabilities": [
     "penetration-testing",
     "red-teaming",
@@ -20,13 +17,12 @@
     "soc",
     "threat-intelligence",
     "digital-forensics",
-    "ot-ics-security",
-    "security-training"
+    "ot-ics-security"
   ],
-  "notes": "Truesec, a Nordic cybersecurity company, acquired Banshie in June 2025. Banshie was a Danish specialist in penetration testing, red teaming and ethical hacking, so it is listed as Nordic rather than Norwegian. The Norwegian presence is now Truesec Norway AS (org.nr 930577294, Oslo); that entity is the acquirer, so its founding date is not Banshie's.",
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "notes": "Truesec acquired Banshie and later Binary Security. The latter retains its own Norwegian registration. Count it within the same group for procurement comparisons.",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -43,12 +39,13 @@
     {
       "url": "https://www.truesec.com",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14",
+      "note": "Truesec reports 465+ specialists across the group. Do not add Binary Security to this figure."
     },
     {
       "url": "https://www.truesec.com/who-we-are",
       "type": "news",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.mainsights.io/ma-news/ik-partners-backed-truesec-acquires-danish-cybersecurity-firm-banshie",
@@ -58,7 +55,17 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/930577294",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.truesec.com/news/truesec-acquires-binary-security",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.truesec.com/service",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
   "founded": "2022-12-14",

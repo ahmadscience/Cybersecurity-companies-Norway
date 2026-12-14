@@ -6,6 +6,14 @@ its most useful output.
 
 ## Unreleased
 
+### Provider audit, 14 December 2026
+
+- [Reviewed all 88 original entries](docs/provider-review-2026-12-14.md). Removed Kovert AS after registry deletion and added Synja, Viking Security and Vivicta. The resulting 90 listings have 84 distinct Norwegian registrations.
+- Updated the Kleri Braathe and Tieto names. Linked Binary Security to Truesec, recorded the Synack and NetSPI merger, and flagged Move's pending acquisition.
+- Revised service tags, delivery claims, source dates and employee totals. Removed the EY estimate from the staffing column and retained the two earlier attestations with disclosure.
+- Registry refresh now flags deletion, bankruptcy and winding-up records for manual review. Its cache expires after one day.
+- Disclosed the maintainer's Experis affiliation in a separate banner and added a public GitHub sponsorship inquiry form.
+
 ### Directory review, 14 December 2026
 
 - Kept 26 registry totals in Employees and withdrew the corresponding security team estimates.

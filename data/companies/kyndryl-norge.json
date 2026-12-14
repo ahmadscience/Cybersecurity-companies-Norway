@@ -9,30 +9,34 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.kyndryl.com/no/en",
-  "specialty": "Infrastructure services provider with managed security, resilience and incident response.",
+  "specialty": "Managed security, identity and cyber recovery services from the global practice.",
   "capabilities": [
     "soc",
     "incident-response",
     "cloud-security",
     "backup-recovery",
-    "security-audit",
-    "identity-access-management"
+    "identity-access-management",
+    "threat-hunting"
   ],
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.kyndryl.com/no/en",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/926410350",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.kyndryl.com/us/en/cyber-security",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "brreg_employees": 53,
@@ -41,5 +45,6 @@
   "former_names": [
     "NFH 210101 AS",
     "IBM OCEAN NORWAY AS"
-  ]
+  ],
+  "notes": "Group service catalogue. Confirm which services and staff are available in Norway."
 }

@@ -8,33 +8,27 @@
   "office_cities": [
     "Oslo"
   ],
-  "specialty": "High-security systems integrator for crisis management and secure communications.",
+  "specialty": "Physical security systems including video surveillance, radar and perimeter alarms. Cyber services remain unconfirmed.",
   "capabilities": [
-    "security-architecture",
-    "physical-security",
-    "network-security",
-    "compliance"
+    "physical-security"
   ],
-  "delivery": "in-house",
   "office_in_norway": true,
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.racom.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/954537900",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     }
   ],
-  "delivery_source": "https://www.racom.no",
-  "delivery_note": "Recorded from the company's own description of how it staffs the work.",
-  "notes": "Added in the wider cybersecurity pass; the security practice is checked against the company's own service pages, so some capability tags may need confirming.",
+  "notes": "The reviewed catalogue focuses on physical security. Confirm any separate cybersecurity services directly.",
   "brreg_employees": 5,
   "brreg_employees_as_of": "2026-08-12",
   "founded": "1989-06-15"

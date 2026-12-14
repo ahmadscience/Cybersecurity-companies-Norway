@@ -1,29 +1,29 @@
 {
   "id": "synack",
-  "name": "Synack",
+  "name": "Synack / NetSPI",
   "website": "https://www.synack.com",
   "category": "international",
   "office_in_norway": false,
   "office_cities": [],
   "security_staff": 1500,
   "security_staff_basis": "crowd-platform",
-  "security_staff_source": "https://www.synack.com",
-  "security_staff_note": "The Synack Red Team is a crowd of 1,500+ contracted security researchers, not employees",
+  "security_staff_source": "https://www.synack.com/netspi-and-synack/",
+  "security_staff_note": "Global Synack Red Team researcher pool, not an in-house security staff count.",
   "delivery": "partner-network",
   "delivery_source": "https://www.synack.com",
-  "delivery_note": "The company's own materials describe work being resold or subcontracted rather than staffed from its own payroll.",
-  "specialty": "Crowdsourced penetration testing platform drawing on a large vetted researcher pool.",
+  "delivery_note": "Testing can draw on external researchers. This describes the platform model and does not exclude internal staff.",
+  "specialty": "Synack and NetSPI completed their merger in October 2026. Services include continuous testing and researcher-led assessments.",
   "capabilities": [
     "penetration-testing",
-    "red-teaming",
     "crowdsourced-testing",
     "vulnerability-assessment",
-    "attack-surface-management"
+    "attack-surface-management",
+    "social-engineering"
   ],
-  "notes": "No Norwegian entity registered; serves Norwegian customers remotely.",
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "notes": "NetSPI and Synack completed their merger on 5 October 2026. The contracted research community is global.",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -40,7 +40,19 @@
     {
       "url": "https://www.synack.com",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.synack.com/netspi-and-synack/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "1,500+ is a worldwide research community. It is excluded from employee totals."
+    },
+    {
+      "url": "https://www.synack.com/red-team/",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
-  ]
+  ],
+  "security_staff_is_minimum": true
 }

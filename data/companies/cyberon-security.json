@@ -9,31 +9,33 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.cyberonsecurity.no",
-  "specialty": "Norwegian-owned security provider for IT partners and mid-sized companies: pentest, SOC and endpoint work.",
+  "specialty": "Penetration testing, staff training, monitoring, email security and incident response.",
   "capabilities": [
     "penetration-testing",
     "soc",
     "incident-response",
-    "endpoint-security",
-    "email-security",
-    "awareness-training",
-    "identity-access-management"
+    "security-training",
+    "email-security"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.cyberonsecurity.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914235014",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.cyberonsecurity.no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "brreg_employees_as_of": "2026-02-11",

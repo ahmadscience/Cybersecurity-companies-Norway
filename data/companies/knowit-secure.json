@@ -9,23 +9,19 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.knowit.no",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "Knowit's security, privacy and technology-law unit: testing, governance and NIS2 work.",
+  "specialty": "Penetration testing and vulnerability management alongside privacy and legal advice.",
   "capabilities": [
     "penetration-testing",
-    "security-audit",
+    "vulnerability-assessment",
+    "vulnerability-management",
     "compliance",
     "privacy-gdpr",
-    "nis2-dora",
-    "incident-response",
-    "security-architecture"
+    "risk-management"
   ],
-  "notes": "Listed as \"Knowit Secure AS\", but no entity with that name exists in the registry. Knowit's Norwegian business is spread across several entities (Knowit Insight AS, Knowit Impact AS, Knowit Solutions Norway AS), all registered in Oslo. Needs a community member to confirm which entity the security testing services sit in today. The pentest edition could not find an entity for this name; the business sits in Knowit Cybersecurity & Law AS, which the registry confirms.",
+  "notes": "The former Knowit Secure listing is matched to Knowit Cybersecurity & Law AS. Other Knowit entities also operate in Norway.",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -47,7 +43,18 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913513657",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.knowit.no/hva-vi-tilbyr/cybersecurity-og-juss/teknisk-sikkerhet-og-sarbarhetsstyring/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.knowit.no/hva-vi-tilbyr/cybersecurity-og-juss/",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
   "brreg_employees": 15,

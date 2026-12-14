@@ -9,20 +9,15 @@
   "office_cities": [
     "Oslo"
   ],
-  "brreg_employees": 1875,
-  "brreg_employees_as_of": "2026-09-14",
-  "delivery": "in-house",
-  "delivery_source": "https://www.atea.no",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "Norway's largest IT infrastructure house, selling security architecture, operations and testing.",
+  "brreg_employees": 1882,
+  "brreg_employees_as_of": "2026-11-12",
+  "specialty": "IT security services including penetration testing, monitoring and incident response.",
   "capabilities": [
     "penetration-testing",
     "vulnerability-assessment",
-    "security-audit",
     "network-security",
-    "identity-access-management",
-    "cloud-security",
-    "endpoint-security"
+    "soc",
+    "incident-response"
   ],
   "founded": "1996-02-16",
   "former_names": [
@@ -34,14 +29,14 @@
     "ETERRA AS",
     "EMENTOR NORGE AS"
   ],
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/976239997",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -59,6 +54,19 @@
       "url": "https://www.atea.no",
       "type": "company-site",
       "checked": "2026-09-22"
+    },
+    {
+      "url": "https://www.atea.no/it-sikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.atea.no/media/b2jjnuoc/it_sikkerhetsguide_for_ledere.pdf?v=639142650350000000",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Atea reports over 200 InfoSec specialists at 22 Norwegian offices, including sales staff. No delivery-only split is given."
     }
-  ]
+  ],
+  "notes": "Atea reports over 200 InfoSec specialists at 22 Norwegian offices, including sales staff. No delivery-only split is given."
 }

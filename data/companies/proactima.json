@@ -9,20 +9,15 @@
   "office_cities": [
     "Stavanger"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.proactima.no",
-  "specialty": "Risk and resilience consultancy working across security, crisis and NIS2 readiness.",
+  "specialty": "Risk analysis, security advisory, preparedness and crisis exercises.",
   "capabilities": [
     "risk-management",
-    "compliance",
-    "nis2-dora",
-    "tabletop-exercises",
-    "security-audit",
-    "vciso"
+    "crisis-management",
+    "tabletop-exercises"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.proactima.no",
@@ -32,7 +27,13 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915641938",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://proactima.com/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "brreg_employees": 81,

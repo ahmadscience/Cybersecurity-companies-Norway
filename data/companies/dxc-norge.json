@@ -9,19 +9,18 @@
   "office_cities": [
     "Fyllingsdalen"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://dxc.com/no/en",
-  "specialty": "Global services provider with managed security services delivered from Norway.",
+  "specialty": "Global managed security operations, identity services and incident response.",
   "capabilities": [
     "soc",
     "incident-response",
     "cloud-security",
     "identity-access-management",
-    "compliance"
+    "compliance",
+    "threat-hunting"
   ],
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://dxc.com/no/en",
@@ -31,11 +30,22 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/958958455",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://dxc.com/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://dxc.com/solutions/cybersecurity",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "The 3,200+ security professionals are worldwide."
     }
   ],
-  "brreg_employees": 130,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 129,
+  "brreg_employees_as_of": "2026-10-13",
   "founded": "1990-10-01",
   "former_names": [
     "POLICY MANAGEMENT SYSTEMS NORDEN AS",
@@ -43,5 +53,6 @@
     "MYND AS",
     "CSC SOLUTIONS NORGE AS",
     "CSC NORGE AS"
-  ]
+  ],
+  "notes": "Group service catalogue. Confirm which services and staff are available in Norway."
 }

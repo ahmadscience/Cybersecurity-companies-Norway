@@ -12,27 +12,29 @@
   "delivery": "in-house",
   "delivery_source": "https://afry.com/en/services/operations-digital-solutions/cyber-security",
   "delivery_note": "The cyber security business area is staffed by the group's own engineers and advisers, with a named business unit manager for the area.",
-  "specialty": "Engineering and advisory group whose cyber security business area covers advice, design and operation for industry, energy, critical infrastructure and defence.",
+  "specialty": "Industrial cybersecurity engineering, risk analysis and testing for operational technology.",
   "capabilities": [
+    "ot-ics-security",
     "risk-management",
     "compliance",
     "security-architecture",
-    "ot-ics-security"
+    "penetration-testing",
+    "vulnerability-assessment"
   ],
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://afry.com/en/services/operations-digital-solutions/cyber-security",
       "type": "company-site",
-      "checked": "2026-09-22",
-      "note": "Cyber security service area with a named business unit manager"
+      "checked": "2026-12-14",
+      "note": "The cyber team of over 100 is described across the practice, without a Norwegian breakdown."
     },
     {
       "url": "https://afry.com/en/services/operations-digital-solutions/cyber-security/ot-cyber-security",
       "type": "company-site",
-      "checked": "2026-09-22",
+      "checked": "2026-12-14",
       "note": "OT cyber security as a published service: protecting production and reducing risk in industrial environments"
     },
     {
@@ -44,12 +46,17 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915229719",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://afry.com/no-no",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "notes": "Advansia, the Norwegian consultancy known for security advisory work, now trades as part of AFRY and the Norwegian entity is AFRY NORWAY AS. Registry history on this entity runs WR START UP 121 AS, AF REINERTSEN AS, AF ENGINEERING AS. The row is partial: the group's published cyber security offering is the source for the capability tags, the Norwegian-language unit page could not be read, and the Norwegian team should be re-checked after around 50 of its people, including digital and security leadership, left in 2025 and 2026 to found Viljr.",
-  "brreg_employees": 377,
-  "brreg_employees_as_of": "2026-09-14",
+  "notes": "The former Advansia listing is now under AFRY. Group-wide cybersecurity figures do not establish staffing in Norway.",
+  "brreg_employees": 369,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "2015-03-24",
   "former_names": [
     "WR START UP 121 AS",

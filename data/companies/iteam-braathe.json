@@ -1,26 +1,25 @@
 {
   "id": "iteam-braathe",
-  "name": "iTeam Braathe",
-  "legal_name": "ITEAM BRAATHE AS",
-  "website": "https://www.braathe.no",
+  "name": "Kleri Braathe",
+  "legal_name": "KLERI 1 AS",
+  "website": "https://braathe.no/",
   "category": "norwegian",
   "org_nr": "981933311",
   "office_cities": [
     "Rygge"
   ],
-  "specialty": "Ostfold managed services house selling endpoint, identity and security operations.",
+  "specialty": "Formerly iTeam Braathe. Managed detection and response, user training and backup.",
   "capabilities": [
-    "endpoint-security",
-    "identity-access-management",
-    "network-security",
     "soc",
-    "awareness-training"
+    "incident-response",
+    "awareness-training",
+    "backup-recovery",
+    "email-security"
   ],
-  "delivery": "in-house",
   "office_in_norway": true,
-  "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "verified",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.braathe.no",
@@ -30,23 +29,33 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/981933311",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://braathe.no/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://braathe.no/vi-leverer/sikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
-  "delivery_source": "https://www.braathe.no",
-  "delivery_note": "Recorded from the company's own description of how it staffs the work.",
-  "notes": "Added in the wider cybersecurity pass; the security practice is checked against the company's own service pages, so some capability tags may need confirming.",
-  "brreg_employees": 131,
-  "brreg_employees_as_of": "2026-09-14",
+  "notes": "The former iTeam Braathe AS is registered as Kleri 1 AS. The service site uses Kleri Braathe.",
+  "brreg_employees": 128,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "2000-03-28",
   "former_names": [
     "CLIENTPARTNER AS",
     "AXESSPARTNER AS",
     "BRAATHE GRUPPEN AS",
-    "BRAATHE AS"
+    "BRAATHE AS",
+    "ITEAM BRAATHE AS"
   ],
   "employees_total": 500,
-  "employees_source": "https://www.braathe.no",
-  "employees_note": "group-wide: over 500 staff across the iTeam group, of whom 131 are in this entity",
-  "employees_as_of": "2026-09-22"
+  "employees_source": "https://braathe.no/",
+  "employees_note": "Over 500 across the group, including other entities.",
+  "employees_as_of": "2026-12-14"
 }

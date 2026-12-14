@@ -2,25 +2,18 @@
   "id": "forvis-mazars",
   "name": "Forvis Mazars",
   "legal_name": "FORVIS MAZARS AS",
-  "website": "https://www.mazars.no",
+  "website": "https://www.forvismazars.com/no/no",
   "category": "norwegian",
   "org_nr": "979605994",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.mazars.no",
-  "specialty": "Audit and advisory firm covering information security audits, risk and privacy.",
-  "capabilities": [
-    "security-audit",
-    "compliance",
-    "risk-management",
-    "privacy-gdpr"
-  ],
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "specialty": "The Norwegian practice advertises legal compliance. A dedicated local cybersecurity offering remains unconfirmed.",
+  "capabilities": [],
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.mazars.no",
@@ -30,16 +23,27 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/979605994",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.forvismazars.com/no/no",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.forvismazars.com/no/no/vaar-ekspertise/advokattjenester/compliance",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
   "brreg_employees": 72,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "1998-01-30",
   "former_names": [
     "PANNELL KERR FORSTER REVISJON AS",
     "PKF REVISJON AS",
     "MAZARS REVISJON AS",
     "MAZARS AS"
-  ]
+  ],
+  "notes": "The Norwegian legal compliance page does not establish a dedicated cyber team or local cyber service catalogue."
 }

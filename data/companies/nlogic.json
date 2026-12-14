@@ -11,34 +11,42 @@
   ],
   "brreg_employees": 49,
   "brreg_employees_as_of": "2026-09-14",
-  "delivery": "in-house",
-  "delivery_source": "https://www.nlogic.no",
-  "specialty": "Norwegian cloud and security provider with 24/7 monitoring and incident response.",
+  "specialty": "Infrastructure and network security, monitoring and testing.",
   "capabilities": [
-    "soc",
-    "incident-response",
-    "cloud-security",
     "network-security",
-    "backup-recovery",
-    "compliance"
+    "soc",
+    "vulnerability-assessment",
+    "incident-response",
+    "penetration-testing"
   ],
   "founded": "2018-09-25",
   "former_names": [
     "NLOGIC II AS"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.nlogic.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/821678102",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.nlogic.no/losninger/sikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.nlogic.no/konsulenttjenester/",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ]
 }

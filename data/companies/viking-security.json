@@ -1,0 +1,45 @@
+{
+  "id": "viking-security",
+  "name": "Viking Security",
+  "website": "https://vikingsecurity.no/",
+  "category": "norwegian",
+  "org_nr": "938087377",
+  "office_in_norway": true,
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/938087377",
+      "type": "registry",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://vikingsecurity.no/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://vikingsecurity.no/personvern",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    }
+  ],
+  "legal_name": "VIKING SECURITY AS",
+  "office_cities": [
+    "Oslo"
+  ],
+  "founded": "2026-07-03",
+  "notes": "The service website and privacy notice identify Viking Security AS in Oslo.",
+  "verification": "verified",
+  "delivery": "in-house",
+  "delivery_source": "https://vikingsecurity.no/",
+  "delivery_note": "The provider describes its own consultants performing engagements.",
+  "specialty": "Oslo consultancy offering penetration tests, Microsoft 365 reviews and phishing simulations.",
+  "capabilities": [
+    "penetration-testing",
+    "awareness-training",
+    "compliance",
+    "privacy-gdpr"
+  ],
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)"
+}

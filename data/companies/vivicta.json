@@ -1,0 +1,55 @@
+{
+  "id": "vivicta",
+  "name": "Vivicta",
+  "website": "https://www.vivicta.com/no/",
+  "category": "nordic",
+  "org_nr": "931190628",
+  "office_in_norway": true,
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931190628",
+      "type": "registry",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.vivicta.com/no/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.vivicta.com/en/services/security-services/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.vivicta.com/en/newsroom/all-news-and-releases/press-releases/2025/tietoevry-tech-services-becomes-vivicta---the-transformation-partner-for-nordic-customers/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    }
+  ],
+  "legal_name": "VIVICTA AS",
+  "office_cities": [
+    "Oslo"
+  ],
+  "brreg_employees": 843,
+  "brreg_employees_as_of": "2026-10-13",
+  "founded": "2022-10-25",
+  "former_names": [
+    "TIETOEVRY CONNECT NORWAY AS",
+    "TIETOEVRY TECH SERVICES NORWAY AS"
+  ],
+  "notes": "Vivicta AS previously traded as Tietoevry Tech Services Norway AS. This business separated from Tietoevry in 2025.",
+  "verification": "partial",
+  "specialty": "Formerly Tietoevry Tech Services. Managed detection, incident response and identity lifecycle services.",
+  "capabilities": [
+    "soc",
+    "incident-response",
+    "identity-access-management",
+    "risk-management",
+    "compliance",
+    "nis2-dora"
+  ],
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)"
+}

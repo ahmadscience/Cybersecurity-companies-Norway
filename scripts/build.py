@@ -679,6 +679,9 @@ def main() -> int:
         "LAST_UPDATED": last_updated,
         "GENERATED": generated,
         "REPO": REPO,
+        "SUPPORT_URL": f"https://github.com/{REPO}/issues/new?template=sponsorship.yml",
+        "EXPERIS_URL": "https://www.experis.no/nb/v%C3%A5re-tjenester/kompetanseomr%C3%A5der/cybersikkerhet",
+        "AUDIT_PATH": "docs/provider-review-2026-12-14.md",
         "DISCLAIMER": DISCLAIMER,
         "SITE_URL": SITE_URL,
         # shields.io splits a badge on single dashes, so a date needs them doubled.
@@ -746,10 +749,10 @@ def main() -> int:
     )
     site = site.replace(
         "{{LEDE}}",
-        f"{counts['TOTAL']} companies that sell cybersecurity and information security work to customers in "
+        f"Explore {counts['TOTAL']} listings for cybersecurity and information security in "
         "Norway: penetration testing, red teaming and security assessment, 24/7 SOC and incident response, "
-        "cloud and OT security, identity, forensics, GRC and security training. Every row carries its source, "
-        "and the in-house staff figure says whether anyone has actually confirmed it.",
+        "cloud and OT security, identity, forensics, governance and training. "
+        "Open a company name to check the sources and limits of each claim.",
     )
     # Structured data lets search engines and AI answer engines read the page as
     # a dataset with a licence, a creator and downloadable files.
@@ -814,6 +817,7 @@ def main() -> int:
         "license": "CC BY 4.0",
         "attribution": "Started in 2023 by Ahmad Abdur Rehman (https://ahmad.science/, https://www.linkedin.com/in/ahmadscience/) as a list of penetration testing companies in Norway. Continued as an open dataset covering cybersecurity and information security companies.",
         "source_repository": f"https://github.com/{REPO}",
+        "provider_review": f"https://github.com/{REPO}/blob/main/{counts['AUDIT_PATH']}",
         "methodology": "https://github.com/" + REPO + "/blob/main/docs/methodology.md",
         "notes": [
             DISCLAIMER,

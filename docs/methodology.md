@@ -48,9 +48,8 @@ This has to be said plainly, because a clean table invites more trust than the d
   register of legal entities and from people who know the market. Figures age, companies reorganise,
   and headcounts shrink as well as grow. Treat every number as a claim with a source, not as fact.
 - **AI-assisted tooling was used for the data passes.** Scripts fetch pages, cross-check registry
-  records, surface candidate sentences and draft entries for review. A human reviews the result before
-  it lands in the dataset, and the validator refuses any figure with no source behind it. But
-  extraction and drafting were machine-assisted, and errors can survive review.
+  records, surface candidate sentences and draft entries for review. The [December review](provider-review-2026-12-14.md) used AI to compare public sources and draft
+  changes. Automated checks validate structure. Errors can survive review.
 - **The original 2023 list was plain manual research.** The author built the 2023 edition by hand, and
   the 2025 edition extended it the same way. The AI-assisted pass is a property of the later dataset
   editions, not of the list's origins.
@@ -202,7 +201,7 @@ Where no Norwegian entity exists, the field is `null` rather than borrowed from 
 | `partial` | Something in the row is still open, and `notes` says what. |
 | `unverified` | No verifiable presence was found. The row is kept and labelled rather than quietly deleted. |
 
-`last_verified` is the date a human last checked the row. The site shows green within 6 months, amber to
+`last_verified` is the latest record review date. `verified_by` identifies AI-assisted reviews. A registry refresh cannot renew an older attestation or confirm all services. The site shows green within 6 months, amber to
 12 months and red beyond, and CI warns past 12 months and fails past 24.
 
 ## How the list is ordered
@@ -255,8 +254,9 @@ are honoured because the list has no right to anyone's participation.
 ## Neutrality and money
 
 - No company pays to be listed, moved, ranked or removed.
-- No advertising, sponsorship or affiliate links anywhere in the dataset, the README, the site or the
-  exports.
+- The README and website separate project support and maintainer affiliations from provider data.
+  Sponsorship has no influence on inclusion, evidence, ordering or corrections. The maintainer works
+  at Experis. [Discuss sponsorship on GitHub](https://github.com/ahmadscience/Cybersecurity-companies-Norway/issues/new?template=sponsorship.yml).
 - Anyone with a commercial interest in a row must disclose it when contributing, and the disclosure
   stays in the pull request, which is public.
 - Maintainers do not accept an estimate as a payment in kind: if someone asks for a favourable figure,

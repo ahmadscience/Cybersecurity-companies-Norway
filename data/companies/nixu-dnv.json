@@ -9,24 +9,21 @@
   "office_cities": [
     "Høvik"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.dnv.com/cyber/services/",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "DNV Cyber, which absorbed the Nixu consultancy: IT and OT cyber security services, risk and regulatory work for industry, maritime, energy and defence.",
+  "specialty": "DNV Cyber incorporates Nixu and offers industrial security, managed defence, testing and identity services.",
   "capabilities": [
     "penetration-testing",
-    "vulnerability-assessment",
+    "red-teaming",
     "soc",
     "incident-response",
     "ot-ics-security",
-    "security-audit",
     "compliance",
-    "security-training"
+    "security-training",
+    "identity-access-management"
   ],
-  "notes": "Reported to the list as DNV Cyber AS, and there is no such entity: the cyber business sits in DNV AS (org.nr 945748931, Høvik), which is Norwegian-headquartered, while the brand DNV Cyber was formed when DNV absorbed the Finnish consultancy Nixu. The Nixu Norway AS entity from the 2023 edition no longer resolves in the registry, so DNV AS is the entity pinned here.",
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "notes": "DNV reports that Nixu, Applied Risk and DNV combined their cyber operations in 2024. Services are described at group level.",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -43,23 +40,28 @@
     {
       "url": "https://www.dnv.com/cyber/services/",
       "type": "company-site",
-      "checked": "2026-09-22",
-      "note": "Publishes IT and OT cyber security services, risk identification and prioritisation, and regulatory guidance"
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     },
     {
       "url": "https://www.dnv.com/cyber/",
       "type": "company-site",
-      "checked": "2026-09-22",
+      "checked": "2026-12-14",
       "note": "DNV Cyber as the group's cyber security business, including national security and defence, and maritime cyber security"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/945748931",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.dnv.com/cyber/about/",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "brreg_employees": 2341,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 2344,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "1988-01-01",
   "former_names": [
     "Det norske Veritas Classification A/S",

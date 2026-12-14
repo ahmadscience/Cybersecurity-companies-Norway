@@ -9,33 +9,39 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.miles.no",
-  "specialty": "Norwegian consultancy with security advisory, risk and cloud security services.",
+  "specialty": "Technology consultancy offering advice on AI security and secure architecture.",
   "capabilities": [
-    "security-audit",
-    "compliance",
-    "risk-management",
-    "cloud-security",
+    "ai-security",
     "security-architecture"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.miles.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/988340316",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.miles.no/fokus/ai-sikkerhet",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.miles.no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "brreg_employees": 248,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 240,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "2005-05-02",
   "former_names": [
     "MILES IT AS"

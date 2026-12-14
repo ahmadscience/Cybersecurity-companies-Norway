@@ -9,20 +9,18 @@
   "office_cities": [
     "Oslo"
   ],
-  "brreg_employees": 18,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 17,
+  "brreg_employees_as_of": "2026-10-13",
   "delivery": "in-house",
-  "delivery_source": "https://www.agendarisk.no",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "Risk and security advisory: management systems, audits, forensics and compliance.",
+  "delivery_source": "https://agendarisk.no/team",
+  "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement.",
+  "specialty": "Digital investigations, information security, privacy and crisis preparedness.",
   "capabilities": [
     "risk-management",
     "compliance",
-    "security-audit",
     "digital-forensics",
     "privacy-gdpr",
-    "nis2-dora",
-    "vciso"
+    "crisis-management"
   ],
   "founded": "2020-06-05",
   "former_names": [
@@ -30,13 +28,13 @@
   ],
   "notes": "Registry history: THAYSEN CONSULTING AS -> AGENDA RISK AS.",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/925206636",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -54,6 +52,23 @@
       "url": "https://www.agendarisk.no",
       "type": "company-site",
       "checked": "2026-09-22"
+    },
+    {
+      "url": "https://agendarisk.no/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://agendarisk.no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://agendarisk.no/team",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "The advisory roster identifies digital forensics and cyber investigation roles, without a separate Norway payroll count."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "deloitte-norge",
   "name": "Deloitte Norge",
   "legal_name": "DELOITTE AS",
-  "website": "https://www.deloitte.no",
+  "website": "https://www.deloitte.com/no/no.html",
   "category": "norwegian",
   "org_nr": "980211282",
   "office_in_norway": true,
@@ -10,21 +10,17 @@
     "Oslo"
   ],
   "delivery": "in-house",
-  "delivery_source": "https://www.deloitte.no",
-  "specialty": "Audit and advisory firm with cyber risk, testing, cloud security and incident response teams.",
+  "delivery_source": "https://www.deloitte.com/no/no/about/press-room/deloitte-godkjent-av-NSM-dataangrep.html",
+  "specialty": "Incident handling, cyber operations and advisory services through Deloitte Norway’s cyber practice.",
   "capabilities": [
-    "penetration-testing",
-    "security-audit",
-    "compliance",
-    "risk-management",
-    "cloud-security",
     "incident-response",
-    "privacy-gdpr",
-    "digital-forensics"
+    "soc",
+    "security-architecture",
+    "crisis-management"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.deloitte.no",
@@ -34,14 +30,31 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/980211282",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.deloitte.com/no/no.html",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.deloitte.com/no/no/about/press-room/deloitte-godkjent-av-NSM-dataangrep.html",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.deloitte.com/no/no/careers/discover-your-path/jobb-i-cyber.html",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "brreg_employees": 1227,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 1209,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "1998-10-01",
   "former_names": [
     "DELOITTE & TOUCHE STATSAUTORISERTE REVISORER AS",
     "DELOITTE STATSAUTORISERTE REVISORER AS"
-  ]
+  ],
+  "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement."
 }

@@ -9,30 +9,33 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.bouvet.no",
-  "specialty": "Norwegian technology consultancy with security architecture, testing and secure development.",
+  "specialty": "Security testing, identity management and risk assessment for digital services.",
   "capabilities": [
-    "security-architecture",
-    "application-security",
     "penetration-testing",
-    "cloud-security",
-    "devsecops",
-    "secure-development"
+    "vulnerability-assessment",
+    "identity-access-management",
+    "risk-management",
+    "cloud-security"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.bouvet.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/974442167",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.bouvet.no/vi-jobber-med/kompetansekategorier/sikkerhet",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "founded": "1995-05-03",

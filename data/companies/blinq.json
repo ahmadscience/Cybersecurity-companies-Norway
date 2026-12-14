@@ -12,16 +12,17 @@
   "delivery": "in-house",
   "delivery_source": "https://blinq.no/tjenester/",
   "delivery_note": "The company sells its own consultants' work, organised as service lines under one house; no subcontracting or resale is described.",
-  "specialty": "IT consultancy with a security and compliance line covering NIS2, DORA and the Norwegian digital security act, from policy and routines to technical measures.",
+  "specialty": "Security governance, regulatory readiness and security assessments.",
   "capabilities": [
     "nis2-dora",
     "compliance",
-    "security-architecture"
+    "security-audit",
+    "vciso"
   ],
   "founded": "2015-09-02",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://blinq.no/tjenester/",
@@ -38,12 +39,23 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915902170",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://blinq.no/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://blinq.no/tjenester/sikkerhet-og-compliance/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "notes": "A broad IT house (Oslo, Bergen and Trondheim) with security as one service line among cloud, network and Microsoft 365 work, so no staff estimate is recorded; reported to the list as a cybersecurity company.",
-  "brreg_employees": 45,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 43,
+  "brreg_employees_as_of": "2026-11-12",
   "former_names": [
     "INCEPTUM 913 AS"
   ]

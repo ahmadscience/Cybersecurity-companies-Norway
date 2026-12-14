@@ -12,19 +12,19 @@
   "delivery": "in-house",
   "delivery_source": "https://gritera.com/en/about-us/",
   "delivery_note": "The company describes its own advisers as the ones doing the work, and names them on the service pages.",
-  "specialty": "Information security advisory house: security governance and GRC, identity and access management, technical security, and crisis management.",
+  "specialty": "Information security governance, identity, technical security and crisis exercises.",
   "capabilities": [
     "risk-management",
     "compliance",
-    "nis2-dora",
     "identity-access-management",
     "security-architecture",
-    "crisis-management"
+    "tabletop-exercises",
+    "vciso"
   ],
   "founded": "2023-10-04",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://gritera.com/en/services/information-security/",
@@ -41,11 +41,31 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/832332402",
       "type": "registry",
-      "checked": "2026-09-22",
+      "checked": "2026-12-14",
       "note": "Registered purpose: services related to information security, including IT governance and cyber security"
+    },
+    {
+      "url": "https://gritera.com/om-oss/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://gritera.com/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://gritera.com/tjenester/informasjonssikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "notes": "Part of the Gritera group, alongside Gritera Advisory, Analytics and Quality; this is the entity that sells the security work.",
-  "brreg_employees": 31,
-  "brreg_employees_as_of": "2026-09-14"
+  "brreg_employees": 35,
+  "brreg_employees_as_of": "2026-11-12",
+  "employees_total": 160,
+  "employees_source": "https://gritera.com/om-oss/",
+  "employees_as_of": "2026-12-14",
+  "employees_note": "Over 160 employees across the wider group."
 }

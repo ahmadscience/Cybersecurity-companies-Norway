@@ -2,25 +2,22 @@
   "id": "easywave",
   "name": "Easywave",
   "legal_name": "EASYWAVE AS",
-  "website": "https://easywave.io",
+  "website": "https://easywave.no/",
   "category": "norwegian",
   "org_nr": "930800880",
   "office_cities": [
     "Moss"
   ],
-  "specialty": "Norwegian IT security provider for small and mid-sized businesses.",
+  "specialty": "Managed IT for smaller businesses including backup, endpoint and network protection.",
   "capabilities": [
+    "backup-recovery",
     "endpoint-security",
-    "email-security",
-    "network-security",
-    "awareness-training",
-    "backup-recovery"
+    "network-security"
   ],
-  "delivery": "in-house",
   "office_in_norway": true,
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://easywave.io",
@@ -30,11 +27,15 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/930800880",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://easywave.no/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
-  "delivery_source": "https://easywave.io",
-  "delivery_note": "Recorded from the company's own description of how it staffs the work.",
   "notes": "Added in the wider cybersecurity pass; the security practice is checked against the company's own service pages, so some capability tags may need confirming.",
   "brreg_employees_as_of": "2024-12-11",
   "founded": "2023-01-17"

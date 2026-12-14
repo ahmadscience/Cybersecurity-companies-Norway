@@ -1,0 +1,67 @@
+{
+  "id": "synja",
+  "name": "Synja",
+  "website": "https://synja.no/",
+  "category": "norwegian",
+  "org_nr": "930367133",
+  "office_in_norway": true,
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/930367133",
+      "type": "registry",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://synja.no/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://synja.no/tjenester/sikkerhetstesting/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://synja.no/personvern/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://synja.no/om-oss/",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    }
+  ],
+  "legal_name": "NETTKONSULT AS",
+  "office_cities": [
+    "Skedsmokorset",
+    "Oslo"
+  ],
+  "founded": "2022-11-21",
+  "former_names": [
+    "LILLE BUTIKKEN AS"
+  ],
+  "notes": "Synja identifies Nettkonsult AS as the legal entity. The website gives Oslo as the service location and the register lists Skedsmokorset.",
+  "verification": "verified",
+  "delivery": "in-house",
+  "delivery_source": "https://synja.no/om-oss/",
+  "delivery_note": "The provider describes its own consultants performing engagements.",
+  "specialty": "Security leadership, risk and privacy advice, AI security, penetration testing and phishing exercises.",
+  "capabilities": [
+    "risk-management",
+    "compliance",
+    "privacy-gdpr",
+    "nis2-dora",
+    "vciso",
+    "ai-security",
+    "penetration-testing",
+    "awareness-training",
+    "tabletop-exercises",
+    "secure-development",
+    "red-teaming",
+    "ot-ics-security"
+  ],
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)"
+}

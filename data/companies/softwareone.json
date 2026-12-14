@@ -2,7 +2,7 @@
   "id": "softwareone",
   "name": "SoftwareOne",
   "legal_name": "SOFTWAREONE AS",
-  "website": "https://www.crayon.no/",
+  "website": "https://www.softwareone.com/nb-no/",
   "category": "international",
   "org_nr": "991124810",
   "office_in_norway": true,
@@ -10,18 +10,18 @@
     "Oslo"
   ],
   "delivery": "in-house",
-  "delivery_source": "https://www.crayon.com/our-expertise/cloud-services/managed-security-posture/",
+  "delivery_source": "https://www.softwareone.com/nb-no/cloud-services/sikkerhet-i-sky",
   "delivery_note": "The security work is described as delivered by the company's own specialists and managed service, not resold.",
-  "specialty": "Software and cloud services group; the Norwegian company trades as Crayon and sells cloud, identity and managed security services alongside software licensing.",
+  "specialty": "Managed cloud security for Azure, Microsoft 365 and AWS, including monitoring and continuous penetration testing.",
   "capabilities": [
     "cloud-security",
-    "identity-access-management",
-    "endpoint-security"
+    "soc",
+    "penetration-testing"
   ],
   "founded": "2007-03-29",
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.softwareone.com/en/media-releases/2025/07/02/softwareone-successfully-completes-crayon-transaction",
@@ -30,20 +30,20 @@
       "note": "July 2025: SoftwareOne completed the acquisition of Crayon, and the two companies were combined"
     },
     {
-      "url": "https://www.crayon.com/our-expertise/cloud-services/managed-security-posture/",
-      "type": "company-site",
-      "checked": "2026-09-22",
-      "note": "Managed security service built around continuous monitoring and security hardening in cloud environments; the Crayon pages are now frozen and point readers to SoftwareOne"
-    },
-    {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/991124810",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.softwareone.com/nb-no/cloud-services/sikkerhet-i-sky",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
-  "notes": "Reported to the list as Crayon. Crayon Group was acquired by SoftwareOne in July 2025 and the Norwegian company is now SOFTWAREONE AS, still publishing under the Crayon brand at crayon.no. The row is partial because SoftwareOne's own service pages sit behind a bot filter and the Crayon pages are frozen, so the Norwegian security service list comes from those frozen pages and the merger announcement rather than a current page.",
-  "brreg_employees": 339,
-  "brreg_employees_as_of": "2026-09-14",
+  "notes": "Crayon joined SoftwareOne in 2025. The Norwegian service page is now published by SoftwareOne.",
+  "brreg_employees": 338,
+  "brreg_employees_as_of": "2026-11-12",
   "former_names": [
     "CRAYON NORGE AS",
     "CRAYON AS"

@@ -12,23 +12,19 @@
   "delivery": "mixed",
   "delivery_source": "https://www.ikomm.no",
   "delivery_note": "Runs its own security operations and has brought in Orange Cyberdefense expertise for part of its SOC delivery; recorded as mixed rather than pure in-house.",
-  "specialty": "Innlandet IT and security house running a security operations centre for the public sector.",
+  "specialty": "Security monitoring and incident coordination with an on-call response team.",
   "capabilities": [
     "soc",
-    "incident-response",
-    "cloud-security",
-    "network-security",
-    "compliance",
-    "security-architecture"
+    "incident-response"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.ikomm.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.orangecyberdefense.com/no/offering/managed-services/incident-response",
@@ -39,10 +35,16 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/991335846",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.ikomm.no/tjenester/sikkerhet",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
-  "brreg_employees": 168,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 167,
+  "brreg_employees_as_of": "2026-10-13",
   "founded": "2007-05-14"
 }

@@ -79,7 +79,7 @@ def _fetch(url: str, cache_key: str) -> dict:
     """GET JSON with an on-disk cache so repeated review runs stay cheap."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cached = CACHE_DIR / f"{cache_key}.json"
-    if cached.exists():
+    if cached.exists() and time.time() - cached.stat().st_mtime < 86400:
         try:
             return json.loads(cached.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
@@ -241,6 +241,7 @@ def registry_fields(candidate: dict, existing: dict | None = None) -> dict:
 
 def cmd_refresh(args: argparse.Namespace) -> int:
     updates = 0
+    needs_review = False
     for path, record in load_companies(args.id):
         org_nr = record.get("org_nr")
         if not org_nr:
@@ -251,6 +252,15 @@ def cmd_refresh(args: argparse.Namespace) -> int:
             candidate = _fetch(f"{API}/{org_nr}", f"entity-{org_nr}")
         except urllib.error.HTTPError as exc:
             print(f"ERROR {record['id']}: registry returned {exc.code} for org.nr {org_nr}")
+            continue
+
+        # Deleted entities still return HTTP 200 with a partial record.
+        flags = [key for key in ("slettedato", "konkurs", "underAvvikling",
+                                 "underTvangsavviklingEllerTvangsopplosning") if candidate.get(key)]
+        if flags:
+            reason = ", ".join(f"{key}={candidate[key]}" for key in flags)
+            print(f"REVIEW {record['id']}: {reason}. Check status and any successor before updating.")
+            needs_review = True
             continue
 
         fields = registry_fields(candidate, record)
@@ -275,7 +285,7 @@ def cmd_refresh(args: argparse.Namespace) -> int:
         print(f"\n{updates} record(s) differ. Re-run with --write to apply.")
     elif args.write:
         print(f"\n{updates} record(s) written.")
-    return 0
+    return 1 if needs_review else 0
 
 
 def main() -> int:

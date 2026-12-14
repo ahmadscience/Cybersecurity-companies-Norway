@@ -11,15 +11,13 @@
   ],
   "brreg_employees": 23,
   "brreg_employees_as_of": "2026-05-12",
-  "delivery": "in-house",
-  "delivery_source": "https://www.triple-s.no",
-  "specialty": "Small specialist house for industrial control system and OT security.",
+  "specialty": "Industrial cybersecurity, OT network protection, vulnerability management and training.",
   "capabilities": [
     "ot-ics-security",
     "network-security",
     "risk-management",
-    "security-architecture",
-    "vulnerability-assessment"
+    "vulnerability-management",
+    "security-training"
   ],
   "founded": "1990-11-02",
   "former_names": [
@@ -28,18 +26,24 @@
     "GOODTECH PRODUCTS AS"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.triple-s.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/958971184",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.triple-s.no/cybersecurity",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ]
 }

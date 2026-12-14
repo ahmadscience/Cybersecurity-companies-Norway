@@ -12,29 +12,48 @@
   "brreg_employees": 10,
   "brreg_employees_as_of": "2026-08-12",
   "delivery": "in-house",
-  "delivery_source": "https://shiftsecurity.no",
-  "specialty": "Zero Trust and secure networking specialist: microsegmentation, SASE and managed security.",
+  "delivery_source": "https://shiftsecurity.no/no/vare-ansatte",
+  "specialty": "Zero trust architecture, network segmentation and cloud security workshops.",
   "capabilities": [
     "network-security",
     "security-architecture",
     "cloud-security",
-    "soc",
-    "identity-access-management"
+    "ot-ics-security",
+    "iot-security",
+    "security-training"
   ],
   "founded": "2024-06-06",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://shiftsecurity.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/933831922",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://shiftsecurity.no/no/kompetanse",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://shiftsecurity.no/skysikkerhet",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://shiftsecurity.no/no/vare-ansatte",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "The roster includes consultants, architects and management without a security-only total."
     }
-  ]
+  ],
+  "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement."
 }

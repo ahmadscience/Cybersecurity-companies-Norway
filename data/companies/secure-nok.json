@@ -11,27 +11,22 @@
   ],
   "brreg_employees": 8,
   "brreg_employees_as_of": "2026-03-11",
-  "delivery": "in-house",
-  "delivery_source": "https://www.securenok.com",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "OT security monitoring for offshore and industrial environments.",
+  "specialty": "Monitoring and vulnerability visibility for industrial networks and operational technology.",
   "capabilities": [
     "ot-ics-security",
-    "soc",
-    "incident-response",
-    "vulnerability-assessment",
-    "network-security"
+    "network-security",
+    "vulnerability-assessment"
   ],
   "founded": "2020-01-14",
   "notes": "Trading as Secure-NOK. Two related entities exist: SECURE-NOK AS (org.nr 924577002, this row) and SECURE-NOK TECHNOLOGY AS (org.nr 996501965, formerly named SECURE-NOK AS). Both are registered in Sandnes; the split between them should be confirmed.",
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/924577002",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -48,7 +43,8 @@
     {
       "url": "https://www.securenok.com",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ]
 }

@@ -8,11 +8,11 @@
   "office_cities": [
     "Oslo"
   ],
-  "specialty": "Security architecture, information security management and risk assessments for IT and OT systems.",
+  "specialty": "A business profile describes security architecture and risk assessment. No working provider website was confirmed.",
   "capabilities": [],
   "verification": "partial",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (registry only, no company website confirmed)",
   "sources": [
     {
       "url": "https://www.proff.no/selskap/sun-security-as/-/it-konsulenter-og-r%C3%A5dgivning/IFDBNPD03DC",
@@ -22,7 +22,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/929371585",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     }
   ],
   "brreg_employees_as_of": "2024-11-16",

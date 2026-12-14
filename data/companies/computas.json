@@ -9,33 +9,34 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://computas.com",
-  "specialty": "Public-sector technology consultancy with security, privacy and compliance advisory.",
+  "specialty": "IT security services including data protection and recovery planning.",
   "capabilities": [
-    "security-audit",
-    "compliance",
-    "privacy-gdpr",
-    "security-architecture",
-    "risk-management"
+    "data-security",
+    "backup-recovery"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://computas.com",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/986352325",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://computas.com/tjenester/sikkerhet/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
-  "brreg_employees": 325,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 290,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "2003-11-25",
   "former_names": [
     "AS STARTSKUDDET 488",

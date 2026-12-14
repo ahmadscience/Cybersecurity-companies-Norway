@@ -9,17 +9,14 @@
   "office_cities": [
     "Oslo"
   ],
-  "brreg_employees": 54,
-  "brreg_employees_as_of": "2026-09-14",
-  "delivery": "in-house",
-  "delivery_source": "https://sicra.no",
-  "specialty": "Norwegian IT operations house with a SOC service for monitoring and response.",
+  "brreg_employees": 56,
+  "brreg_employees_as_of": "2026-11-12",
+  "specialty": "Security operations, incident support and technical assessments.",
   "capabilities": [
     "soc",
     "incident-response",
-    "cloud-security",
-    "network-security",
-    "compliance"
+    "security-architecture",
+    "vulnerability-assessment"
   ],
   "founded": "2023-11-07",
   "former_names": [
@@ -27,8 +24,8 @@
     "SICRA 2 AS"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://sicra.no",
@@ -38,7 +35,18 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/932538067",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://sicra.no/no/kunnskap/innsikter",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://sicra.no/no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ]
 }

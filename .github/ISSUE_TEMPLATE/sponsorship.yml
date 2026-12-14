@@ -1,0 +1,23 @@
+name: Sponsor the directory
+description: Discuss supporting the open directory and its maintenance
+title: "Sponsorship inquiry: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping maintain this public directory. Sponsorship gives no control over
+        listings, ordering, staffing figures or reviews. This is a public conversation.
+        Keep payment details, personal contact information and confidential terms out of the issue.
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation or public GitHub name
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like to support the project?
+      description: Share a brief proposal. The maintainer can reply here to discuss next steps.
+    validations:
+      required: true

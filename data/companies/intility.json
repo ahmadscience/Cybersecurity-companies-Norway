@@ -9,20 +9,17 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.intility.no",
-  "specialty": "Norwegian cloud platform provider whose security services cover network, identity and compliance.",
+  "specialty": "Integrated security operations, network protection and vulnerability assessment.",
   "capabilities": [
-    "cloud-security",
+    "soc",
+    "incident-response",
     "network-security",
-    "identity-access-management",
-    "compliance",
-    "backup-recovery",
-    "soc"
+    "vulnerability-assessment",
+    "email-security"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.intility.no",
@@ -32,11 +29,22 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/981967070",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://intility.com/no",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://intility.com/no/hva-gjor-vi/sikkerhet-compliance",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
-  "brreg_employees": 664,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 663,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "2000-04-27",
   "former_names": [
     "I-TILITY AS"

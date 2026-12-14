@@ -12,35 +12,44 @@
   "delivery": "in-house",
   "delivery_source": "https://www.o3c.no/",
   "delivery_note": "A boutique consultancy that describes advising, assessing and operating alongside its clients, which means its own consultants do the work.",
-  "specialty": "Boutique consultancy for cloud, platform and AI security, working with Nordic enterprises and scale-ups.",
+  "specialty": "Cloud and platform security consulting covering containers, applications and AI.",
   "capabilities": [
     "cloud-security",
     "container-security",
     "security-architecture",
     "ai-security",
-    "application-security",
-    "secure-development",
-    "security-audit",
-    "security-training"
+    "application-security"
   ],
   "founded": "2022-06-30",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.o3c.no/",
       "type": "company-site",
-      "checked": "2026-09-22",
+      "checked": "2026-12-14",
       "note": "Describes the practice as cloud, platform and AI security for Nordic enterprises and scale-ups, with platform security design, managed cloud security and work alongside client teams"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/929553160",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.o3c.no/services",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.o3c.no/about",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "The firm reports 13 experts without a Norway-specific breakdown."
     }
   ],
-  "notes": "O3 CYBER AS is the operating company; O3C TOPCO AS (org.nr 938170894) is the holding entity.",
-  "brreg_employees": 11,
-  "brreg_employees_as_of": "2026-09-14"
+  "notes": "The firm reports 13 experts without a Norway-specific breakdown.",
+  "brreg_employees": 13,
+  "brreg_employees_as_of": "2026-11-12"
 }

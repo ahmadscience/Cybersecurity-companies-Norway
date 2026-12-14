@@ -14,54 +14,38 @@
   "security_staff_is_minimum": true,
   "security_staff_scope": "whole-company",
   "security_staff_source": "https://github.com/ahmadscience/Cybersecurity-companies-Norway/pull/2",
-  "security_staff_note": "Attested by Michael Markevich (@michael-markevich), founder and CEO of Digital Trust AS, who submitted this row and declared the conflict of interest. Enhetsregisteret lists 0 employees, so the figure rests on the founder's word rather than the registry.",
-  "brreg_employees": 0,
-  "brreg_employees_as_of": "2026-10-13",
+  "security_staff_note": "Attested by Michael Markevich (@michael-markevich), founder and CEO of Digital Trust AS, who submitted this row and declared the conflict of interest. The register does not currently supply an employee total. Attestation recorded 2026-10-13.",
   "delivery": "in-house",
   "delivery_source": "https://digital-trust.no",
-  "delivery_note": "Delivery model recorded from the company's own description of how it staffs the work.",
-  "specialty": "A boutique cybersecurity consultancy and security software vendor headquartered in Norway.",
+  "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement.",
+  "specialty": "Security leadership, application testing, audit readiness, privacy and incident support for growing companies.",
   "capabilities": [
     "penetration-testing",
-    "red-teaming",
-    "purple-teaming",
-    "social-engineering",
-    "vulnerability-assessment",
-    "ai-security",
     "application-security",
-    "code-review",
-    "devsecops",
-    "security-architecture",
-    "soc",
-    "incident-response",
-    "crisis-management",
-    "digital-forensics",
-    "data-security",
-    "cloud-security",
-    "security-audit",
-    "compliance",
+    "mobile-security",
     "risk-management",
+    "compliance",
     "privacy-gdpr",
     "nis2-dora",
     "vciso",
-    "security-training",
-    "awareness-training",
+    "incident-response",
     "tabletop-exercises"
   ],
   "founded": "2023-05-05",
-  "verification": "verified",
-  "last_verified": "2026-10-13",
-  "verified_by": "@michael-markevich",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931464191",
       "type": "registry",
-      "checked": "2026-10-13"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://digital-trust.no",
       "type": "company-site",
-      "checked": "2026-10-13"
+      "checked": "2026-12-14",
+      "note": "4+ attested by the founder for the company as a whole. No separate Norwegian practitioner count found."
     },
     {
       "url": "https://thecyberhive.eu/vendors/digital-trust",
@@ -75,5 +59,6 @@
       "checked": "2026-10-13",
       "note": "In-house security staff of 4 attested by Michael Markevich, founder and CEO (declared conflict of interest)."
     }
-  ]
+  ],
+  "notes": "4+ attested by the founder for the company as a whole. No separate Norwegian practitioner count found."
 }

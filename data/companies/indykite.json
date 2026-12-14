@@ -2,7 +2,7 @@
   "id": "indykite",
   "name": "IndyKite",
   "legal_name": "INDYKITE NORWAY AS",
-  "website": "https://www.indykite.com/",
+  "website": "https://www.indykite.ai/",
   "category": "international",
   "org_nr": "926277340",
   "office_in_norway": true,
@@ -12,15 +12,14 @@
   "delivery": "in-house",
   "delivery_source": "https://www.indykite.com/",
   "delivery_note": "The platform and its engineering are the company's own; the Norwegian entity is the group's development and delivery company.",
-  "specialty": "Identity and authorisation platform that controls what people, services and AI agents are allowed to reach at runtime.",
+  "specialty": "Identity and access controls for applications, data and AI agents.",
   "capabilities": [
-    "identity-access-management",
-    "ai-security"
+    "identity-access-management"
   ],
   "founded": "2020-12-09",
-  "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "verification": "partial",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.indykite.com/",
@@ -31,7 +30,13 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/926277340",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.indykite.ai/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "notes": "A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned.",

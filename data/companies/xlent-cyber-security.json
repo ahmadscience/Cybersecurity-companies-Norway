@@ -11,34 +11,39 @@
   ],
   "brreg_employees": 6,
   "brreg_employees_as_of": "2026-09-14",
-  "delivery": "in-house",
-  "delivery_source": "https://www.xlent.no",
-  "specialty": "Norwegian arm of the Xlent group: security advisory and consultants on assignment.",
+  "specialty": "Cyber risk advisory, security leadership and red and purple team exercises.",
   "capabilities": [
-    "security-audit",
-    "cloud-security",
+    "red-teaming",
+    "purple-teaming",
+    "risk-management",
     "compliance",
-    "security-architecture",
-    "identity-access-management"
+    "nis2-dora",
+    "vciso"
   ],
   "founded": "2023-06-21",
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.xlent.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931938142",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.xlent.no/tjenester/cyber-security/",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
     }
   ],
   "employees_total": 550,
   "employees_source": "https://www.xlent.no",
-  "employees_note": "group-wide: 550 employees in Norway and Sweden",
-  "employees_as_of": "2026-09-22"
+  "employees_note": "Across Norway and Sweden.",
+  "employees_as_of": "2026-12-14"
 }

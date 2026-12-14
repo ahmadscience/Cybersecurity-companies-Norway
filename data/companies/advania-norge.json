@@ -9,36 +9,53 @@
   "office_cities": [
     "Oslo"
   ],
-  "delivery": "in-house",
-  "delivery_source": "https://www.advania.no",
-  "specialty": "Nordic managed services group selling security operations, identity and cloud security.",
+  "specialty": "Security operations, network protection and incident response including forensic investigation.",
   "capabilities": [
-    "cloud-security",
-    "identity-access-management",
     "network-security",
+    "identity-access-management",
     "soc",
-    "backup-recovery",
-    "endpoint-security"
+    "incident-response",
+    "digital-forensics"
   ],
   "verification": "verified",
-  "last_verified": "2026-09-22",
-  "verified_by": "@ahmadscience",
+  "last_verified": "2026-12-14",
+  "verified_by": "Codex (AI-assisted public source review)",
   "sources": [
     {
       "url": "https://www.advania.no",
       "type": "company-site",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/992009241",
       "type": "registry",
-      "checked": "2026-09-22"
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.advania.no/om-oss",
+      "type": "company-site",
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.advania.no/produkter-tjenester/it-sikkerhet",
+      "type": "company-site",
+      "checked": "2026-12-14",
+      "note": "Service scope reviewed for the directory."
+    },
+    {
+      "url": "https://www.advania.no/produkter-tjenester/it-sikkerhet/incident-response-team",
+      "type": "company-site",
+      "checked": "2026-12-14"
     }
   ],
-  "brreg_employees": 736,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 796,
+  "brreg_employees_as_of": "2026-11-12",
   "founded": "2007-11-12",
   "former_names": [
     "ITELLO AS"
-  ]
+  ],
+  "employees_total": 835,
+  "employees_source": "https://www.advania.no/om-oss",
+  "employees_as_of": "2026-12-14",
+  "employees_note": "Company employees across business areas."
 }
