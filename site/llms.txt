@@ -52,7 +52,7 @@ https://ahmadscience.github.io/Cybersecurity-companies-Norway/.
 - [Konfitech](https://www.konfitech.com): SOC monitoring, security audit and compliance advice; Oslo; org.nr 933170535; partial
 - [KPMG Norge](https://www.kpmg.no): Security testing, incident investigation, identity services and preparedness exercises; Oslo, Arendal, Bergen; org.nr 935174627
 - [Miles](https://www.miles.no): Technology consultancy offering advice on AI security and secure architecture; Oslo, Bergen, Haugesund; org.nr 988340316
-- [Mily](https://mily.no): The website could not be verified. Current services and availability are unknown; Oslo; org.nr 926289055; partial
+- [Mily](https://mily.no): Penetration testing, incident handling and digital investigation; Oslo; org.nr 926289055; partial
 - [Mnemonic](https://www.mnemonic.io/): Managed detection and incident response, threat intelligence, industrial security and TIBER red teaming; Oslo, Sandnes, Trondheim; org.nr 982089549
 - [Move](https://move.no): Security operations, network architecture and risk advisory. Proact acquisition announced, subject to approval; Oslo; org.nr 957597076; partial
 - [Nemko](https://www.nemko.com/no/services/cybersecurity): Penetration testing of Android and iOS applications; Arendal; org.nr 917619999; partial

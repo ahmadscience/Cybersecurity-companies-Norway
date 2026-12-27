@@ -47,6 +47,12 @@
       "url": "https://www.softwareone.com/nb-no/cloud-services/sikkerhet-i-sky",
       "type": "company-site",
       "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.softwareone.com/nb-no/digital-workplace-services/workplace-security/emea/managed-soc-service",
+      "type": "company-site",
+      "checked": "2026-12-27",
+      "note": "search engine excerpt of the company's own page, page not opened: managed SOC service, delivered from SOCs in Europe"
     }
   ]
 }
