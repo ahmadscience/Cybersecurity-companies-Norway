@@ -7,16 +7,28 @@
   "org_nr": "988340316",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Bergen",
+    "Haugesund",
+    "Ringsaker",
+    "Stavanger",
+    "Trondheim",
+    "Ålesund"
   ],
+  "brreg_employees": 238,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Technology consultancy offering advice on AI security and secure architecture.",
-  "capabilities": [
+  "services": [
     "ai-security",
     "security-architecture"
   ],
+  "founded": "2005-05-02",
+  "former_names": [
+    "MILES IT AS"
+  ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.miles.no",
@@ -26,24 +38,17 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/988340316",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.miles.no/fokus/ai-sikkerhet",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.miles.no/tjenester",
       "type": "company-site",
       "checked": "2026-12-14"
     }
-  ],
-  "brreg_employees": 240,
-  "brreg_employees_as_of": "2026-11-12",
-  "founded": "2005-05-02",
-  "former_names": [
-    "MILES IT AS"
   ]
 }

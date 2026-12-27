@@ -3,13 +3,13 @@
   "name": "Bugcrowd",
   "website": "https://www.bugcrowd.com",
   "category": "international",
+  "pentest_list": true,
   "office_in_norway": false,
-  "office_cities": [],
   "delivery": "partner-network",
   "delivery_source": "https://www.bugcrowd.com",
   "delivery_note": "Testing can draw on external researchers. This describes the platform model and does not exclude internal staff.",
   "specialty": "Crowdsourced vulnerability discovery, bug bounty programmes, pentesting and red teaming.",
-  "capabilities": [
+  "services": [
     "bug-bounty-platform",
     "crowdsourced-testing",
     "penetration-testing",
@@ -20,7 +20,7 @@
   "notes": "No Norwegian entity registered; serves Norwegian customers remotely.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -37,8 +37,7 @@
     {
       "url": "https://www.bugcrowd.com",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.bugcrowd.com/solutions/",

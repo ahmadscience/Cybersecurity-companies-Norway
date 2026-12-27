@@ -4,34 +4,49 @@
   "legal_name": "KPMG AS",
   "website": "https://www.kpmg.no",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "935174627",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Arendal",
+    "Bergen",
+    "Drammen",
+    "Hamar",
+    "Kristiansand",
+    "Sandefjord",
+    "Stavanger",
+    "Tromsø",
+    "Trondheim"
   ],
-  "brreg_employees": 1464,
-  "brreg_employees_as_of": "2026-11-12",
+  "employees_total": 1700,
+  "employees_source": "https://kpmg.com/no/nb/om-oss.html",
+  "employees_note": "Stated as about 1 700 in Norway.",
+  "employees_as_of": "2026-12-27",
+  "brreg_employees": 1453,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Security testing, incident investigation, identity services and preparedness exercises.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "incident-response",
     "digital-forensics",
     "identity-access-management",
     "tabletop-exercises",
-    "nis2-dora"
+    "nis2-dora",
+    "compliance"
   ],
   "founded": "1984-09-01",
   "former_names": [
     "KPMG PEAT MARWICK AS"
   ],
   "verification": "verified",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/935174627",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -63,12 +78,7 @@
     {
       "url": "https://kpmg.com/no/nb/tjenester/sikkerhet-beredskap.html",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "employees_total": 1700,
-  "employees_source": "https://kpmg.com/no/nb/om-oss.html",
-  "employees_as_of": "2026-12-14",
-  "employees_note": "Approximately 1,700 employees in Norway across practices."
+  ]
 }

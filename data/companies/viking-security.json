@@ -1,45 +1,53 @@
 {
   "id": "viking-security",
   "name": "Viking Security",
+  "legal_name": "VIKING SECURITY AS",
   "website": "https://vikingsecurity.no/",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "938087377",
   "office_in_norway": true,
+  "office_cities": [
+    "Oslo"
+  ],
+  "delivery": "in-house",
+  "delivery_source": "https://vikingsecurity.no/",
+  "delivery_note": "The provider describes its own consultants performing engagements.",
+  "specialty": "Oslo consultancy offering penetration tests, Microsoft 365 reviews and phishing simulations.",
+  "services": [
+    "penetration-testing",
+    "awareness-training",
+    "compliance",
+    "privacy-gdpr",
+    "risk-management"
+  ],
+  "founded": "2026-07-03",
+  "notes": "Founded in July 2026. The registry shows no registered employees for this entity.",
+  "verification": "verified",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/938087377",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://vikingsecurity.no/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-26",
+      "note": "service and price list"
     },
     {
       "url": "https://vikingsecurity.no/personvern",
       "type": "company-site",
       "checked": "2026-12-14"
+    },
+    {
+      "url": "https://vikingsecurity.no/pentest",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "web and mobile penetration testing; publishes the org.nr"
     }
-  ],
-  "legal_name": "VIKING SECURITY AS",
-  "office_cities": [
-    "Oslo"
-  ],
-  "founded": "2026-07-03",
-  "notes": "The service website and privacy notice identify Viking Security AS in Oslo.",
-  "verification": "verified",
-  "delivery": "in-house",
-  "delivery_source": "https://vikingsecurity.no/",
-  "delivery_note": "The provider describes its own consultants performing engagements.",
-  "specialty": "Oslo consultancy offering penetration tests, Microsoft 365 reviews and phishing simulations.",
-  "capabilities": [
-    "penetration-testing",
-    "awareness-training",
-    "compliance",
-    "privacy-gdpr"
-  ],
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)"
+  ]
 }

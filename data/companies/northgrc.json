@@ -9,8 +9,10 @@
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 6,
+  "brreg_employees_as_of": "2026-10-12",
   "specialty": "Governance software and advisory services for risk, privacy, audits and compliance.",
-  "capabilities": [
+  "services": [
     "compliance",
     "risk-management",
     "nis2-dora",
@@ -18,9 +20,13 @@
     "vciso",
     "security-audit"
   ],
+  "founded": "2014-11-01",
+  "former_names": [
+    "NEUPART AS"
+  ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.northgrc.com/no/",
@@ -30,19 +36,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/914575338",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.northgrc.com/no/grc-radgivning",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "brreg_employees": 6,
-  "brreg_employees_as_of": "2026-10-12",
-  "founded": "2014-11-01",
-  "former_names": [
-    "NEUPART AS"
   ]
 }

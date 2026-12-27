@@ -4,24 +4,33 @@
   "legal_name": "SOFTWAREONE AS",
   "website": "https://www.softwareone.com/nb-no/",
   "category": "international",
+  "pentest_list": true,
   "org_nr": "991124810",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Bærum"
   ],
+  "brreg_employees": 340,
+  "brreg_employees_as_of": "2026-12-15",
   "delivery": "in-house",
   "delivery_source": "https://www.softwareone.com/nb-no/cloud-services/sikkerhet-i-sky",
   "delivery_note": "The security work is described as delivered by the company's own specialists and managed service, not resold.",
   "specialty": "Managed cloud security for Azure, Microsoft 365 and AWS, including monitoring and continuous penetration testing.",
-  "capabilities": [
+  "services": [
     "cloud-security",
     "soc",
     "penetration-testing"
   ],
   "founded": "2007-03-29",
+  "former_names": [
+    "CRAYON NORGE AS",
+    "CRAYON AS"
+  ],
+  "notes": "Crayon joined SoftwareOne in 2025. The Norwegian service page is now published by SoftwareOne.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.softwareone.com/en/media-releases/2025/07/02/softwareone-successfully-completes-crayon-transaction",
@@ -32,20 +41,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/991124810",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.softwareone.com/nb-no/cloud-services/sikkerhet-i-sky",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "notes": "Crayon joined SoftwareOne in 2025. The Norwegian service page is now published by SoftwareOne.",
-  "brreg_employees": 338,
-  "brreg_employees_as_of": "2026-11-12",
-  "former_names": [
-    "CRAYON NORGE AS",
-    "CRAYON AS"
   ]
 }

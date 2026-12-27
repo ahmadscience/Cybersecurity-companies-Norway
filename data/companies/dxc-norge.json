@@ -7,10 +7,14 @@
   "org_nr": "958958455",
   "office_in_norway": true,
   "office_cities": [
-    "Fyllingsdalen"
+    "Bergen",
+    "Oslo",
+    "Stavanger"
   ],
+  "brreg_employees": 128,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Global managed security operations, identity services and incident response.",
-  "capabilities": [
+  "services": [
     "soc",
     "incident-response",
     "cloud-security",
@@ -18,9 +22,18 @@
     "compliance",
     "threat-hunting"
   ],
+  "founded": "1990-10-01",
+  "former_names": [
+    "POLICY MANAGEMENT SYSTEMS NORDEN AS",
+    "POLICY MANAGEMENT SYSTEMS CORPORATION AS",
+    "MYND AS",
+    "CSC SOLUTIONS NORGE AS",
+    "CSC NORGE AS"
+  ],
+  "notes": "Group service catalogue. Confirm which services are available in Norway.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://dxc.com/no/en",
@@ -30,7 +43,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/958958455",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://dxc.com/",
@@ -43,16 +56,5 @@
       "checked": "2026-12-14",
       "note": "The 3,200+ security professionals are worldwide."
     }
-  ],
-  "brreg_employees": 129,
-  "brreg_employees_as_of": "2026-10-13",
-  "founded": "1990-10-01",
-  "former_names": [
-    "POLICY MANAGEMENT SYSTEMS NORDEN AS",
-    "POLICY MANAGEMENT SYSTEMS CORPORATION AS",
-    "MYND AS",
-    "CSC SOLUTIONS NORGE AS",
-    "CSC NORGE AS"
-  ],
-  "notes": "Group service catalogue. Confirm which services and staff are available in Norway."
+  ]
 }

@@ -4,18 +4,19 @@
   "legal_name": "RIVER SECURITY AS",
   "website": "https://riversecurity.eu",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "925178810",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
-  "brreg_employees": 17,
-  "brreg_employees_as_of": "2026-07-15",
+  "brreg_employees": 18,
+  "brreg_employees_as_of": "2026-12-14",
   "delivery": "in-house",
   "delivery_source": "https://riversecurity.eu/our-team/",
   "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement.",
   "specialty": "Continuous penetration testing and external attack surface monitoring.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "attack-surface-management",
@@ -27,12 +28,12 @@
   "founded": "2020-06-05",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/925178810",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -49,8 +50,7 @@
     {
       "url": "https://riversecurity.eu",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://riversecurity.eu/our-team/",

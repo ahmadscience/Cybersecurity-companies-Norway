@@ -4,6 +4,7 @@
   "legal_name": "NLOGIC AS",
   "website": "https://www.nlogic.no",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "821678102",
   "office_in_norway": true,
   "office_cities": [
@@ -12,7 +13,7 @@
   "brreg_employees": 49,
   "brreg_employees_as_of": "2026-09-14",
   "specialty": "Infrastructure and network security, monitoring and testing.",
-  "capabilities": [
+  "services": [
     "network-security",
     "soc",
     "vulnerability-assessment",
@@ -25,7 +26,7 @@
   ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.nlogic.no",
@@ -35,13 +36,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/821678102",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.nlogic.no/losninger/sikkerhet/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.nlogic.no/konsulenttjenester/",

@@ -4,11 +4,48 @@ Editions follow the blog-list lineage: the 2023 pentest list, the 2025 update, t
 now the wider cybersecurity directory. Corrections are listed because a directory's corrections are
 its most useful output.
 
-## Unreleased
+## 2026.2: Norwegian location first
+
+105 companies. The list and the
+[penetration testing list](https://github.com/ahmadscience/Pentest-companies-Norway) now share one
+schema, one set of rules and the same tools. A company in both has the same record in both, and the two
+link to each other.
+
+### Changed
+
+- **In-house staff counts are gone** from the data, the website, the exports, the forms and the rules.
+  They were known for only a handful of companies and most were estimates. Whole-company employee
+  numbers stay.
+- **Norwegian location decides the order**: companies with an entity or address in Norway first, then
+  Norwegian, Nordic and international groups, then A to Z.
+- **Locations come from the register.** Every registered entity was read again on 2026-12-27, including
+  its workplaces, and each row lists the municipalities. The website has a location filter.
+- **`category` now means one thing**: where the controlling group has its headquarters. Accenture,
+  Capgemini, CGI, Devoteam, Experis, Orange Cyberdefense and Sopra Steria are international.
+  Accelerate at Iver, Binary Security, Knowit and Tieto are Nordic. NetNordic and DNV Cyber are
+  Norwegian.
+- **Export fields.** `capabilities` is now `services`. All `security_staff` fields are removed.
+  `pentest_list` marks companies that are also in the penetration testing list. `o3c` is now `o3-cyber`.
+- Bouvet points at Bouvet Norge AS (996756246). EY, PwC, Mily and Konfitech gained services found on
+  their own pages or in search excerpts of them. CGI is `partial`.
+
+### Added
+
+- 15 companies from the penetration testing list: Advisense, Awareness Security, Borg, CyberIntelsys,
+  DeepStrike, Eidsiva, Etisk Hacker, ForSec, FOSIK, Intelli, Intruder, Nemko, Nordic Defence, Pentera
+  and PXL.
+- `llms.txt`, structured data for every company, and a page that works without JavaScript.
+
+### Removed
+
+- The staffing review of 14 December 2026. It is still in the git history.
+- `robots.txt`. Crawlers only read it at the root of a domain, so it had no effect here.
+
+## Earlier in December 2026
 
 ### Provider audit, 14 December 2026
 
-- [Reviewed all 88 original entries](docs/provider-review-2026-12-14.md). Removed Kovert AS after registry deletion and added Synja, Viking Security and Vivicta. The resulting 90 listings have 84 distinct Norwegian registrations.
+- Reviewed all 88 original entries. Removed Kovert AS after registry deletion and added Synja, Viking Security and Vivicta. The resulting 90 listings have 84 distinct Norwegian registrations.
 - Updated the Kleri Braathe and Tieto names. Linked Binary Security to Truesec, recorded the Synack and NetSPI merger, and flagged Move's pending acquisition.
 - Revised service tags, delivery claims, source dates and employee totals. Removed the EY estimate from the staffing column and retained the two earlier attestations with disclosure.
 - Registry refresh now flags deletion, bankruptcy and winding-up records for manual review. Its cache expires after one day.

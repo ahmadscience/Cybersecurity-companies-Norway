@@ -3,7 +3,8 @@
   "name": "Accelerate at Iver",
   "legal_name": "IVER ACCELERATE PREPARE AS",
   "website": "https://accelerate-iver.com/no/",
-  "category": "norwegian",
+  "category": "nordic",
+  "pentest_list": true,
   "org_nr": "991319158",
   "office_in_norway": true,
   "office_cities": [
@@ -11,15 +12,15 @@
   ],
   "employees_total": 250,
   "employees_source": "https://accelerate-iver.com/no/",
-  "employees_note": "250 specialists across the Nordic consultancy. The registry figure covers one Norwegian entity.",
-  "employees_as_of": "2026-12-14",
-  "brreg_employees": 25,
-  "brreg_employees_as_of": "2026-10-13",
+  "employees_note": "Stated as 250 specialists across the Nordic consultancy.",
+  "employees_as_of": "2026-12-27",
+  "brreg_employees": 24,
+  "brreg_employees_as_of": "2026-12-15",
   "delivery": "in-house",
   "delivery_source": "https://accelerate-iver.com/no/",
   "delivery_note": "Accelerate describes its Nordic specialists. Confirm the assigned team and any partners for each engagement.",
   "specialty": "Secure infrastructure, cloud identity and DevSecOps consulting.",
-  "capabilities": [
+  "services": [
     "cloud-security",
     "identity-access-management",
     "security-architecture",
@@ -32,15 +33,15 @@
     "AZTEK AS",
     "AZTEK CLOUD PREPARE AS"
   ],
-  "notes": "Listed in the 2025 edition as \"Aztek AS (now Accelerate at Iver)\". The registry rename history on this entity confirms AZTEK AS -> IVER ACCELERATE PREPARE AS.",
+  "notes": "Part of Iver, a Swedish group with its largest offices in Sweden. Listed in the 2025 edition as \"Aztek AS (now Accelerate at Iver)\". The registry rename history on this entity confirms AZTEK AS → IVER ACCELERATE PREPARE AS. Listed in earlier pentest editions. No penetration testing service is recorded for it.",
   "verification": "partial",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/991319158",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -62,8 +63,19 @@
     {
       "url": "https://accelerate-iver.com/no/tjenester/sikkerhet-og-infrastruktur",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://iver.com/no/",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "Iver group site for Norway"
+    },
+    {
+      "url": "https://iver.com/",
+      "type": "company-site",
+      "checked": "2026-12-27",
+      "note": "group headquarters"
     }
   ]
 }

@@ -13,7 +13,7 @@
   "delivery_source": "https://www.stormitsikkerhet.no/",
   "delivery_note": "A one-office consultancy selling its own advisers' time; the site names the adviser and his certifications.",
   "specialty": "Risk assessment, ISO 27001 maturity reviews and vulnerability identification.",
-  "capabilities": [
+  "services": [
     "risk-management",
     "compliance",
     "vulnerability-assessment"
@@ -21,20 +21,17 @@
   "founded": "2025-06-22",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.stormitsikkerhet.no/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/935794315",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     }
-  ],
-  "notes": "The registry does not provide a headcount for this entity.",
-  "brreg_employees_as_of": "2026-04-13"
+  ]
 }

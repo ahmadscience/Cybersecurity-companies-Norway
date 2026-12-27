@@ -9,17 +9,20 @@
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 9,
+  "brreg_employees_as_of": "2026-03-11",
   "delivery": "in-house",
   "delivery_source": "https://www.indykite.com/",
   "delivery_note": "The platform and its engineering are the company's own; the Norwegian entity is the group's development and delivery company.",
   "specialty": "Identity and access controls for applications, data and AI agents.",
-  "capabilities": [
+  "services": [
     "identity-access-management"
   ],
   "founded": "2020-12-09",
+  "notes": "A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.indykite.com/",
@@ -30,16 +33,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/926277340",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.indykite.ai/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "notes": "A platform company with its engineering company in Oslo and the brand run from outside Norway, which is why it is grouped as international while the Norwegian entity is the one pinned.",
-  "brreg_employees": 9,
-  "brreg_employees_as_of": "2026-03-11"
+  ]
 }

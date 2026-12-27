@@ -7,16 +7,34 @@
   "org_nr": "890164072",
   "office_in_norway": true,
   "office_cities": [
-    "Fornebu"
+    "Bærum",
+    "Bergen",
+    "Bodø",
+    "Fredrikstad",
+    "Kristiansand",
+    "Sandefjord",
+    "Sandnes",
+    "Sarpsborg",
+    "Tromsø",
+    "Trondheim"
   ],
+  "brreg_employees": 343,
+  "brreg_employees_as_of": "2026-11-12",
   "specialty": "Business network defence including managed firewalls, DDoS protection and SOC services.",
-  "capabilities": [
+  "services": [
     "network-security",
     "soc"
   ],
+  "founded": "2006-07-31",
+  "former_names": [
+    "TEKÅGEL INVEST 160 AS",
+    "VENTELO BEDRIFT AS",
+    "VENTELO AS",
+    "BROADNET AS"
+  ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.globalconnect.no",
@@ -26,7 +44,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/890164072",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://globalconnect.no/",
@@ -36,17 +54,7 @@
     {
       "url": "https://bedrift.globalconnect.no/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "brreg_employees": 343,
-  "brreg_employees_as_of": "2026-11-12",
-  "founded": "2006-07-31",
-  "former_names": [
-    "TEKÅGEL INVEST 160 AS",
-    "VENTELO BEDRIFT AS",
-    "VENTELO AS",
-    "BROADNET AS"
   ]
 }

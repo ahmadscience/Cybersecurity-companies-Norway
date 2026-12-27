@@ -1,0 +1,131 @@
+# Cybersecurity companies in Norway
+
+> Open directory of 105 cybersecurity companies in Norway, sorted by Norwegian location. Services, cities, org. numbers and sources for each.
+
+Last updated 2026-12-27. 95 of 105 companies have a registered Norwegian entity or
+address: 69 Norwegian companies, 14 Nordic groups and 12
+international groups. Order is Norwegian location first, then A to Z. It is not a quality ranking.
+Registry facts come from Enhetsregisteret. Licence: CC BY 4.0, credit Ahmad Abdur Rehman and link to
+https://ahmadscience.github.io/Cybersecurity-companies-Norway/.
+
+- [Full data as JSON](https://ahmadscience.github.io/Cybersecurity-companies-Norway/export/companies.json): every field and source
+- [Full data as CSV](https://ahmadscience.github.io/Cybersecurity-companies-Norway/export/companies.csv): one row per company
+- [Methodology](https://github.com/ahmadscience/Cybersecurity-companies-Norway/blob/main/docs/methodology.md): criteria and definitions
+- [Penetration testing companies in Norway](https://ahmadscience.github.io/Pentest-companies-Norway/): the related list
+
+## Norwegian companies
+
+- [Agenda Risk](https://www.agendarisk.no): Digital investigations, information security, privacy and crisis preparedness; Oslo; org.nr 925206636
+- [Atea](https://www.atea.no): IT security services including penetration testing, monitoring and incident response; Oslo, Alta, Arendal; org.nr 976239997; partial
+- [Awareness Security](https://www.awaresec.no/no): Web and API penetration testing and security training; Nesodden; org.nr 913224531
+- [BDO](https://www.bdo.no): Cyber risk advisory, ethical hacking, social engineering tests and incident exercises; Oslo, Bergen, Bodø; org.nr 993606650
+- [blinQ](https://blinq.no/): Security governance, regulatory readiness and security assessments; Oslo, Bergen; org.nr 915902170
+- [Borg](https://www.borghq.io): Penetration testing and automated testing platform from Trondheim; Trondheim; org.nr 835441822
+- [Bouvet](https://www.bouvet.no): Security testing, identity management and risk assessment for digital services; Oslo, Arendal, Bergen; org.nr 996756246
+- [Bsure](https://www.bsure.io/): Identity reporting and access visibility for Microsoft environments; Asker; org.nr 929419766
+- [Capra Consulting](https://www.capraconsulting.no): Software consultancy publishing guidance on AI security. A standalone security testing service remains unconfirmed; Oslo; org.nr 988097039; partial
+- [Computas](https://computas.com): IT security services including data protection and recovery planning; Oslo; org.nr 986352325
+- [Cyberon Security](https://www.cyberonsecurity.no): Penetration testing, staff training, monitoring, email security and incident response; Oslo; org.nr 914235014
+- [Defendable](https://www.defendable.no): Detection and response, incident investigation and offensive security testing; Oslo; org.nr 925880140
+- [Deloitte Norge](https://www.deloitte.com/no/no.html): Incident handling, cyber operations and advisory services through Deloitte Norway’s cyber practice; Oslo, Bergen, Gol; org.nr 980211282
+- [Devtec Norway](https://www.devtec.no/): Identity and access management software and consulting for public and private organisations; Moss; org.nr 920015042; partial
+- [Digital Trust](https://digital-trust.no): Security leadership, application testing, audit readiness, privacy and incident support for growing companies; Oslo; org.nr 931464191; partial
+- [DNV Cyber](https://www.dnv.com/cyber/): DNV Cyber incorporates Nixu and offers industrial security, managed defence, testing and identity services; Bærum, Bergen, Fredrikstad; org.nr 945748931; partial
+- [Easywave](https://easywave.no/): Managed IT for smaller businesses including backup, endpoint and network protection; Moss; org.nr 930800880; partial
+- [Eidsiva](https://www.eidsiva.no/bedrift/sikkerhetstjenester/): Penetration testing, OT security, physical security and monitoring from an energy and broadband group; Lillehammer, Gjøvik, Oslo; org.nr 880258222; partial
+- [Encripto](https://www.encripto.no): Security testing of applications and infrastructure, AI security and training; Fredrikstad; org.nr 996240630
+- [eProvider](https://eprovider.no/): Managed security monitoring, email protection, incident handling and backup services; Sandnes; org.nr 921809220
+- [Etisk Hacker](https://etiskhacker.no): Penetration testing, vulnerability assessment and training; Gjøvik; org.nr 916494610
+- [EY Norge](https://www.ey.com/no_no): Cybersecurity advisory, identity and access management, secure development and regulatory readiness; Oslo, Bergen, Brønnøy; org.nr 976389387; partial
+- [Fence](https://fence.no): Monitoring and response, threat intelligence, vulnerability management and testing; Oslo; org.nr 934279220
+- [FM Cyber Security](https://fmcybersecurity.com): Penetration testing, security leadership and help preparing for ISO 27001, NIS2 and DORA; Oslo; org.nr 934418840
+- [ForSec](https://www.forsec.no/no): Defensive security, incident response and penetration testing of web applications and APIs; Grimstad; org.nr 931208306
+- [Forvis Mazars](https://www.forvismazars.com/no/no): The Norwegian practice advertises legal compliance. A dedicated local cybersecurity offering remains unconfirmed; Oslo, Bergen; org.nr 979605994; partial
+- [FOSIK](https://fosik.no): Penetration testing, risk assessment and training from Tromsø; Tromsø; org.nr 938602042
+- [Gritera Security](https://gritera.com/): Information security governance, identity, technical security and crisis exercises; Oslo; org.nr 832332402
+- [Ikomm](https://www.ikomm.no): Security monitoring and incident coordination with an on-call response team; Lillehammer, Indre Østfold; org.nr 991335846
+- [Intelli](https://www.intelli.no): Risk assessment with penetration testing, training and incident response; Nordre Follo; org.nr 935207150
+- [Intility](https://www.intility.no): Integrated security operations, network protection and vulnerability assessment; Oslo; org.nr 981967070
+- [Itera](https://www.itera.com/): Itera discusses secure cloud design. A current dedicated testing service remains unconfirmed; Oslo, Bergen, Fredrikstad; org.nr 967948748; partial
+- [Ivolv](https://ivolv.no): Monitoring, endpoint and email protection and incident response; Stavanger; org.nr 927371022
+- [Kleri Braathe](https://braathe.no/): Formerly iTeam Braathe. Managed detection and response, user training and backup; Moss, Arendal, Asker; org.nr 981933311
+- [Konfitech](https://www.konfitech.com): SOC monitoring, security audit and compliance advice; Oslo; org.nr 933170535; partial
+- [KPMG Norge](https://www.kpmg.no): Security testing, incident investigation, identity services and preparedness exercises; Oslo, Arendal, Bergen; org.nr 935174627
+- [Miles](https://www.miles.no): Technology consultancy offering advice on AI security and secure architecture; Oslo, Bergen, Haugesund; org.nr 988340316
+- [Mily](https://mily.no): The website could not be verified. Current services and availability are unknown; Oslo; org.nr 926289055; partial
+- [Mnemonic](https://www.mnemonic.io/): Managed detection and incident response, threat intelligence, industrial security and TIBER red teaming; Oslo, Sandnes, Trondheim; org.nr 982089549
+- [Move](https://move.no): Security operations, network architecture and risk advisory. Proact acquisition announced, subject to approval; Oslo; org.nr 957597076; partial
+- [Nemko](https://www.nemko.com/no/services/cybersecurity): Penetration testing of Android and iOS applications; Arendal; org.nr 917619999; partial
+- [NetNordic Norway](https://www.netnordic.com): Nordic managed security services, incident response, network protection and penetration testing; Bærum, Bergen, Halden; org.nr 993062561; partial
+- [Netsecurity](https://www.netsecurity.no): Security monitoring, incident response, red teaming and industrial security training; Oslo, Bergen, Grimstad; org.nr 993856886
+- [nLogic](https://www.nlogic.no): Infrastructure and network security, monitoring and testing; Oslo; org.nr 821678102
+- [Norconsult Digital](https://norconsultdigital.no): IT security for digital systems, with emphasis on data protection and reducing operational risk; Bærum; org.nr 944101233
+- [Nordic Defence](https://nordicdefence.no): Penetration testing, red teaming, monitoring and incident response; Fredrikstad; org.nr 935671108
+- [NORMA Cyber](https://www.normacyber.no): Maritime security monitoring, intelligence, testing and response exercises for members; Oslo; org.nr 925216739
+- [NorthGRC](https://www.northgrc.com/no/): Governance software and advisory services for risk, privacy, audits and compliance; Oslo; org.nr 914575338
+- [O3C](https://www.o3c.no/): Cloud and platform security consulting covering containers, applications and AI; Oslo; org.nr 929553160
+- [Proactima](https://www.proactima.no): Risk analysis, security advisory, preparedness and crisis exercises; Stavanger, Bergen, Oslo; org.nr 915641938
+- [Promon](https://promon.io/): Runtime application protection and threat detection for mobile apps; Oslo; org.nr 989480138
+- [PwC Norge](https://www.pwc.no/no/tjenester/risikostyring/cybersikkerhet.html): Cybersecurity advisory, technical assessments, security operations and crisis exercises; Oslo, Arendal, Bergen; org.nr 987009713
+- [PXL](https://pxl.no): Web and software agency with penetration testing and security review; Hamar; org.nr 931787969
+- [Racom](https://www.racom.no): Physical security systems including video surveillance, radar and perimeter alarms. Cyber services remain unconfirmed; Oslo, Skien; org.nr 954537900; partial
+- [River Security](https://riversecurity.eu): Continuous penetration testing and external attack surface monitoring; Oslo; org.nr 925178810
+- [Secure Practice](https://securepractice.no): Employee awareness programmes, phishing simulations and cyber exercises; Trondheim; org.nr 919420197
+- [Secure-NOK](https://www.securenok.com): Monitoring and vulnerability visibility for industrial networks and operational technology; Sandnes; org.nr 924577002; partial
+- [Semaphore](https://www.semaphore.no): Security testing, social engineering, governance and identity management; Bærum; org.nr 989925970; partial
+- [Shift Security](https://shiftsecurity.no): Zero trust architecture, network segmentation and cloud security workshops; Asker; org.nr 933831922
+- [Sicra](https://sicra.no): Security operations, incident support and technical assessments; Oslo; org.nr 932538067
+- [SPADE Consulting](https://spadeconsulting.no): Privacy and regulatory advice, staff awareness and tabletop exercises; Bodø; org.nr 915212352
+- [Storm IT Sikkerhet](https://www.stormitsikkerhet.no/): Risk assessment, ISO 27001 maturity reviews and vulnerability identification; Gjøvik; org.nr 935794315
+- [Sun Security](https://ahmadscience.github.io/Cybersecurity-companies-Norway/#sun-security): A business profile describes security architecture and risk assessment. No working provider website was confirmed; Oslo; org.nr 929371585; partial
+- [Synja](https://synja.no/): Security leadership, risk and privacy advice, AI security, penetration testing and phishing exercises; Lillestrøm; org.nr 930367133
+- [Telenor Cyberdefence](https://www.telenorcyberdefence.com): SOC monitoring, incident response, penetration testing and vulnerability assessment; Bærum, Grimstad; org.nr 932975424
+- [Triple-S](https://www.triple-s.no): Industrial cybersecurity, OT network protection, vulnerability management and training; Oslo, Drammen; org.nr 958971184
+- [Upheads](https://upheads.no): Managed IT with security monitoring, backup and employee training; Sandnes, Bergen, Haugesund; org.nr 980893936
+- [Viking Security](https://vikingsecurity.no/): Oslo consultancy offering penetration tests, Microsoft 365 reviews and phishing simulations; Oslo; org.nr 938087377
+- [Viljr](https://viljr.no/): Security and emergency preparedness consulting. Confirm digital incident expertise before contracting; Oslo; org.nr 936273580; partial
+
+## Nordic groups in Norway
+
+- [Accelerate at Iver](https://accelerate-iver.com/no/): Secure infrastructure, cloud identity and DevSecOps consulting; Oslo; org.nr 991319158; partial
+- [Advania Norge](https://www.advania.no): Security operations, network protection and incident response including forensic investigation; Oslo, Arendal, Asker; org.nr 992009241
+- [Advisense](https://advisense.com/no/): Penetration testing, OT security, physical security and risk advice; Oslo, Bergen; org.nr 911836246
+- [AFRY](https://afry.com/no-no/): Industrial cybersecurity engineering, risk analysis and testing for operational technology; Oslo, Bergen, Bærum; org.nr 915229719; partial
+- [Binary Security (Truesec)](https://www.binarysecurity.no): Part of Truesec. The Oslo team offers penetration tests, application security and security engineering; Oslo; org.nr 933452212; partial
+- [Conscia Norge](https://conscia.com/no/): Network security, managed detection and incident response; Oslo; org.nr 998613353
+- [GlobalConnect Norge](https://www.globalconnect.no): Business network defence including managed firewalls, DDoS protection and SOC services; Bærum, Bergen, Bodø; org.nr 890164072
+- [Junglemap](https://www.junglemap.com/no): Short employee courses on cybersecurity, privacy and regulatory obligations; Oslo; org.nr 984590423
+- [Knowit Cybersecurity & Law](https://www.knowit.no): Penetration testing and vulnerability management alongside privacy and legal advice; Oslo; org.nr 913513657
+- [Tieto](https://www.tieto.com/en/): Access management for financial systems is documented in a Tieto customer case. Former Tech Services operations are listed under Vivicta; Bærum, Bergen, Kristiansand; org.nr 933012867; partial
+- [Truesec](https://www.truesec.com): Truesec acquired Binary Security in Oslo. The group offers offensive testing, incident response and managed detection; Oslo; org.nr 930577294; partial
+- [Twoday](https://www.twoday.com/): Cloud and software consultancy. A separately bookable cybersecurity service in Norway remains unconfirmed; Oslo, Trondheim, Ålesund; org.nr 990432368; partial
+- [Vivicta](https://www.vivicta.com/no/): Formerly Tietoevry Tech Services. Managed detection, incident response and identity lifecycle services; Oslo, Bergen, Kristiansand; org.nr 931190628; partial
+- [Xlent Cyber Security](https://www.xlent.no): Cyber risk advisory, security leadership and red and purple team exercises; Oslo; org.nr 931938142
+
+## International groups in Norway
+
+- [Accenture](https://www.accenture.com/no-en): Identity, data protection, cloud and industrial cybersecurity services from the global practice; Oslo, Bardu, Bergen; org.nr 992037601; partial
+- [Arctic Wolf](https://arcticwolf.com): Managed detection and response, incident response and vulnerability management; Oslo; org.nr 929507282; partial
+- [Capgemini Norge](https://www.capgemini.com/no-no/): Cybersecurity transformation, identity services and secure software delivery; Oslo, Bergen, Fredrikstad; org.nr 943574537; partial
+- [CGI Norge](https://www.cgi.com/no): Cyber risk management, monitoring and incident handling; Oslo, Bergen, Haugesund; org.nr 919562390; partial
+- [Devoteam Norge](https://www.devoteam.com/no/): Cloud security controls, identity governance and compliance; Oslo; org.nr 980172015; partial
+- [DXC Technology Norge](https://dxc.com/no/en): Global managed security operations, identity services and incident response; Bergen, Oslo, Stavanger; org.nr 958958455; partial
+- [Experis](https://www.experis.no): Security testing, SOC monitoring, response, governance and awareness training; Oslo, Bergen, Drammen; org.nr 982683955; partial
+- [IndyKite](https://www.indykite.ai/): Identity and access controls for applications, data and AI agents; Oslo; org.nr 926277340; partial
+- [Kyndryl Norge](https://www.kyndryl.com/no/en): Managed security, identity and cyber recovery services from the global practice; Oslo; org.nr 926410350; partial
+- [Orange Cyberdefense](https://www.orangecyberdefense.com/no): Managed detection, incident investigation, threat intelligence and offensive testing; Oslo; org.nr 981548280
+- [SoftwareOne](https://www.softwareone.com/nb-no/): Managed cloud security for Azure, Microsoft 365 and AWS, including monitoring and continuous penetration testing; Oslo, Bærum; org.nr 991124810; partial
+- [Sopra Steria](https://www.soprasteria.no): Industrial IT and OT security, risk assessment, penetration testing and red teaming; Oslo, Bergen, Drammen; org.nr 910909088; partial
+
+## No Norwegian entity found
+
+- [BreachLock](https://www.breachlock.com): Penetration testing, red teaming and attack surface management; partial
+- [Bugcrowd](https://www.bugcrowd.com): Crowdsourced vulnerability discovery, bug bounty programmes, pentesting and red teaming; partial
+- [Cobalt](https://www.cobalt.io): Platform for penetration testing, red teaming and automated testing with a network of external specialists; partial
+- [CyberIntelsys](https://cyberintelsys.com): Penetration testing, security audit and monitoring delivered from abroad
+- [DeepStrike](https://deepstrike.io): Penetration testing and red teaming delivered remotely
+- [HackerOne](https://www.hackerone.com): Bug bounty programmes, penetration testing and attack surface management; partial
+- [Intruder](https://www.intruder.io): Vulnerability scanning platform with penetration testing
+- [NCC Group](https://www.nccgroup.com): Technical assurance, penetration testing, managed security operations and incident response; partial
+- [Pentera](https://www.pentera.io): Automated penetration testing platform
+- [Synack / NetSPI](https://www.synack.com): Synack and NetSPI completed their merger in October 2026. Services include continuous testing and researcher-led assessments; partial

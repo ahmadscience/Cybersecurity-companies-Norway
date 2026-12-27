@@ -3,14 +3,17 @@
   "name": "Knowit Cybersecurity & Law",
   "legal_name": "KNOWIT CYBERSECURITY & LAW AS",
   "website": "https://www.knowit.no",
-  "category": "norwegian",
+  "category": "nordic",
+  "pentest_list": true,
   "org_nr": "913513657",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 15,
+  "brreg_employees_as_of": "2026-07-15",
   "specialty": "Penetration testing and vulnerability management alongside privacy and legal advice.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "vulnerability-management",
@@ -18,10 +21,15 @@
     "privacy-gdpr",
     "risk-management"
   ],
-  "notes": "The former Knowit Secure listing is matched to Knowit Cybersecurity & Law AS. Other Knowit entities also operate in Norway.",
+  "founded": "2014-04-11",
+  "former_names": [
+    "FN7 ÅRGANG 2014 V AS",
+    "KNOWIT SECURE AS"
+  ],
+  "notes": "Part of Knowit, headquartered in Stockholm, Sweden. The former Knowit Secure listing is matched to Knowit Cybersecurity & Law AS. Other Knowit entities also operate in Norway.",
   "verification": "verified",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -43,25 +51,25 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913513657",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.knowit.no/hva-vi-tilbyr/cybersecurity-og-juss/teknisk-sikkerhet-og-sarbarhetsstyring/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-26",
+      "note": "names penetration testing among the services"
     },
     {
       "url": "https://www.knowit.no/hva-vi-tilbyr/cybersecurity-og-juss/",
       "type": "company-site",
-      "checked": "2026-12-14"
+      "checked": "2026-12-26",
+      "note": "Knowit cybersecurity and law practice"
+    },
+    {
+      "url": "https://www.knowit.eu/contact/",
+      "type": "company-site",
+      "checked": "2026-12-27",
+      "note": "group headquarters"
     }
-  ],
-  "brreg_employees": 15,
-  "brreg_employees_as_of": "2026-07-15",
-  "founded": "2014-04-11",
-  "former_names": [
-    "FN7 ÅRGANG 2014 V AS",
-    "KNOWIT SECURE AS"
   ]
 }

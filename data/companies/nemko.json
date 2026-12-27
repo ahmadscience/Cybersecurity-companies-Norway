@@ -1,0 +1,41 @@
+{
+  "id": "nemko",
+  "name": "Nemko",
+  "legal_name": "NEMKO SYSTEM SIKKERHET AS",
+  "website": "https://www.nemko.com/no/services/cybersecurity",
+  "category": "norwegian",
+  "pentest_list": true,
+  "org_nr": "917619999",
+  "office_in_norway": true,
+  "office_cities": [
+    "Arendal"
+  ],
+  "brreg_employees": 12,
+  "brreg_employees_as_of": "2025-10-15",
+  "specialty": "Penetration testing of Android and iOS applications.",
+  "services": [
+    "penetration-testing",
+    "vulnerability-assessment"
+  ],
+  "founded": "2016-08-10",
+  "former_names": [
+    "SYSTEM SIKKERHET AS"
+  ],
+  "notes": "Pinned to NEMKO SYSTEM SIKKERHET AS, the group's information security consultancy, whose former domain systemsikkerhet.no redirects to Nemko's cybersecurity page. Nemko does not state which entity delivers the tests. The Norwegian page says penetration testing is currently offered only for Android and iOS applications.",
+  "verification": "partial",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/917619999",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://www.nemko.com/no/services/cybersecurity/penetration-testing",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "penetration testing; the Norwegian page limits it to Android and iOS apps"
+    }
+  ]
+}

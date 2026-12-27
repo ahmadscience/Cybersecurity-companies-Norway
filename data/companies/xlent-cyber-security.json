@@ -4,15 +4,20 @@
   "legal_name": "XLENT CYBER SECURITY AS",
   "website": "https://www.xlent.no",
   "category": "nordic",
+  "pentest_list": true,
   "org_nr": "931938142",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
+  "employees_total": 550,
+  "employees_source": "https://www.xlent.no",
+  "employees_note": "Across Norway and Sweden.",
+  "employees_as_of": "2026-12-14",
   "brreg_employees": 6,
   "brreg_employees_as_of": "2026-09-14",
   "specialty": "Cyber risk advisory, security leadership and red and purple team exercises.",
-  "capabilities": [
+  "services": [
     "red-teaming",
     "purple-teaming",
     "risk-management",
@@ -23,7 +28,7 @@
   "founded": "2023-06-21",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.xlent.no",
@@ -33,17 +38,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931938142",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.xlent.no/tjenester/cyber-security/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "employees_total": 550,
-  "employees_source": "https://www.xlent.no",
-  "employees_note": "Across Norway and Sweden.",
-  "employees_as_of": "2026-12-14"
+  ]
 }

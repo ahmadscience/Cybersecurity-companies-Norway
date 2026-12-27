@@ -3,39 +3,51 @@
   "name": "NetNordic Norway",
   "legal_name": "NETNORDIC NORWAY AS",
   "website": "https://www.netnordic.com",
-  "category": "nordic",
+  "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "993062561",
   "office_in_norway": true,
   "office_cities": [
-    "Lysaker"
+    "Bærum",
+    "Bergen",
+    "Halden",
+    "Haugesund",
+    "Lillehammer",
+    "Ringsaker",
+    "Sola",
+    "Trondheim",
+    "Vennesla"
   ],
   "employees_total": 650,
   "employees_source": "https://netnordic.com/",
   "employees_note": "650+ across four countries.",
   "employees_as_of": "2026-12-14",
-  "brreg_employees": 298,
-  "brreg_employees_as_of": "2026-11-12",
+  "brreg_employees": 299,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Nordic managed security services, incident response, network protection and penetration testing.",
-  "capabilities": [
+  "services": [
     "soc",
     "incident-response",
     "network-security",
     "identity-access-management",
-    "penetration-testing"
+    "penetration-testing",
+    "cloud-security",
+    "security-audit"
   ],
   "founded": "2008-09-02",
   "former_names": [
     "NETNORDIC BEDRIFTSKOMMUNIKASJON AS",
     "NETNORDIC COMMUNICATION AS"
   ],
+  "notes": "Part of NetNordic Group, headquartered at Lysaker, Norway. Group service catalogue. Confirm which services are available in Norway.",
   "verification": "partial",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/993062561",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -62,9 +74,13 @@
     {
       "url": "https://netnordic.com/what-we-do/cybersecurity/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://netnordic.com/contact/",
+      "type": "company-site",
+      "checked": "2026-12-27",
+      "note": "group headquarters"
     }
-  ],
-  "notes": "Group service catalogue. Confirm which services and staff are available in Norway."
+  ]
 }

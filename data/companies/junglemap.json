@@ -9,20 +9,27 @@
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 9,
+  "brreg_employees_as_of": "2026-07-15",
   "delivery": "in-house",
   "delivery_source": "https://www.junglemap.no/",
   "delivery_note": "The Norwegian company delivers its own awareness courses and runs the platform it sells; the group's Swedish parent does not deliver the Norwegian work.",
   "specialty": "Short employee courses on cybersecurity, privacy and regulatory obligations.",
-  "capabilities": [
+  "services": [
     "awareness-training",
     "security-training",
     "privacy-gdpr",
     "nis2-dora"
   ],
   "founded": "2002-05-10",
+  "former_names": [
+    "JUNGLEMAP AS",
+    "NKI JUNGLEMAP AS"
+  ],
+  "notes": "The brand belongs to the Swedish group Junglemap AB; this row is the Norwegian company that sells and supports it here, and it is grouped as nordic for that reason.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.junglemap.no/",
@@ -33,25 +40,17 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/984590423",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.junglemap.com/no",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.junglemap.com/no/losninger/kurs/gdpr-for-ansatte",
       "type": "company-site",
       "checked": "2026-12-14"
     }
-  ],
-  "notes": "The brand belongs to the Swedish group Junglemap AB; this row is the Norwegian company that sells and supports it here, and it is grouped as nordic for that reason.",
-  "brreg_employees": 9,
-  "brreg_employees_as_of": "2026-07-15",
-  "former_names": [
-    "JUNGLEMAP AS",
-    "NKI JUNGLEMAP AS"
   ]
 }

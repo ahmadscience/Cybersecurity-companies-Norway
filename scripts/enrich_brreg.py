@@ -7,13 +7,14 @@ Two modes:
 
   propose   Search the registry for an entity that matches a company name and
             print ranked candidates. This is ASSISTIVE ONLY. The registry's
-            name search is fuzzy -- searching for "NorSIS" returns a carpentry
-            sole proprietorship -- so a human must confirm the organisasjonsnummer
+            name search is fuzzy: searching for "NorSIS" returns a carpentry
+            sole proprietorship. A human must confirm the organisasjonsnummer
             once. After that, `refresh` is safe and automatic.
 
   refresh   For entries that already carry a confirmed `org_nr`, re-read the
             registry and report (or apply) the derived fields: employee count,
-            registered address, homepage, founding date, rename history.
+            municipalities with a registered workplace, homepage, founding date,
+            rename history.
 
 Usage:
     python3 scripts/enrich_brreg.py propose --all
@@ -23,12 +24,10 @@ Usage:
 
 Registry field notes:
   * `antallAnsatte` is the headcount the company reported to the registry. It
-    covers the whole legal entity, not just the security staff, and it can be
-    stale, which is why we always store `brreg_employees_as_of`. It is never
-    promoted into `security_staff`: the registry does not say what anyone does.
-  * `naeringskode1` is the registered industry code. This dataset uses it only
-    as a signal when hunting for the right entity, never as a fact about what a
-    company sells.
+    covers the whole legal entity, not just security staff, and it can be
+    stale, which is why we always store `brreg_employees_as_of`.
+  * `underenheter` are the registered workplaces of an entity. They show where
+    the company is in Norway, not where its security team sits.
   * `historiskeNavn` is the authoritative rename history. This is what lets us
     state "formerly Watchcom" as a verified fact instead of folklore.
 """
@@ -37,7 +36,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 import time
 import urllib.error
@@ -45,12 +43,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from config import REPO
+
 ROOT = Path(__file__).resolve().parent.parent
 COMPANY_DIR = ROOT / "data" / "companies"
 CACHE_DIR = ROOT / ".build-tmp" / "brreg-cache"
 PROPOSAL_PATH = ROOT / ".build-tmp" / "brreg-proposals.json"
 
 API = "https://data.brreg.no/enhetsregisteret/api/enheter"
+BRANCH_API = "https://data.brreg.no/enhetsregisteret/api/underenheter"
 
 # Legal forms and filler words that carry no identifying weight when matching a
 # company name from the list against a registry entry.
@@ -65,45 +66,44 @@ def _norm(value: str) -> str:
     value = value.upper()
     for char, repl in (("&", " OG "), ("Æ", "AE"), ("Ø", "O"), ("Å", "A")):
         value = value.replace(char, repl)
-    cleaned = []
-    for char in value:
-        cleaned.append(char if (char.isalnum() or char == " " or char == "-") else " ")
-    return " ".join("".join(cleaned).split())
+    return " ".join("".join(c if c.isalnum() or c == "-" else " " for c in value).split())
 
 
 def _tokens(value: str) -> list[str]:
-    return [t for t in _norm(value).replace("-", " ").split() if t and t not in LEGAL_TOKENS]
+    return [t for t in _norm(value).replace("-", " ").split() if t not in LEGAL_TOKENS]
 
 
-def _fetch(url: str, cache_key: str) -> dict:
-    """GET JSON with an on-disk cache so repeated review runs stay cheap."""
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    cached = CACHE_DIR / f"{cache_key}.json"
-    if cached.exists() and time.time() - cached.stat().st_mtime < 86400:
-        try:
-            return json.loads(cached.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            pass
-    req = urllib.request.Request(
+def _fetch(url: str) -> str:
+    request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Cybersecurity-companies-Norway/1.0 (community directory; +https://github.com/)",
+            "User-Agent": f"{REPO.split('/')[1]}/1.0 (+https://github.com/{REPO})",
             "Accept": "application/json",
         },
     )
-    with urllib.request.urlopen(req, timeout=30) as response:
-        raw = response.read().decode("utf-8")
-    data = json.loads(raw)
-    cached.write_text(raw, encoding="utf-8")
+    with urllib.request.urlopen(request, timeout=30) as response:
+        body = response.read().decode("utf-8")
     time.sleep(0.34)  # be polite to a public API we depend on
-    return data
+    return body
 
 
 def search(name: str) -> list[dict]:
-    query = urllib.parse.urlencode({"navn": name, "size": 25})
-    key = "search-" + _norm(name).replace(" ", "_")
-    data = _fetch(f"{API}?{query}", key)
-    return (data.get("_embedded") or {}).get("enheter", []) or []
+    """Name search, cached on disk. `refresh` never uses the cache: a cached
+    answer would record a check that never happened."""
+    cached = CACHE_DIR / f"search-{_norm(name).replace(' ', '_')}.json"
+    if not cached.exists():
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        query = urllib.parse.urlencode({"navn": name, "size": 25})
+        cached.write_text(_fetch(f"{API}?{query}"), encoding="utf-8")
+    return json.loads(cached.read_text(encoding="utf-8")).get("_embedded", {}).get("enheter", [])
+
+
+def workplaces(org_nr: str) -> list[str]:
+    """Municipalities with an active registered workplace."""
+    query = urllib.parse.urlencode({"overordnetEnhet": org_nr, "size": 1000})
+    branches = json.loads(_fetch(f"{BRANCH_API}?{query}")).get("_embedded", {}).get("underenheter", [])
+    addresses = [b.get("beliggenhetsadresse") or {} for b in branches if not b.get("nedleggelsesdato")]
+    return [a["kommune"] for a in addresses if a.get("landkode") == "NO" and a.get("kommune")]
 
 
 def score(target: str, candidate: dict) -> float:
@@ -131,6 +131,18 @@ def score(target: str, candidate: dict) -> float:
     return max(0.0, min(1.0, value))
 
 
+def registry_alerts(candidate: dict) -> list[str]:
+    """Statuses that mean the entity may no longer be able to sell anything."""
+    alerts = []
+    if candidate.get("slettedato"):
+        alerts.append(f"DELETED from the registry on {candidate['slettedato']}")
+    if candidate.get("konkurs"):
+        alerts.append("BANKRUPT")
+    if candidate.get("underAvvikling") or candidate.get("underTvangsavviklingEllerTvangsopplosning"):
+        alerts.append("WINDING UP")
+    return alerts
+
+
 def describe(candidate: dict) -> str:
     org_form = candidate.get("organisasjonsform", {}).get("kode", "?")
     address = candidate.get("forretningsadresse") or {}
@@ -138,23 +150,17 @@ def describe(candidate: dict) -> str:
     country = address.get("landkode") or "-"
     employees = candidate.get("antallAnsatte")
     names = [h.get("navn") for h in candidate.get("historiskeNavn") or []]
-    flags = []
-    if candidate.get("konkurs"):
-        flags.append("BANKRUPT")
-    if candidate.get("underAvvikling"):
-        flags.append("WINDING-UP")
+    alerts = registry_alerts(candidate)
     return (
         f"{candidate.get('organisasjonsnummer')}  {candidate.get('navn')} "
         f"[{org_form}] emp={employees if employees is not None else '-'} "
         f"{city}/{country} founded={candidate.get('stiftelsesdato') or '-'}"
         f"{' former=' + ' <- '.join(names) if names else ''}"
-        f"{' ' + ','.join(flags) if flags else ''}"
+        f"{' ' + ', '.join(alerts) if alerts else ''}"
     )
 
 
 def load_companies(only_id: str | None = None) -> list[tuple[Path, dict]]:
-    if not COMPANY_DIR.is_dir():
-        sys.exit(f"No company data yet at {COMPANY_DIR}.")
     out = []
     for path in sorted(COMPANY_DIR.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
@@ -168,8 +174,8 @@ def load_companies(only_id: str | None = None) -> list[tuple[Path, dict]]:
 
 def cmd_propose(args: argparse.Namespace) -> int:
     proposals = {}
-    for path, record in load_companies(args.id):
-        target = record.get("search_name") or record["name"]
+    for _, record in load_companies(args.id):
+        target = record["name"]
         queries = [target]
         words = [t for t in _tokens(target) if len(t) > 3]
         if words and words[0] != _norm(target):
@@ -188,7 +194,7 @@ def cmd_propose(args: argparse.Namespace) -> int:
 
         print(f"\n=== {record['id']}  (search: {target})  [{record.get('category')}]")
         if not scored:
-            print("    no registry match -- likely no Norwegian entity (foreign vendor)")
+            print("    no registry match, likely no Norwegian entity (foreign vendor)")
         for value, candidate in scored[:3]:
             print(f"    {value:0.2f}  {describe(candidate)}")
         proposals[record["id"]] = [
@@ -201,7 +207,7 @@ def cmd_propose(args: argparse.Namespace) -> int:
     return 0
 
 
-def registry_fields(candidate: dict, existing: dict | None = None) -> dict:
+def registry_fields(candidate: dict, existing: dict, branches: list[str]) -> dict:
     """Map a registry entry onto our schema. Only ever verified facts."""
     address = candidate.get("forretningsadresse") or candidate.get("postadresse") or {}
     fields: dict = {
@@ -211,26 +217,33 @@ def registry_fields(candidate: dict, existing: dict | None = None) -> dict:
     homepage = candidate.get("hjemmeside")
     # The registry's homepage field goes stale (it still lists aztek.no for the
     # entity that now trades as Accelerate at Iver), so a website we already
-    # resolved is never overwritten -- we only report the disagreement.
-    known = (existing or {}).get("website")
-    if homepage and not known:
-        fields["website"] = homepage if homepage.startswith("http") else f"https://{homepage}"
-    elif homepage and known:
-        normalised = homepage if homepage.startswith("http") else f"https://{homepage}"
-        if normalised.rstrip("/") != known.rstrip("/"):
-            print(f"     registry homepage differs: {normalised} (keeping {known})")
-    if address.get("landkode") == "NO":
-        city = address.get("poststed") or address.get("kommune")
-        if city:
-            fields["office_cities"] = sorted({city.title()})
+    # resolved is never overwritten. We only report the disagreement.
+    if homepage:
+        url = homepage if homepage.startswith("http") else f"https://{homepage}"
+        known = existing.get("website")
+        if not known:
+            fields["website"] = url
+        elif url.rstrip("/") != known.rstrip("/"):
+            print(f"     registry homepage differs: {url} (keeping {known})")
+    main = [address["kommune"]] if address.get("landkode") == "NO" and address.get("kommune") else []
+    cities = main + sorted(set(branches) - set(main))
+    if cities:
+        fields["office_cities"] = [city.title() for city in cities]
     employees = candidate.get("antallAnsatte")
     if employees is not None:
         fields["brreg_employees"] = employees
+    else:
+        # The registry no longer publishes a headcount: keeping the old one
+        # would present a withdrawn figure as current.
+        fields["brreg_employees"] = fields["brreg_employees_as_of"] = None
     as_of = candidate.get("registreringsdatoAntallAnsatteEnhetsregisteret") or candidate.get(
         "registreringsdatoAntallAnsatteNAVAaregisteret"
     )
-    if as_of:
+    if as_of and employees is not None:
         fields["brreg_employees_as_of"] = as_of
+    if existing.get("org_nr_is_acquirer"):
+        # The acquirer's history is not the listed company's history.
+        return fields
     if candidate.get("stiftelsesdato"):
         fields["founded"] = candidate["stiftelsesdato"]
     former = [h.get("navn") for h in candidate.get("historiskeNavn") or [] if h.get("navn")]
@@ -240,52 +253,56 @@ def registry_fields(candidate: dict, existing: dict | None = None) -> dict:
 
 
 def cmd_refresh(args: argparse.Namespace) -> int:
-    updates = 0
-    needs_review = False
+    updates = flagged = 0
     for path, record in load_companies(args.id):
         org_nr = record.get("org_nr")
         if not org_nr:
-            if not args.quiet:
-                print(f"skip {record['id']}: no org_nr pinned yet")
+            print(f"skip {record['id']}: no org_nr pinned yet")
             continue
         try:
-            candidate = _fetch(f"{API}/{org_nr}", f"entity-{org_nr}")
+            candidate = json.loads(_fetch(f"{API}/{org_nr}"))
         except urllib.error.HTTPError as exc:
             print(f"ERROR {record['id']}: registry returned {exc.code} for org.nr {org_nr}")
             continue
 
-        # Deleted entities still return HTTP 200 with a partial record.
-        flags = [key for key in ("slettedato", "konkurs", "underAvvikling",
-                                 "underTvangsavviklingEllerTvangsopplosning") if candidate.get(key)]
-        if flags:
-            reason = ", ".join(f"{key}={candidate[key]}" for key in flags)
-            print(f"REVIEW {record['id']}: {reason}. Check status and any successor before updating.")
-            needs_review = True
-            continue
-
-        fields = registry_fields(candidate, record)
+        alerts = registry_alerts(candidate)
+        if alerts:
+            flagged += 1
+            print(f"ALERT {record['id']} ({org_nr}): {', '.join(alerts)}. A human must re-check this row")
+        if candidate.get("slettedato"):
+            # A deleted entity returns almost no fields. Record the deletion and
+            # leave the rest of the row for a human to resolve.
+            fields = {"registry_deleted_on": candidate["slettedato"]}
+        else:
+            fields = registry_fields(candidate, record, workplaces(org_nr))
         changed = {k: v for k, v in fields.items() if record.get(k) != v}
-        source_url = f"https://data.brreg.no/enhetsregisteret/api/enheter/{org_nr}"
-        sources = [s for s in record.get("sources", []) if s.get("type") != "registry"]
-        sources.append({"url": source_url, "type": "registry", "checked": args.checked})
-        fields["sources"] = sources
+        source_url = f"{API}/{org_nr}"
+        entry = {"url": source_url, "type": "registry", "checked": args.checked}
+        for source in record["sources"]:
+            if source["url"] == source_url:
+                source.update(entry)
+                break
+        else:
+            record["sources"].append(entry)
 
-        if not changed:
-            if not args.quiet:
-                print(f"ok   {record['id']}: registry unchanged")
-            continue
-
-        updates += 1
-        print(f"DIFF {record['id']}: " + ", ".join(f"{k}={v}" for k, v in changed.items() if k != "sources"))
+        if changed:
+            updates += 1
+            print(f"DIFF {record['id']}: " + ", ".join(f"{k}={v}" for k, v in changed.items()))
+        else:
+            print(f"ok   {record['id']}: registry unchanged")
         if args.write:
-            record.update(fields)
+            # An unchanged row is still a check, so its registry source gets the new date.
+            record.update(changed)
+            record = {key: value for key, value in record.items() if value is not None}
             path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     if updates and not args.write:
         print(f"\n{updates} record(s) differ. Re-run with --write to apply.")
     elif args.write:
         print(f"\n{updates} record(s) written.")
-    return 1 if needs_review else 0
+    if flagged:
+        print(f"{flagged} record(s) need a human: see the ALERT lines above.")
+    return 0
 
 
 def main() -> int:
@@ -294,7 +311,6 @@ def main() -> int:
     parser.add_argument("--id", help="limit to one company id")
     parser.add_argument("--all", action="store_true", help="process every company")
     parser.add_argument("--write", action="store_true", help="apply refresh changes to disk")
-    parser.add_argument("--quiet", action="store_true")
     parser.add_argument(
         "--checked",
         default=time.strftime("%Y-%m-%d"),
@@ -303,7 +319,6 @@ def main() -> int:
     args = parser.parse_args()
     if not args.id and not args.all:
         parser.error("pass --all or --id <id>")
-    os.makedirs(CACHE_DIR, exist_ok=True)
     return cmd_propose(args) if args.mode == "propose" else cmd_refresh(args)
 
 

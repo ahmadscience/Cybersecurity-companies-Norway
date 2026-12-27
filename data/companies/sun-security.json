@@ -9,10 +9,15 @@
     "Oslo"
   ],
   "specialty": "A business profile describes security architecture and risk assessment. No working provider website was confirmed.",
-  "capabilities": [],
+  "services": [],
+  "founded": "2022-05-04",
+  "former_names": [
+    "ISACHSEN HOLDING AS"
+  ],
+  "notes": "Services are drawn from the Proff company profile. A working company website and delivery arrangements could not be confirmed.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (registry only, no company website confirmed)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.proff.no/selskap/sun-security-as/-/it-konsulenter-og-r%C3%A5dgivning/IFDBNPD03DC",
@@ -22,13 +27,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/929371585",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     }
-  ],
-  "brreg_employees_as_of": "2024-11-16",
-  "founded": "2022-05-04",
-  "former_names": [
-    "ISACHSEN HOLDING AS"
-  ],
-  "notes": "Services are drawn from the Proff company profile. A working company website and delivery arrangements could not be confirmed."
+  ]
 }

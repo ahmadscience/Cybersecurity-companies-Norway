@@ -9,16 +9,22 @@
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 149,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Network security, managed detection and incident response.",
-  "capabilities": [
+  "services": [
     "network-security",
     "soc",
     "incident-response",
     "vulnerability-assessment"
   ],
+  "founded": "2012-07-09",
+  "former_names": [
+    "PUNDIT NETWORKS AS"
+  ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://conscia.com/no/",
@@ -28,19 +34,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/998613353",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://conscia.com/no/sikkerhet/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "brreg_employees": 150,
-  "brreg_employees_as_of": "2026-11-12",
-  "founded": "2012-07-09",
-  "former_names": [
-    "PUNDIT NETWORKS AS"
   ]
 }

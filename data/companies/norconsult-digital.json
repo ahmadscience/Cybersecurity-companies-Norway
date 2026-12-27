@@ -1,21 +1,32 @@
 {
   "id": "norconsult-digital",
   "name": "Norconsult Digital",
+  "legal_name": "NORCONSULT DIGITAL AS",
   "website": "https://norconsultdigital.no",
   "category": "norwegian",
+  "org_nr": "944101233",
   "office_in_norway": true,
   "office_cities": [
-    "Sandvika"
+    "Bærum"
   ],
+  "employees_total": 200,
+  "employees_source": "https://norconsultdigital.no/om-oss/",
+  "employees_note": "Over 200 people across the company.",
+  "employees_as_of": "2026-12-14",
   "specialty": "IT security for digital systems, with emphasis on data protection and reducing operational risk.",
-  "capabilities": [
+  "services": [
     "risk-management",
     "data-security"
+  ],
+  "founded": "1987-06-30",
+  "former_names": [
+    "Techno Cad AS",
+    "NORCONSULT INFORMASJONSSYSTEMER AS"
   ],
   "notes": "The website footer identifies Norconsult Digital AS. The registered address is in Sandvika.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://norconsultdigital.no",
@@ -25,7 +36,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/944101233",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://norconsultdigital.no/om-oss/",
@@ -35,19 +46,7 @@
     {
       "url": "https://norconsultdigital.no/tjenester/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "employees_total": 200,
-  "employees_source": "https://norconsultdigital.no/om-oss/",
-  "employees_note": "Over 200 people across the company.",
-  "employees_as_of": "2026-12-14",
-  "org_nr": "944101233",
-  "legal_name": "NORCONSULT DIGITAL AS",
-  "founded": "1987-06-30",
-  "former_names": [
-    "Techno Cad AS",
-    "NORCONSULT INFORMASJONSSYSTEMER AS"
   ]
 }

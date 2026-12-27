@@ -9,14 +9,22 @@
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 298,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "IT security services including data protection and recovery planning.",
-  "capabilities": [
+  "services": [
     "data-security",
     "backup-recovery"
   ],
+  "founded": "2003-11-25",
+  "former_names": [
+    "AS STARTSKUDDET 488",
+    "COMPUTAS CONSULTING AS",
+    "COMPUTAS SOLUTIONS AS"
+  ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://computas.com",
@@ -26,21 +34,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/986352325",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://computas.com/tjenester/sikkerhet/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "brreg_employees": 290,
-  "brreg_employees_as_of": "2026-11-12",
-  "founded": "2003-11-25",
-  "former_names": [
-    "AS STARTSKUDDET 488",
-    "COMPUTAS CONSULTING AS",
-    "COMPUTAS SOLUTIONS AS"
   ]
 }

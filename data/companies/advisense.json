@@ -1,0 +1,57 @@
+{
+  "id": "advisense",
+  "name": "Advisense",
+  "legal_name": "ADVISENSE AS",
+  "website": "https://advisense.com/no/",
+  "category": "nordic",
+  "pentest_list": true,
+  "org_nr": "911836246",
+  "office_in_norway": true,
+  "office_cities": [
+    "Oslo",
+    "Bergen"
+  ],
+  "brreg_employees": 22,
+  "brreg_employees_as_of": "2026-12-15",
+  "specialty": "Penetration testing, OT security, physical security and risk advice.",
+  "services": [
+    "penetration-testing",
+    "ot-ics-security",
+    "physical-security",
+    "compliance",
+    "risk-management"
+  ],
+  "founded": "2013-04-02",
+  "former_names": [
+    "TRANSCENDENT GROUP NORGE AS"
+  ],
+  "notes": "Part of Advisense, headquartered in Stockholm, Sweden. Nordic group; this row is its Norwegian entity. The detailed penetration testing page is a group page, so ask which team delivers in Norway.",
+  "verification": "verified",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/911836246",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://advisense.com/no/",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "Norwegian page naming security testing"
+    },
+    {
+      "url": "https://advisense.com/advisory/cdr/penetration-testing/",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "group page: API, web, OT and physical penetration tests"
+    },
+    {
+      "url": "https://advisense.com/contact/",
+      "type": "company-site",
+      "checked": "2026-12-27",
+      "note": "group headquarters"
+    }
+  ]
+}

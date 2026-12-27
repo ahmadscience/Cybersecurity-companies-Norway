@@ -3,10 +3,10 @@
   "name": "NCC Group",
   "website": "https://www.nccgroup.com",
   "category": "international",
+  "pentest_list": true,
   "office_in_norway": false,
-  "office_cities": [],
   "specialty": "Technical assurance, penetration testing, managed security operations and incident response.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "soc",
@@ -16,13 +16,12 @@
   "notes": "No Norwegian entity was found; the group serves Norwegian customers from its UK and Nordic offices. The pentest editions listed it among the international providers.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.nccgroup.com",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.nccgroup.com/managed-services/",

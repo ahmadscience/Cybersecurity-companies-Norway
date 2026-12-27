@@ -1,240 +1,152 @@
-/* Progressive enhancement only: with this file missing the page is still two
-   complete, readable, ranked tables. Everything here sorts, filters, re-colours
-   or reveals what is already in the DOM. */
-(function () {
+/* Progressive enhancement: without this file the page is still a complete set of
+   ordered tables. This sorts, filters and reveals what is already in the DOM. */
+(() => {
   "use strict";
 
-  var groups = [];
-  Array.prototype.forEach.call(document.querySelectorAll("table.companies"), function (table) {
-    var tbody = table.tBodies[0];
-    if (!tbody) return;
-    groups.push({
-      table: table,
-      tbody: tbody,
-      section: table.closest("[id^='tier-']"),
-      rows: Array.prototype.slice.call(tbody.querySelectorAll("tr.data-row"))
-    });
-  });
-  if (!groups.length) return;
+  const byId = (id) => document.getElementById(id);
+  const chips = document.querySelectorAll(".chip-filter");
+  const headers = document.querySelectorAll("thead th");
 
-  var allRows = [];
-  groups.forEach(function (group) { allRows = allRows.concat(group.rows); });
+  /* The build writes rows in list order, each followed by its detail row. */
+  const groups = [...document.querySelectorAll(".tier")].map((section) => ({
+    section,
+    tbody: section.querySelector("tbody"),
+    rows: [...section.querySelectorAll(".data-row")].map((row) => {
+      const detail = row.nextElementSibling;
+      const { services, cities, employees } = row.dataset;
+      const text = (index) => row.cells[index].textContent.trim();
+      return {
+        row, detail,
+        button: row.querySelector(".expand"),
+        services: services.split(" "),
+        cities: cities.split("|"),
+        search: `${row.textContent} ${detail.textContent}`.toLowerCase(),
+        sort: {
+          name: row.querySelector(".expand").textContent,
+          location: cities,
+          services: services ? services.split(" ").length : 0,
+          employees: Number(employees || -1),
+          org: text(4),
+          checked: text(5)
+        }
+      };
+    })
+  }));
+  const allRows = groups.flatMap(({ rows }) => rows);
 
-  var countEl = document.getElementById("result-count");
-  var emptyEl = document.getElementById("empty");
-  var searchEl = document.getElementById("search");
-  var capabilityEl = document.getElementById("capability");
-  var verificationEl = document.getElementById("verification");
-  var resetEl = document.getElementById("reset");
-  var emptyReset = document.getElementById("empty-reset");
-  var total = allRows.length;
-
-  /* Default state is the ranked order written into the HTML by the build, which
-     is why the initial sort key is the row's rank rather than a column. */
-  var state = {
-    category: "", office: "", staff: "", delivery: "", headcount: "",
-    q: "", capability: "", verification: "",
-    sortKey: "rank", sortDir: "asc"
+  const inputs = {
+    search: byId("search"), city: byId("city"), service: byId("service"), verification: byId("verification")
   };
-
-  function cellValues(row) {
-    return {
-      rank: parseFloat(row.dataset.rank || "0"),
-      name: (row.dataset.name || ""),
-      staff: row.dataset.staff === "" ? -1 : parseFloat(row.dataset.staff),
-      employees: row.dataset.employees === "" ? -1 : parseFloat(row.dataset.employees),
-      office: row.dataset.office === "true" ? 1 : 0,
-      delivery: (row.dataset.delivery || "zz"),
-      capabilities: parseFloat(row.dataset.capabilityCount || "0"),
-      org: (row.dataset.org || ""),
-      verified: (row.dataset.verified || "")
-    };
-  }
-
-  function compare(a, b) {
-    var av = cellValues(a)[state.sortKey];
-    var bv = cellValues(b)[state.sortKey];
-    if (typeof av === "string" || typeof bv === "string") {
-      return String(av).localeCompare(String(bv), "nb");
-    }
-    return av - bv;
-  }
+  let section = "";
+  let sort = { key: "name", direction: 1 };
 
   function applySort() {
-    groups.forEach(function (group) {
-      var sorted = group.rows.slice().sort(compare);
-      if (state.sortDir === "desc") sorted.reverse();
-      sorted.forEach(function (row) {
-        group.tbody.appendChild(row);
-        var detail = document.getElementById(row.dataset.detailId);
-        if (detail) group.tbody.appendChild(detail);
+    const { key, direction } = sort;
+    groups.forEach(({ tbody, rows }) => {
+      const sorted = [...rows].sort((a, b) => {
+        const [x, y] = [a.sort[key], b.sort[key]];
+        return direction * (typeof x === "string" ? x.localeCompare(y, "nb") : x - y);
       });
+      tbody.append(...sorted.flatMap(({ row, detail }) => [row, detail]));
     });
-    Array.prototype.forEach.call(document.querySelectorAll("thead th"), function (th) {
-      if (th.dataset.key === state.sortKey) {
-        th.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
-      } else {
-        th.removeAttribute("aria-sort");
-      }
+    headers.forEach((th) => {
+      if (th.dataset.key === key) th.setAttribute("aria-sort", direction === 1 ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
     });
   }
 
-  /* A staff count only counts as confirmed when somebody can be held to it: the
-     company published it, or a named person vouched for it. An estimate is still
-     useful, and it is still not confirmed, so it lives in its own filter. */
-  function staffMatches(row) {
-    var has = row.dataset.hasStaff === "true";
-    var basis = row.dataset.staffBasis || "";
-    if (state.staff === "confirmed") return has && (basis === "company-site" || basis === "attestation");
-    if (state.staff === "estimated") return has && basis === "estimate";
-    if (state.staff === "known") return has;
-    if (state.staff === "unknown") return !has;
-    return true;
-  }
+  const isOpen = (button) => button.getAttribute("aria-expanded") === "true";
 
-  function deliveryMatches(row) {
-    var value = row.dataset.delivery || "";
-    if (state.delivery === "in-house") return value === "in-house";
-    if (state.delivery === "partner") return value === "mixed" || value === "partner-network";
-    return true;
-  }
-
-  function matches(row) {
-    if (state.category && row.dataset.category !== state.category) return false;
-    if (state.office && row.dataset.office !== state.office) return false;
-    if (state.headcount && row.dataset.hasEmployees !== "true") return false;
-    if (!staffMatches(row)) return false;
-    if (!deliveryMatches(row)) return false;
-    if (state.verification && row.dataset.verification !== state.verification) return false;
-    if (state.capability && (row.dataset.capabilities || "").split(" ").indexOf(state.capability) === -1) return false;
-    if (state.q) {
-      var haystack = row.dataset.search || "";
-      var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
-      for (var i = 0; i < terms.length; i++) {
-        if (haystack.indexOf(terms[i]) === -1) return false;
-      }
-    }
-    return true;
-  }
-
-  function apply() {
-    var shown = 0;
-    allRows.forEach(function (row) { if (matches(row)) shown++; });
-
-    groups.forEach(function (group) {
-      var visibleInGroup = 0;
-      group.rows.forEach(function (row) {
-        var visible = matches(row);
+  function applyFilters() {
+    const terms = inputs.search.value.toLowerCase().split(/\s+/);
+    const city = inputs.city.value;
+    const service = inputs.service.value;
+    const verification = inputs.verification.value;
+    let shown = 0;
+    groups.forEach((group) => {
+      let visibleInGroup = 0;
+      group.rows.forEach((entry) => {
+        const { row, detail, button, services, cities, search } = entry;
+        const visible = (!section || row.dataset.section === section)
+          && (!city || cities.includes(city))
+          && (!service || services.includes(service))
+          && (!verification || row.dataset.verification === verification)
+          && terms.every((term) => search.includes(term));
         row.classList.toggle("is-hidden", !visible);
-        if (visible) visibleInGroup++;
-        var detail = document.getElementById(row.dataset.detailId);
-        if (detail) {
-          var button = row.querySelector(".expand");
-          var open = button && button.getAttribute("aria-expanded") === "true";
-          detail.classList.toggle("is-hidden", !(visible && open));
-        }
+        detail.classList.toggle("is-hidden", !visible || !isOpen(button));
+        visibleInGroup += visible;
       });
-      /* A whole tier can be filtered away; say so rather than showing an
-         empty table with its heading still up. */
-      if (group.section) group.section.classList.toggle("is-hidden", visibleInGroup === 0);
+      group.section.classList.toggle("is-hidden", visibleInGroup === 0);
+      shown += visibleInGroup;
     });
-
-    if (countEl) countEl.textContent = "showing " + shown + " of " + total + " companies";
-    if (emptyEl) emptyEl.hidden = shown !== 0;
+    byId("result-count").textContent = `showing ${shown} of ${allRows.length} companies`;
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll(".chip-filter"), function (chip) {
-    chip.addEventListener("click", function () {
-      var filter = chip.dataset.filter;
-      var value = chip.dataset.value;
-      state[filter] = state[filter] === value ? "" : value;
-      Array.prototype.forEach.call(document.querySelectorAll('.chip-filter[data-filter="' + filter + '"]'), function (other) {
-        other.classList.toggle("is-active", state[filter] !== "" && other.dataset.value === state[filter]);
-      });
-      apply();
+  function selectSection(value) {
+    section = value;
+    chips.forEach((chip) => {
+      const active = chip.dataset.value === value;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", String(active));
     });
-  });
+    applyFilters();
+  }
 
-  Array.prototype.forEach.call(document.querySelectorAll("thead th"), function (th) {
-    var button = th.querySelector("button.sort");
-    if (!button) return;
-    button.addEventListener("click", function () {
-      var key = th.dataset.key;
-      if (state.sortKey === key) {
-        state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-      } else {
-        state.sortKey = key;
-        state.sortDir = (key === "staff" || key === "employees" || key === "capabilities") ? "desc" : "asc";
-      }
+  function toggle({ button, detail }, open) {
+    button.setAttribute("aria-expanded", String(open));
+    detail.classList.toggle("is-hidden", !open);
+  }
+
+  chips.forEach((chip) => chip.addEventListener("click", () => selectSection(chip.dataset.value)));
+  Object.values(inputs).forEach((input) => input.addEventListener("input", applyFilters));
+  allRows.forEach((entry) => entry.button.addEventListener("click", () => toggle(entry, !isOpen(entry.button))));
+
+  headers.forEach((th) => {
+    th.querySelector(".sort").addEventListener("click", () => {
+      const { key } = th.dataset;
+      const first = ["services", "employees", "checked"].includes(key) ? -1 : 1;
+      sort = { key, direction: sort.key === key ? -sort.direction : first };
       applySort();
-      apply();
     });
   });
-
-  allRows.forEach(function (row) {
-    var button = row.querySelector(".expand");
-    if (!button) return;
-    button.addEventListener("click", function () {
-      var open = button.getAttribute("aria-expanded") === "true";
-      button.setAttribute("aria-expanded", open ? "false" : "true");
-      var detail = document.getElementById(row.dataset.detailId);
-      if (detail) detail.classList.toggle("is-hidden", open);
-    });
-  });
-
-  if (searchEl) {
-    var debounce;
-    searchEl.addEventListener("input", function () {
-      clearTimeout(debounce);
-      debounce = setTimeout(function () {
-        state.q = searchEl.value.trim();
-        apply();
-      }, 120);
-    });
-  }
-  if (capabilityEl) capabilityEl.addEventListener("change", function () { state.capability = capabilityEl.value; apply(); });
-  if (verificationEl) verificationEl.addEventListener("change", function () { state.verification = verificationEl.value; apply(); });
 
   function reset() {
-    state.category = state.office = state.staff = state.delivery = state.headcount = "";
-    state.q = state.capability = state.verification = "";
-    state.sortKey = "rank";
-    state.sortDir = "asc";
-    if (searchEl) searchEl.value = "";
-    if (capabilityEl) capabilityEl.value = "";
-    if (verificationEl) verificationEl.value = "";
-    Array.prototype.forEach.call(document.querySelectorAll(".chip-filter"), function (chip) {
-      chip.classList.toggle("is-active", chip.dataset.value === "");
-    });
+    Object.values(inputs).forEach((input) => { input.value = ""; });
+    sort = { key: "name", direction: 1 };
     applySort();
-    apply();
+    selectSection("");
   }
-  if (resetEl) resetEl.addEventListener("click", reset);
-  if (emptyReset) emptyReset.addEventListener("click", reset);
+  byId("reset").addEventListener("click", reset);
 
-  /* Palettes: paper is the default, because this page gets shared on screens and
-     printed into procurement packs, with three CRT phosphors one click away. */
-  var PALETTES = ["paper", "phosphor", "amber", "ice"];
-  var paletteButton = document.getElementById("palette-toggle");
-  var palette = "paper";
+  /* The other directory links straight to a company: open that row. */
+  function openLinked() {
+    const linked = allRows.find(({ row }) => row.id === location.hash.slice(1));
+    if (!linked) return;
+    reset();
+    toggle(linked, true);
+    linked.row.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openLinked);
+
+  const PALETTES = ["paper", "phosphor", "amber", "ice"];
+  const paletteButton = byId("palette-toggle");
+  let palette = 0;
   try {
-    var stored = localStorage.getItem("palette");
-    if (stored && PALETTES.indexOf(stored) !== -1) palette = stored;
-  } catch (e) { /* private mode */ }
+    palette = Math.max(0, PALETTES.indexOf(localStorage.getItem("palette")));
+  } catch { /* private mode */ }
 
   function applyPalette() {
-    document.documentElement.setAttribute("data-palette", palette);
-    if (paletteButton) paletteButton.textContent = "palette: " + palette;
+    document.documentElement.dataset.palette = PALETTES[palette];
+    paletteButton.textContent = `palette: ${PALETTES[palette]}`;
   }
-  if (paletteButton) {
-    paletteButton.addEventListener("click", function () {
-      palette = PALETTES[(PALETTES.indexOf(palette) + 1) % PALETTES.length];
-      try { localStorage.setItem("palette", palette); } catch (e) { /* ignore */ }
-      applyPalette();
-    });
-  }
-  applyPalette();
+  paletteButton.addEventListener("click", () => {
+    palette = (palette + 1) % PALETTES.length;
+    try { localStorage.setItem("palette", PALETTES[palette]); } catch { /* private mode */ }
+    applyPalette();
+  });
 
+  applyPalette();
   applySort();
-  apply();
+  applyFilters();
+  openLinked();
 })();

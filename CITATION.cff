@@ -1,26 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below. It began as a blog list of penetration testing companies by Ahmad Abdur Rehman in 2023."
-title: "Cybersecurity and information security companies in Norway"
+title: "Cybersecurity companies in Norway"
 abstract: >-
-  A verified, community-maintained directory of companies that sell cybersecurity
-  and information security work to customers in Norway: penetration testing, red
-  teaming and security assessment, SOC and incident response, cloud and OT
-  security, identity, forensics, governance, privacy and training. Each entry
-  records whether the provider has a registered Norwegian presence, how the
-  Norwegian work is delivered and whether that is in-house or resold, the
-  in-house security staff count with the basis for the claim (published,
-  attested, estimated or a researcher crowd), the capability tags the company
-  publishes, its Norwegian organisasjonsnummer, and the sources behind every
-  figure. Started in 2023 by Ahmad Abdur Rehman as a list of penetration testing
-  companies and widened in 2026.
+  An open directory of companies that sell cybersecurity services in Norway,
+  ordered by Norwegian location. Each entry records the Norwegian entity and
+  its municipalities, services, employees, organisasjonsnummer and sources.
 authors:
   - family-names: "Abdur Rehman"
     given-names: "Ahmad"
     website: "https://ahmad.science/"
     alias: "ahmadscience"
 type: dataset
-version: "2026.1"
-date-released: "2026-09-22"
+version: "2026.2"
+date-released: "2026-12-27"
 license: CC-BY-4.0
 repository-code: "https://github.com/ahmadscience/Cybersecurity-companies-Norway"
 url: "https://ahmadscience.github.io/Cybersecurity-companies-Norway/"
@@ -38,17 +30,16 @@ keywords:
   - open data
 preferred-citation:
   type: dataset
-  title: "Cybersecurity and information security companies in Norway"
+  title: "Cybersecurity companies in Norway"
   authors:
     - family-names: "Abdur Rehman"
       given-names: "Ahmad"
       website: "https://ahmad.science/"
-  doi: ""
   year: 2026
   url: "https://github.com/ahmadscience/Cybersecurity-companies-Norway"
 references:
   - type: dataset
-    title: "Penetration testing and security testing companies in Norway"
+    title: "Penetration testing companies in Norway"
     authors:
       - family-names: "Abdur Rehman"
         given-names: "Ahmad"

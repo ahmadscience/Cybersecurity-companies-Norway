@@ -3,29 +3,32 @@
   "name": "Experis",
   "legal_name": "EXPERIS AS",
   "website": "https://www.experis.no",
-  "category": "norwegian",
+  "category": "international",
+  "pentest_list": true,
   "org_nr": "982683955",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Bergen",
+    "Drammen",
+    "Kongsberg",
+    "Kristiansand",
+    "Sarpsborg",
+    "Stavanger",
+    "Tromsø",
+    "Trondheim"
   ],
-  "security_staff": 40,
-  "security_staff_basis": "attestation",
-  "security_staff_is_minimum": true,
-  "security_staff_scope": "security-only",
-  "security_staff_source": "https://www.linkedin.com/in/ahmadscience/",
-  "security_staff_note": "In-house security staff: 40 or more, across the consultancy's security disciplines. Attested first-hand by Ahmad Abdur Rehman (@ahmadscience), who works at Experis and maintains this list; not published by the company. It supersedes the narrower first-hand count of four penetration testers carried by the pentest editions. Attestation recorded 2026-10-28.",
   "employees_total": 400,
   "employees_source": "https://www.experis.no/nb/om-oss",
-  "employees_note": "The page title states over 400 employees. The larger 700+ figure includes consultants and partners.",
-  "employees_as_of": "2026-12-14",
-  "brreg_employees": 392,
-  "brreg_employees_as_of": "2026-11-12",
+  "employees_note": "Stated as more than 400 employees. The page also gives 700, which includes consultants and partners.",
+  "employees_as_of": "2026-12-27",
+  "brreg_employees": 387,
+  "brreg_employees_as_of": "2026-12-15",
   "delivery": "in-house",
   "delivery_source": "https://www.experis.no/nb/v%C3%A5re-tjenester/kompetanseomr%C3%A5der/cybersikkerhet",
   "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement.",
   "specialty": "Security testing, SOC monitoring, response, governance and awareness training.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "soc",
@@ -40,15 +43,15 @@
     "ELAN COMPUTING AS",
     "ELAN IT RESOURCE AS"
   ],
-  "notes": "The maintainer works at Experis and provided the 40+ figure. The service page did not provide a Norway-specific count.",
+  "notes": "Part of ManpowerGroup, headquartered in Milwaukee, USA. The maintainer of this list works at Experis.",
   "verification": "partial",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/982683955",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -68,12 +71,6 @@
       "checked": "2026-12-14"
     },
     {
-      "url": "https://www.linkedin.com/in/ahmadscience/",
-      "type": "attestation",
-      "checked": "2026-10-28",
-      "note": "In-house security staff of 40 or more attested by Ahmad Abdur Rehman, who works at Experis and maintains this list (disclosed conflict of interest)."
-    },
-    {
       "url": "https://www.experis.no/nb/om-oss",
       "type": "company-site",
       "checked": "2026-12-14"
@@ -81,8 +78,13 @@
     {
       "url": "https://www.experis.no/nb/v%C3%A5re-tjenester/kompetanseomr%C3%A5der/cybersikkerhet",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "40+ reported by the maintainer, an employee. No published Norway count found."
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/ManpowerGroup",
+      "type": "other",
+      "checked": "2026-12-27",
+      "note": "group headquarters"
     }
   ]
 }

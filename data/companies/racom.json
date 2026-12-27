@@ -5,17 +5,22 @@
   "website": "https://www.racom.no",
   "category": "norwegian",
   "org_nr": "954537900",
+  "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Skien"
   ],
+  "brreg_employees": 5,
+  "brreg_employees_as_of": "2026-08-12",
   "specialty": "Physical security systems including video surveillance, radar and perimeter alarms. Cyber services remain unconfirmed.",
-  "capabilities": [
+  "services": [
     "physical-security"
   ],
-  "office_in_norway": true,
+  "founded": "1989-06-15",
+  "notes": "The reviewed catalogue focuses on physical security. Confirm any separate cybersecurity services directly.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.racom.no",
@@ -25,11 +30,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/954537900",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     }
-  ],
-  "notes": "The reviewed catalogue focuses on physical security. Confirm any separate cybersecurity services directly.",
-  "brreg_employees": 5,
-  "brreg_employees_as_of": "2026-08-12",
-  "founded": "1989-06-15"
+  ]
 }

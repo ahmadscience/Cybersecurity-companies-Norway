@@ -1,29 +1,34 @@
 {
-  "id": "o3c",
+  "id": "o3-cyber",
   "name": "O3C",
   "legal_name": "O3 CYBER AS",
   "website": "https://www.o3c.no/",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "929553160",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 13,
+  "brreg_employees_as_of": "2026-11-12",
   "delivery": "in-house",
   "delivery_source": "https://www.o3c.no/",
   "delivery_note": "A boutique consultancy that describes advising, assessing and operating alongside its clients, which means its own consultants do the work.",
   "specialty": "Cloud and platform security consulting covering containers, applications and AI.",
-  "capabilities": [
+  "services": [
     "cloud-security",
     "container-security",
     "security-architecture",
     "ai-security",
-    "application-security"
+    "application-security",
+    "penetration-testing"
   ],
   "founded": "2022-06-30",
+  "notes": "Specialises in cloud. The published penetration test covers cloud environments.",
   "verification": "verified",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.o3c.no/",
@@ -34,22 +39,24 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/929553160",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.o3c.no/services",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-26",
+      "note": "service list"
     },
     {
       "url": "https://www.o3c.no/about",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "The firm reports 13 experts without a Norway-specific breakdown."
+      "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.o3c.no/services/cloud-penetration-test",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "cloud penetration test"
     }
-  ],
-  "notes": "The firm reports 13 experts without a Norway-specific breakdown.",
-  "brreg_employees": 13,
-  "brreg_employees_as_of": "2026-11-12"
+  ]
 }

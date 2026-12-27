@@ -3,14 +3,32 @@
   "name": "DNV Cyber",
   "legal_name": "DNV AS",
   "website": "https://www.dnv.com/cyber/",
-  "category": "nordic",
+  "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "945748931",
   "office_in_norway": true,
   "office_cities": [
-    "Høvik"
+    "Bærum",
+    "Bergen",
+    "Fredrikstad",
+    "Harstad",
+    "Haugesund",
+    "Kinn",
+    "Kristiansand",
+    "Kristiansund",
+    "Rana",
+    "Sandefjord",
+    "Stavanger",
+    "Stord",
+    "Tromsø",
+    "Trondheim",
+    "Ulstein",
+    "Ålesund"
   ],
+  "brreg_employees": 2346,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "DNV Cyber incorporates Nixu and offers industrial security, managed defence, testing and identity services.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "red-teaming",
     "soc",
@@ -20,10 +38,16 @@
     "security-training",
     "identity-access-management"
   ],
-  "notes": "DNV reports that Nixu, Applied Risk and DNV combined their cyber operations in 2024. Services are described at group level.",
+  "founded": "1988-01-01",
+  "former_names": [
+    "Det norske Veritas Classification A/S",
+    "DET NORSKE VERITAS AS",
+    "DNV GL AS"
+  ],
+  "notes": "Part of DNV, headquartered at Høvik, Norway. Previously listed as Nixu. DNV acquired Nixu and combined its cyber operations in 2024 as DNV Cyber. DNV does not publish which Norwegian entity delivers the cyber work, so the group's main Norwegian entity is shown.",
   "verification": "partial",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -40,32 +64,35 @@
     {
       "url": "https://www.dnv.com/cyber/services/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.dnv.com/cyber/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "DNV Cyber as the group's cyber security business, including national security and defence, and maritime cyber security"
+      "checked": "2026-12-26",
+      "note": "DNV Cyber site, the redirect target of nixu.com"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/945748931",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.dnv.com/cyber/about/",
       "type": "company-site",
       "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.dnv.com/cyber/services/offensive-security-and-readiness/",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "penetration testing, red teaming, TIBER-EU and DORA TLPT"
+    },
+    {
+      "url": "https://www.dnv.com/about/",
+      "type": "company-site",
+      "checked": "2026-12-27",
+      "note": "group headquarters"
     }
-  ],
-  "brreg_employees": 2344,
-  "brreg_employees_as_of": "2026-11-12",
-  "founded": "1988-01-01",
-  "former_names": [
-    "Det norske Veritas Classification A/S",
-    "DET NORSKE VERITAS AS",
-    "DNV GL AS"
   ]
 }

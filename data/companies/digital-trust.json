@@ -4,22 +4,17 @@
   "legal_name": "DIGITAL TRUST AS",
   "website": "https://digital-trust.no",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "931464191",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
-  "security_staff": 4,
-  "security_staff_basis": "attestation",
-  "security_staff_is_minimum": true,
-  "security_staff_scope": "whole-company",
-  "security_staff_source": "https://github.com/ahmadscience/Cybersecurity-companies-Norway/pull/2",
-  "security_staff_note": "Attested by Michael Markevich (@michael-markevich), founder and CEO of Digital Trust AS, who submitted this row and declared the conflict of interest. The register does not currently supply an employee total. Attestation recorded 2026-10-13.",
   "delivery": "in-house",
   "delivery_source": "https://digital-trust.no",
   "delivery_note": "The provider describes its own team. Confirm any subcontracting for the specific engagement.",
   "specialty": "Security leadership, application testing, audit readiness, privacy and incident support for growing companies.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "application-security",
     "mobile-security",
@@ -34,31 +29,23 @@
   "founded": "2023-05-05",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931464191",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://digital-trust.no",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "4+ attested by the founder for the company as a whole. No separate Norwegian practitioner count found."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://thecyberhive.eu/vendors/digital-trust",
       "type": "other",
       "checked": "2026-10-13",
       "note": "The ECSO catalogue of the European security tools and services"
-    },
-    {
-      "url": "https://github.com/ahmadscience/Cybersecurity-companies-Norway/pull/2",
-      "type": "attestation",
-      "checked": "2026-10-13",
-      "note": "In-house security staff of 4 attested by Michael Markevich, founder and CEO (declared conflict of interest)."
     }
-  ],
-  "notes": "4+ attested by the founder for the company as a whole. No separate Norwegian practitioner count found."
+  ]
 }

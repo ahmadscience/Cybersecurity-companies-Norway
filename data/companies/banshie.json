@@ -4,13 +4,15 @@
   "legal_name": "TRUESEC NORWAY AS",
   "website": "https://www.truesec.com",
   "category": "nordic",
+  "pentest_list": true,
   "org_nr": "930577294",
+  "org_nr_is_acquirer": true,
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
   "specialty": "Truesec acquired Binary Security in Oslo. The group offers offensive testing, incident response and managed detection.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "red-teaming",
     "incident-response",
@@ -19,10 +21,10 @@
     "digital-forensics",
     "ot-ics-security"
   ],
-  "notes": "Truesec acquired Banshie and later Binary Security. The latter retains its own Norwegian registration. Count it within the same group for procurement comparisons.",
+  "notes": "Truesec acquired Banshie in June 2025 and later Binary Security. Binary Security keeps its own Norwegian registration, so treat the two as one group when comparing bids.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -39,8 +41,7 @@
     {
       "url": "https://www.truesec.com",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Truesec reports 465+ specialists across the group. Do not add Binary Security to this figure."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.truesec.com/who-we-are",
@@ -55,7 +56,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/930577294",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.truesec.com/news/truesec-acquires-binary-security",
@@ -67,9 +68,5 @@
       "type": "company-site",
       "checked": "2026-12-14"
     }
-  ],
-  "founded": "2022-12-14",
-  "former_names": [
-    "ATHOMSTART INVEST 791 AS"
   ]
 }
