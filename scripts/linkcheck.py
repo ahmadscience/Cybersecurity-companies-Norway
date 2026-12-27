@@ -8,8 +8,10 @@ The important design decision: a 403 or 429 from a company site is **not** a
 broken link. Several perfectly healthy vendors (and the registry's own
 documentation pages) refuse automated requests. Those are reported as
 "blocked" and do not fail the build, because turning a bot filter into a red
-build trains people to ignore the check. Only 404/410, and hosts that cannot be
-reached on two attempts, count as broken.
+build trains people to ignore the check. The same goes for a site that does not
+answer, because some firewalls drop traffic from CI servers: that is a warning.
+Only 404/410, and hosts that are gone or refuse the connection on two attempts,
+count as broken.
 
 Usage:
     python3 scripts/linkcheck.py
@@ -19,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import sys
 import time
@@ -58,6 +61,9 @@ def probe(url: str) -> tuple[str, str, str]:
             return url, "broken", f"HTTP {exc.code}"
         return url, "warning", f"HTTP {exc.code}"
     except urllib.error.URLError as exc:
+        # No answer, or no route from this machine, says nothing about the site.
+        if isinstance(exc.reason, TimeoutError) or getattr(exc.reason, "errno", None) == errno.ENETUNREACH:
+            return url, "warning", f"no answer: {exc.reason}"
         return url, "broken", f"connection failed: {exc.reason}"
     except TimeoutError:
         return url, "warning", "timed out"
