@@ -21,6 +21,10 @@ Usage:
     python3 scripts/enrich_brreg.py propose --id river-security
     python3 scripts/enrich_brreg.py refresh --all
     python3 scripts/enrich_brreg.py refresh --all --write
+    python3 scripts/enrich_brreg.py refresh --all --write --only-changed    # the scheduled check
+
+In the penetration testing directory, `refresh --all` covers only the companies
+that are not in the full directory. The rest are refreshed there and copied.
 
 Registry field notes:
   * `antallAnsatte` is the headcount the company reported to the registry. It
@@ -43,7 +47,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-from config import REPO
+from config import PENTEST_VIEW, REPO
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPANY_DIR = ROOT / "data" / "companies"
@@ -255,6 +259,8 @@ def registry_fields(candidate: dict, existing: dict, branches: list[str]) -> dic
 def cmd_refresh(args: argparse.Namespace) -> int:
     updates = flagged = 0
     for path, record in load_companies(args.id):
+        if PENTEST_VIEW and args.all and not record.get("pentest_only_reason"):
+            continue
         org_nr = record.get("org_nr")
         if not org_nr:
             print(f"skip {record['id']}: no org_nr pinned yet")
@@ -266,13 +272,14 @@ def cmd_refresh(args: argparse.Namespace) -> int:
             continue
 
         alerts = registry_alerts(candidate)
-        if alerts:
+        deleted_on = candidate.get("slettedato")
+        if alerts and not (deleted_on and record.get("registry_deleted_on") == deleted_on):
             flagged += 1
             print(f"ALERT {record['id']} ({org_nr}): {', '.join(alerts)}. A human must re-check this row")
-        if candidate.get("slettedato"):
+        if deleted_on:
             # A deleted entity returns almost no fields. Record the deletion and
             # leave the rest of the row for a human to resolve.
-            fields = {"registry_deleted_on": candidate["slettedato"]}
+            fields = {"registry_deleted_on": deleted_on}
         else:
             fields = registry_fields(candidate, record, workplaces(org_nr))
         changed = {k: v for k, v in fields.items() if record.get(k) != v}
@@ -290,8 +297,9 @@ def cmd_refresh(args: argparse.Namespace) -> int:
             print(f"DIFF {record['id']}: " + ", ".join(f"{k}={v}" for k, v in changed.items()))
         else:
             print(f"ok   {record['id']}: registry unchanged")
-        if args.write:
-            # An unchanged row is still a check, so its registry source gets the new date.
+        if args.write and (changed or not args.only_changed):
+            # An unchanged row is still a check, so its registry source gets the new date
+            # unless that would bury the real changes of a scheduled run.
             record.update(changed)
             record = {key: value for key, value in record.items() if value is not None}
             path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -311,6 +319,7 @@ def main() -> int:
     parser.add_argument("--id", help="limit to one company id")
     parser.add_argument("--all", action="store_true", help="process every company")
     parser.add_argument("--write", action="store_true", help="apply refresh changes to disk")
+    parser.add_argument("--only-changed", action="store_true", help="leave rows without changes untouched")
     parser.add_argument(
         "--checked",
         default=time.strftime("%Y-%m-%d"),

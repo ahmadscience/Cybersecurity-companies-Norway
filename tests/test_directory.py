@@ -47,7 +47,7 @@ def problems(**changes) -> str:
     return "\n".join(found or validate.row_problems(record, TODAY)[0])
 
 
-def refresh(entity: dict, branches: tuple = (), **changes) -> tuple[dict, str]:
+def refresh(entity: dict, branches: tuple = (), options: tuple = (), **changes) -> tuple[dict, str]:
     """Run a registry refresh on ROW against made-up registry answers."""
     def fetch(url: str) -> str:
         return json.dumps({"_embedded": {"underenheter": branches}} if "underenheter" in url else entity)
@@ -56,7 +56,7 @@ def refresh(entity: dict, branches: tuple = (), **changes) -> tuple[dict, str]:
         path = Path(folder) / "example.json"
         path.write_text(json.dumps({**ROW, **changes}), encoding="utf-8")
         out = io.StringIO()
-        argv = ["enrich_brreg.py", "refresh", "--all", "--write", "--checked", "2026-02-02"]
+        argv = ["enrich_brreg.py", "refresh", "--id", "example", "--write", "--checked", "2026-02-02", *options]
         with mock.patch.object(enrich_brreg, "COMPANY_DIR", Path(folder)), \
                 mock.patch.object(enrich_brreg, "_fetch", fetch), \
                 mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(out):
@@ -111,6 +111,15 @@ class Refresh(unittest.TestCase):
         self.assertIn("DELETED", out)
         self.assertEqual(row["registry_deleted_on"], "2025-12-03")
         self.assertIn("BANKRUPT", refresh({**ENTITY, "konkurs": True})[1])
+
+    def test_a_recorded_deletion_is_not_reported_again(self):
+        entity = {"navn": "EXAMPLE AS", "slettedato": "2025-12-03"}
+        self.assertNotIn("ALERT", refresh(entity, registry_deleted_on="2025-12-03")[1])
+
+    def test_scheduled_run_touches_only_changed_rows(self):
+        self.assertEqual(refresh(ENTITY, options=("--only-changed",))[0], ROW)
+        row, _ = refresh({**ENTITY, "navn": "NEW NAME AS"}, options=("--only-changed",))
+        self.assertEqual(row["legal_name"], "NEW NAME AS")
 
     def test_withdrawn_headcount_is_removed(self):
         row, _ = refresh(ENTITY, brreg_employees=17, brreg_employees_as_of="2025-01-01")

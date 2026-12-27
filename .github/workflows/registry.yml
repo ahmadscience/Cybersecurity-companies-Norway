@@ -1,0 +1,37 @@
+name: registry
+
+# Compares every company with the Norwegian register of legal entities once a
+# month. Changes are proposed in a pull request and never published directly.
+
+on:
+  schedule:
+    - cron: "11 5 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency: registry
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compare with Enhetsregisteret
+        shell: bash
+        run: python3 scripts/enrich_brreg.py refresh --all --write --only-changed | tee "$RUNNER_TEMP/report.txt"
+
+      - name: Propose the changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/propose_update.sh "Registry changes to review" "$RUNNER_TEMP/report.txt"
