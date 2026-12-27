@@ -8,8 +8,8 @@ The important design decision: a 403 or 429 from a company site is **not** a
 broken link. Several perfectly healthy vendors (and the registry's own
 documentation pages) refuse automated requests. Those are reported as
 "blocked" and do not fail the build, because turning a bot filter into a red
-build trains people to ignore the check. Only 404/410, dead DNS and connection
-failures count as broken.
+build trains people to ignore the check. Only 404/410, and hosts that cannot be
+reached on two attempts, count as broken.
 
 Usage:
     python3 scripts/linkcheck.py
@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -33,6 +34,7 @@ COMPANY_DIR = ROOT / "data" / "companies"
 
 USER_AGENT = f"Mozilla/5.0 (compatible; linkcheck/1.0; +https://github.com/{REPO})"
 TIMEOUT = 25
+RETRY_AFTER = 20  # seconds before a failed connection gets its second attempt
 
 # Hosts that reliably answer bots are still worth marking, so a maintainer can
 # check them by hand rather than wondering whether the check is lying.
@@ -63,7 +65,17 @@ def probe(url: str) -> tuple[str, str, str]:
         return url, "warning", f"{type(exc).__name__}: {exc}"
 
 
-def collect() -> list[tuple[str, set[str]]]:
+def probe_all(urls: list[str]) -> list[tuple[str, str, str]]:
+    """Probe every URL, and the unreachable ones once more, one at a time."""
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(probe, urls))
+    if any(detail.startswith("connection failed") for _, _, detail in results):
+        time.sleep(RETRY_AFTER)
+    return [probe(url) if detail.startswith("connection failed") else (url, status, detail)
+            for url, status, detail in results]
+
+
+def collect() -> dict[str, set[str]]:
     """Every unique source URL with the companies that rely on it."""
     seen: dict[str, set[str]] = {}
     for path in sorted(COMPANY_DIR.glob("*.json")):
@@ -72,7 +84,7 @@ def collect() -> list[tuple[str, set[str]]]:
         urls += [record.get(field) for field in ("website", "employees_source", "delivery_source")]
         for url in filter(None, urls):
             seen.setdefault(url, set()).add(record["id"])
-    return sorted(seen.items())
+    return dict(sorted(seen.items()))
 
 
 def main() -> int:
@@ -84,12 +96,9 @@ def main() -> int:
     if not urls:
         sys.exit("no source URLs found")
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda item: probe(item[0]) + (item[1],), urls))
-
     buckets: dict[str, list[tuple[str, str, set[str]]]] = {"broken": [], "blocked": [], "warning": [], "ok": []}
-    for url, status, detail, owners in results:
-        buckets[status].append((url, detail, owners))
+    for url, status, detail in probe_all(list(urls)):
+        buckets[status].append((url, detail, urls[url]))
 
     for status in ("broken", "blocked", "warning"):
         for url, detail, owners in buckets[status]:

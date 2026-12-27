@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build  # noqa: E402
 import enrich_brreg  # noqa: E402
+import linkcheck  # noqa: E402
 import validate  # noqa: E402
 
 TODAY = date(2026, 1, 2)
@@ -132,6 +133,16 @@ class Refresh(unittest.TestCase):
         row, _ = refresh(ENTITY)
         self.assertEqual([s["checked"] for s in row["sources"]], ["2026-01-01", "2026-02-02"])
         self.assertEqual(row["last_verified"], "2026-01-01")
+
+
+class LinkCheck(unittest.TestCase):
+    def test_unreachable_links_get_a_second_attempt(self):
+        failed, gone = ("broken", "connection failed: x"), ("broken", "HTTP 404")
+        answers = {"up": [failed, ("ok", "HTTP 200")], "down": [failed, failed], "gone": [gone]}
+        with mock.patch.object(linkcheck, "probe", lambda url: (url, *answers[url].pop(0))), \
+                mock.patch.object(linkcheck.time, "sleep"):
+            results = linkcheck.probe_all(["up", "down", "gone"])
+        self.assertEqual([status for _, status, _ in results], ["ok", "broken", "broken"])
 
 
 class Output(unittest.TestCase):
