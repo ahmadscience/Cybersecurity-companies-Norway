@@ -1,25 +1,44 @@
 {
   "id": "bouvet",
   "name": "Bouvet",
-  "legal_name": "BOUVET ASA",
+  "legal_name": "BOUVET NORGE AS",
   "website": "https://www.bouvet.no",
   "category": "norwegian",
-  "org_nr": "974442167",
+  "pentest_list": true,
+  "org_nr": "996756246",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Arendal",
+    "Bergen",
+    "Bærum",
+    "Drammen",
+    "Haugesund",
+    "Kongsberg",
+    "Kristiansand",
+    "Porsgrunn",
+    "Sandefjord",
+    "Stange",
+    "Stavanger",
+    "Sunnfjord",
+    "Tromsø",
+    "Trondheim",
+    "Ålesund"
   ],
   "specialty": "Security testing, identity management and risk assessment for digital services.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "identity-access-management",
     "risk-management",
-    "cloud-security"
+    "cloud-security",
+    "attack-surface-management"
   ],
+  "founded": "2011-02-10",
+  "notes": "Operating company of the listed parent BOUVET ASA (org.nr 974442167).",
   "verification": "verified",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.bouvet.no",
@@ -27,25 +46,28 @@
       "checked": "2026-12-14"
     },
     {
-      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/974442167",
-      "type": "registry",
+      "url": "https://www.bouvet.no/vi-jobber-med/kompetansekategorier/sikkerhet",
+      "type": "company-site",
       "checked": "2026-12-14"
     },
     {
-      "url": "https://www.bouvet.no/vi-jobber-med/kompetansekategorier/sikkerhet",
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/996756246",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://www.bouvet.no/cyber",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-26",
+      "note": "penetration testing, vulnerability testing and attack surface analysis"
+    },
+    {
+      "url": "https://www.bouvet.no/om-bouvet",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "publishes the org.nr"
     }
   ],
-  "founded": "1995-05-03",
-  "former_names": [
-    "NEW MEDIA SCIENCE MULTIMEDIA AS",
-    "NEW MEDIA SCIENCE MULTIMEDIA ASA",
-    "NEW MEDIA SCIENCE ASA",
-    "CELL NETWORK ASA",
-    "CELL NETWORK AS",
-    "RONDE AS",
-    "BOUVET AS"
-  ]
+  "brreg_employees": 2283,
+  "brreg_employees_as_of": "2026-12-15"
 }

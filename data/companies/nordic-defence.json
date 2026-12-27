@@ -1,0 +1,54 @@
+{
+  "id": "nordic-defence",
+  "name": "Nordic Defence",
+  "legal_name": "NORDIC DEFENCE AS",
+  "website": "https://nordicdefence.no",
+  "category": "norwegian",
+  "pentest_list": true,
+  "org_nr": "935671108",
+  "office_in_norway": true,
+  "office_cities": [
+    "Fredrikstad"
+  ],
+  "specialty": "Penetration testing, red teaming, monitoring and incident response.",
+  "services": [
+    "penetration-testing",
+    "red-teaming",
+    "incident-response",
+    "soc",
+    "cloud-security",
+    "compliance",
+    "security-training",
+    "physical-security"
+  ],
+  "founded": "2025-05-09",
+  "notes": "The site describes a permanent senior team and a staffed 24/7 SOC, while the registry shows no registered employees for this entity and lists its activity as software development. Ask who performs the work.",
+  "verification": "verified",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/935671108",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://nordicdefence.no/tjenester/penetrasjonstesting",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "penetration testing and red team"
+    },
+    {
+      "url": "https://nordicdefence.no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "service list"
+    },
+    {
+      "url": "https://nordicdefence.no/om-oss",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "publishes the org.nr"
+    }
+  ]
+}

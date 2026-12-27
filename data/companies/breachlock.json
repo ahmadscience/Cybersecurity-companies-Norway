@@ -3,10 +3,10 @@
   "name": "BreachLock",
   "website": "https://www.breachlock.com",
   "category": "international",
+  "pentest_list": true,
   "office_in_norway": false,
-  "office_cities": [],
   "specialty": "Penetration testing, red teaming and attack surface management.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "red-teaming",
@@ -16,7 +16,7 @@
   "notes": "No Norwegian entity registered; serves Norwegian customers remotely.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -33,8 +33,7 @@
     {
       "url": "https://www.breachlock.com",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.breachlock.com/products/pentesting-services/",

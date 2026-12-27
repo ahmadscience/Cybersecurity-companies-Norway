@@ -10,28 +10,27 @@
     "Oslo"
   ],
   "specialty": "Managed detection and response, incident response and vulnerability management.",
-  "capabilities": [
+  "services": [
     "soc",
     "incident-response",
     "threat-intelligence",
     "vulnerability-management",
     "endpoint-security"
   ],
-  "notes": "The Norwegian branch is registered in Oslo. Confirm delivery location and staffing for the contracted service.",
+  "notes": "The Norwegian branch is registered in Oslo. Confirm delivery location for the contracted service.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/929507282",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://arcticwolf.com",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://arcticwolf.com/solutions/",
@@ -41,8 +40,7 @@
     {
       "url": "https://arcticwolf.com/how-it-works/security-teams/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "The figure of over 1,000 security engineers supports the wider SOC service."
+      "checked": "2026-12-14"
     }
   ]
 }

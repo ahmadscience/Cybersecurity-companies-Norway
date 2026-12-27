@@ -1,0 +1,43 @@
+{
+  "id": "pxl",
+  "name": "PXL",
+  "legal_name": "PXL AS",
+  "website": "https://pxl.no",
+  "category": "norwegian",
+  "pentest_list": true,
+  "org_nr": "931787969",
+  "office_in_norway": true,
+  "office_cities": [
+    "Hamar"
+  ],
+  "brreg_employees": 5,
+  "brreg_employees_as_of": "2025-09-13",
+  "specialty": "Web and software agency with penetration testing and security review.",
+  "services": [
+    "penetration-testing",
+    "security-audit",
+    "compliance",
+    "incident-response"
+  ],
+  "founded": "2023-06-13",
+  "former_names": [
+    "HELST IT AS"
+  ],
+  "notes": "Primarily a web and software agency; security is one of several services.",
+  "verification": "verified",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/931787969",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://pxl.no/tjenester/it-sikkerhet",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "penetration testing and security review; publishes the org.nr"
+    }
+  ]
+}

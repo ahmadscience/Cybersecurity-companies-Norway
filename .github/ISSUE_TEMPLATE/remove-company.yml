@@ -12,17 +12,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Any company can be removed from this list, for any reason or for none.
-
-        What happens next:
-
-        - The row is deleted from `data/companies/`, and from the README, the site and the exports,
-          which are generated from it.
-        - `CHANGELOG.md` records that a removal request was honoured. It does not record who asked or
-          why. If you would rather that not be mentioned at all, say so below.
-        - The old row remains in the git history. That is how a public repository works, and
-          pretending otherwise would not be honest.
-        - Being listed was never an accusation, and leaving is not an admission of anything.
+        Any company can be removed, without giving a reason. The row is deleted from the data, the
+        README, the website and the exports. The changelog records that a removal happened, not who
+        asked. Git history keeps the old version. A company in both directories is removed from both.
 
         For a private request, [message the maintainer](https://www.linkedin.com/in/ahmadscience/) instead.
 
@@ -60,7 +52,7 @@ body:
     id: figure
     attributes:
       label: If it is one figure, which one?
-      placeholder: "The in-house security staff count"
+      placeholder: "The number of employees"
     validations:
       required: false
 
@@ -68,7 +60,7 @@ body:
     id: reason
     attributes:
       label: Anything you want to add (optional)
-      description: Not required, and it does not change the outcome. Useful only if you want us to know whether something in the row was wrong.
+      description: Not required. It does not change the outcome.
     validations:
       required: false
 

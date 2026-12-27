@@ -7,22 +7,29 @@
   "org_nr": "915902170",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Bergen"
   ],
+  "brreg_employees": 43,
+  "brreg_employees_as_of": "2026-11-12",
   "delivery": "in-house",
   "delivery_source": "https://blinq.no/tjenester/",
   "delivery_note": "The company sells its own consultants' work, organised as service lines under one house; no subcontracting or resale is described.",
   "specialty": "Security governance, regulatory readiness and security assessments.",
-  "capabilities": [
+  "services": [
     "nis2-dora",
     "compliance",
     "security-audit",
     "vciso"
   ],
   "founded": "2015-09-02",
+  "former_names": [
+    "INCEPTUM 913 AS"
+  ],
+  "notes": "A broad IT house with offices in Oslo, Bergen and Trondheim. Security is one service line among cloud, network and Microsoft 365 work.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://blinq.no/tjenester/",
@@ -39,7 +46,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915902170",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://blinq.no/",
@@ -49,14 +56,7 @@
     {
       "url": "https://blinq.no/tjenester/sikkerhet-og-compliance/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "notes": "A broad IT house (Oslo, Bergen and Trondheim) with security as one service line among cloud, network and Microsoft 365 work, so no staff estimate is recorded; reported to the list as a cybersecurity company.",
-  "brreg_employees": 43,
-  "brreg_employees_as_of": "2026-11-12",
-  "former_names": [
-    "INCEPTUM 913 AS"
   ]
 }

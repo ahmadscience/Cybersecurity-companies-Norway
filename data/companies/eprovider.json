@@ -9,42 +9,41 @@
   "office_cities": [
     "Sandnes"
   ],
+  "brreg_employees": 17,
+  "brreg_employees_as_of": "2026-08-12",
   "delivery": "in-house",
   "delivery_source": "https://eprovider.no/tjenester/it-sikkerhet/",
   "delivery_note": "The security services are described as run by the company's own operations centre and engineers, in Sandnes.",
   "specialty": "Managed security monitoring, email protection, incident handling and backup services.",
-  "capabilities": [
+  "services": [
     "soc",
     "email-security",
     "incident-response",
     "backup-recovery"
   ],
   "founded": "2018-11-01",
+  "former_names": [
+    "E-PROVIDER AS"
+  ],
+  "notes": "An IT operations and support house. Security is a separately published part of the business.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://eprovider.no/tjenester/it-sikkerhet/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/921809220",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://eprovider.no/",
       "type": "company-site",
       "checked": "2026-12-14"
     }
-  ],
-  "notes": "An IT operations and support house whose security line is a substantial, separately published part of the business; the registered industry code is data processing and hosting, not security only, so no staff estimate is recorded.",
-  "brreg_employees": 17,
-  "brreg_employees_as_of": "2026-08-12",
-  "former_names": [
-    "E-PROVIDER AS"
   ]
 }

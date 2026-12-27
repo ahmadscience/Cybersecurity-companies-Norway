@@ -1,0 +1,46 @@
+{
+  "id": "etisk-hacker",
+  "name": "Etisk Hacker",
+  "legal_name": "ETISK HACKER AS",
+  "website": "https://etiskhacker.no",
+  "category": "norwegian",
+  "pentest_list": true,
+  "org_nr": "916494610",
+  "office_in_norway": true,
+  "office_cities": [
+    "Gjøvik"
+  ],
+  "specialty": "Penetration testing, vulnerability assessment and training.",
+  "services": [
+    "penetration-testing",
+    "vulnerability-assessment",
+    "security-training"
+  ],
+  "founded": "2015-12-14",
+  "former_names": [
+    "OHLESTRA HOLDING AS"
+  ],
+  "notes": "The site does not publish an org.nr. The entity was matched on its exact name and on a contact person who holds a registered role in it.",
+  "verification": "verified",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/916494610",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://etiskhacker.no/tjenester/pentest/",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "penetration testing"
+    },
+    {
+      "url": "https://etiskhacker.no/tjenester/",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "service list"
+    }
+  ]
+}

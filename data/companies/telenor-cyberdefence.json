@@ -4,15 +4,17 @@
   "legal_name": "TELENOR CYBERDEFENCE AS",
   "website": "https://www.telenorcyberdefence.com",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "932975424",
   "office_in_norway": true,
   "office_cities": [
-    "Fornebu"
+    "Bærum",
+    "Grimstad"
   ],
-  "brreg_employees": 90,
-  "brreg_employees_as_of": "2026-11-12",
+  "brreg_employees": 89,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "SOC monitoring, incident response, penetration testing and vulnerability assessment.",
-  "capabilities": [
+  "services": [
     "soc",
     "incident-response",
     "threat-intelligence",
@@ -24,15 +26,15 @@
     "NFH 240157 AS",
     "TELENOR CYBERDEFENSE AS"
   ],
-  "notes": "Telenor Cyberdefence describes acquiring Watchcom and transferring staff from Telenor Norway. These were business changes, not a current specialist count.",
+  "notes": "Telenor Cyberdefence acquired Watchcom.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/932975424",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -54,8 +56,7 @@
     {
       "url": "https://www.telenorcyberdefence.com/services/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.telenorcyberdefence.com/service-areas/assess/",

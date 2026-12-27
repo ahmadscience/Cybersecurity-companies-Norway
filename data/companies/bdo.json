@@ -4,19 +4,70 @@
   "legal_name": "BDO AS",
   "website": "https://www.bdo.no",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "993606650",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Bergen",
+    "Bodø",
+    "Bærum",
+    "Drammen",
+    "Eigersund",
+    "Fredrikstad",
+    "Gjøvik",
+    "Gloppen",
+    "Grong",
+    "Halden",
+    "Hamar",
+    "Haram",
+    "Harstad",
+    "Heim",
+    "Herøy",
+    "Holmestrand",
+    "Indre Østfold",
+    "Kinn",
+    "Kongsvinger",
+    "Kristiansand",
+    "Kristiansund",
+    "Levanger",
+    "Lillehammer",
+    "Lillestrøm",
+    "Lindesnes",
+    "Lyngdal",
+    "Molde",
+    "Moss",
+    "Namsos",
+    "Oppdal",
+    "Orkland",
+    "Rana",
+    "Rauma",
+    "Sandefjord",
+    "Sandnes",
+    "Sarpsborg",
+    "Skien",
+    "Steinkjer",
+    "Stjørdal",
+    "Stord",
+    "Stranda",
+    "Sunndal",
+    "Sunnfjord",
+    "Surnadal",
+    "Trondheim",
+    "Ullensaker",
+    "Ulstein",
+    "Verdal",
+    "Ålesund",
+    "Årdal"
   ],
   "employees_total": 1500,
   "employees_source": "https://www.bdo.no/nb-no/ansatte",
-  "employees_note": "Company-wide staff in Norway.",
-  "employees_as_of": "2026-12-14",
-  "brreg_employees": 1278,
-  "brreg_employees_as_of": "2026-11-12",
+  "employees_note": "Norwegian page. The English page says over 2000.",
+  "employees_as_of": "2026-12-27",
+  "brreg_employees": 1269,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Cyber risk advisory, ethical hacking, social engineering tests and incident exercises.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "vulnerability-assessment",
     "risk-management",
@@ -27,13 +78,13 @@
   ],
   "founded": "2009-01-05",
   "verification": "verified",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/993606650",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -65,13 +116,17 @@
     {
       "url": "https://www.bdo.no/nb-no/tjenester/risikostyring-og-sikkerhet/cybersikkerhet",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.bdo.no/nb-no/tjenester/risikostyring-og-sikkerhet/sikkerhet-og-beredskap/sikkerhetstesting",
       "type": "company-site",
       "checked": "2026-12-14"
+    },
+    {
+      "url": "https://www.bdo.no/en-gb/people",
+      "type": "company-site",
+      "checked": "2026-12-26"
     }
   ]
 }

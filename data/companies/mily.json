@@ -4,26 +4,32 @@
   "legal_name": "MILY SCIENTIFIC AS",
   "website": "https://mily.no",
   "category": "norwegian",
+  "pentest_list": true,
   "org_nr": "926289055",
   "office_in_norway": true,
   "office_cities": [
     "Oslo"
   ],
   "specialty": "The website could not be verified. Current services and availability are unknown.",
-  "capabilities": [],
+  "services": [
+    "penetration-testing",
+    "vulnerability-assessment",
+    "incident-response",
+    "digital-forensics"
+  ],
   "founded": "2020-10-19",
   "former_names": [
     "PETER NICOLAISEN HOLDING AS"
   ],
-  "notes": "The company site rate-limited access. The register still lists the entity. Confirm current operations directly.",
+  "notes": "Registry entity MILY SCIENTIFIC AS, Oslo (formerly PETER NICOLAISEN HOLDING AS). The company website refuses automated requests, so the services were taken from search engine excerpts of its own pages and need confirming by hand. The registered purpose of this entity is investment and property, and no page naming it as the one that delivers the tests has been read.",
   "verification": "partial",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (registry only, website rate-limited)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/926289055",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -41,6 +47,24 @@
       "url": "https://mily.no",
       "type": "company-site",
       "checked": "2026-09-22"
+    },
+    {
+      "url": "https://www.mily.no/sikkerhetstesting",
+      "type": "other",
+      "checked": "2026-12-26",
+      "note": "search engine excerpt of the company's own page, page not opened: penetration testing and vulnerability analysis"
+    },
+    {
+      "url": "https://www.mily.no/hendelsehandtering-cyberangrep-og-datainnbrudd",
+      "type": "other",
+      "checked": "2026-12-26",
+      "note": "search engine excerpt of the company's own page, page not opened: incident handling"
+    },
+    {
+      "url": "https://www.mily.no/digital-etterforskning",
+      "type": "other",
+      "checked": "2026-12-26",
+      "note": "search engine excerpt of the company's own page, page not opened: digital investigation"
     }
   ]
 }

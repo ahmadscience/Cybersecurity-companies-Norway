@@ -1,5 +1,5 @@
 name: Correct or update a company
-description: Fix a wrong figure, a stale entry or a dead source
+description: Fix a wrong fact, an outdated entry or a dead source
 title: "Update: "
 labels: ["correction"]
 body:
@@ -12,9 +12,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Corrections are the most useful thing anyone can send. You may correct facts about your own
-        company, just say so below. You may not use this to remove or disparage a competitor. If you
-        want the company taken off the list entirely, use the removal form instead.
+        You can correct your own company, just say so below. To have a company taken off the list, use
+        the removal form.
 
   - type: input
     id: company
@@ -31,14 +30,12 @@ body:
       options:
         - Name, legal name or former names
         - Website link
-        - Norwegian office status or city
+        - Location in Norway
         - Organisation number
-        - In-house security staff figure
-        - The basis of a staff figure (published, attested, estimated)
         - Employees figure
-        - Delivery model (in-house, mixed, partner-sourced)
+        - Who delivers the work
         - Speciality line
-        - Capability tags
+        - Services
         - Certifications
         - Verification status or last-verified date
         - The company no longer offers security work in Norway
@@ -59,10 +56,7 @@ body:
     id: correct
     attributes:
       label: What should it say?
-      description: |
-        For staff figures, include the date, legal entity, country or group, and whether the count
-        covers all employees or only security staff. Say if it is a minimum or includes contractors.
-      placeholder: Example AS had 12 in-house security staff in Norway in September 2026.
+      placeholder: 190 employees, with a new office in Bergen
     validations:
       required: true
 
@@ -70,7 +64,7 @@ body:
     id: evidence
     attributes:
       label: Evidence
-      description: A URL is what makes a correction mergeable. If nothing is published, say so and explain how you know.
+      description: A public link. If nothing is published, explain how you know.
       placeholder: https://example.no/om-oss
     validations:
       required: true

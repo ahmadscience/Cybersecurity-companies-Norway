@@ -1,0 +1,37 @@
+{
+  "id": "awareness-security",
+  "name": "Awareness Security",
+  "legal_name": "AWARENESS SECURITY AS",
+  "website": "https://www.awaresec.no/no",
+  "category": "norwegian",
+  "pentest_list": true,
+  "org_nr": "913224531",
+  "office_in_norway": true,
+  "office_cities": [
+    "Nesodden"
+  ],
+  "specialty": "Web and API penetration testing and security training.",
+  "services": [
+    "penetration-testing",
+    "application-security",
+    "security-training"
+  ],
+  "founded": "2014-01-08",
+  "notes": "The registry holds a headcount for this entity but does not publish the number.",
+  "verification": "verified",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/913224531",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://www.awaresec.no/no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "web and API penetration testing; publishes the org.nr"
+    }
+  ]
+}

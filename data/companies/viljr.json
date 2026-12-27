@@ -9,20 +9,22 @@
   "office_cities": [
     "Oslo"
   ],
+  "brreg_employees": 151,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Security and emergency preparedness consulting. Confirm digital incident expertise before contracting.",
-  "capabilities": [
+  "services": [
     "crisis-management"
   ],
   "founded": "2025-09-15",
+  "notes": "The service catalogue covers security and emergency preparedness broadly. The scope of any dedicated cyber team is unclear.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://viljr.no/tjenester",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://viljr.no/",
@@ -45,10 +47,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/936273580",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     }
-  ],
-  "notes": "The service catalogue covers security and emergency preparedness broadly. The scope of any dedicated cyber team is unclear.",
-  "brreg_employees": 149,
-  "brreg_employees_as_of": "2026-11-12"
+  ]
 }

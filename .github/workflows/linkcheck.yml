@@ -25,7 +25,6 @@ jobs:
 
       - name: Check every source URL
         id: check
-        continue-on-error: true
         run: python3 scripts/linkcheck.py --json linkcheck-report.json
 
       - name: Upload the report
@@ -36,7 +35,7 @@ jobs:
           path: linkcheck-report.json
 
       - name: File or update an issue when links break
-        if: steps.check.outcome == 'failure' && github.event_name != 'pull_request'
+        if: failure() && steps.check.outcome == 'failure' && github.event_name != 'pull_request'
         uses: actions/github-script@v7
         with:
           script: |
@@ -69,12 +68,12 @@ jobs:
               state: 'open',
               per_page: 100,
             });
-            const existing = { data: open.data.filter(issue => issue.title === title) };
-            if (existing.data.length > 0) {
+            const existing = open.data.find(issue => issue.title === title);
+            if (existing) {
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
-                issue_number: existing.data[0].number,
+                issue_number: existing.number,
                 body,
               });
             } else {

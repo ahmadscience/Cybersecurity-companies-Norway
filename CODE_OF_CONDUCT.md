@@ -1,7 +1,7 @@
 # Code of conduct
 
-This project exists to make one thing easier: finding out who actually does cybersecurity work in
-Norway, and who is selling somebody else's. Everything else is secondary to keeping the data honest.
+This project exists to make one thing easier: finding out who does security work in
+Norway. Everything else is secondary to keeping the data honest.
 
 ## The standard
 

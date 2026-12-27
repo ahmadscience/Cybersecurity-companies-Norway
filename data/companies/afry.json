@@ -4,16 +4,27 @@
   "legal_name": "AFRY NORWAY AS",
   "website": "https://afry.com/no-no/",
   "category": "nordic",
+  "pentest_list": true,
   "org_nr": "915229719",
   "office_in_norway": true,
   "office_cities": [
-    "Oslo"
+    "Oslo",
+    "Bergen",
+    "Bærum",
+    "Lillestrøm",
+    "Molde",
+    "Sandefjord",
+    "Sarpsborg",
+    "Stavanger",
+    "Trondheim"
   ],
+  "brreg_employees": 364,
+  "brreg_employees_as_of": "2026-12-15",
   "delivery": "in-house",
   "delivery_source": "https://afry.com/en/services/operations-digital-solutions/cyber-security",
   "delivery_note": "The cyber security business area is staffed by the group's own engineers and advisers, with a named business unit manager for the area.",
   "specialty": "Industrial cybersecurity engineering, risk analysis and testing for operational technology.",
-  "capabilities": [
+  "services": [
     "ot-ics-security",
     "risk-management",
     "compliance",
@@ -21,15 +32,21 @@
     "penetration-testing",
     "vulnerability-assessment"
   ],
+  "founded": "2015-03-24",
+  "former_names": [
+    "WR START UP 121 AS",
+    "ÅF REINERTSEN AS",
+    "ÅF ENGINEERING AS"
+  ],
+  "notes": "The former Advansia listing is now under AFRY.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://afry.com/en/services/operations-digital-solutions/cyber-security",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "The cyber team of over 100 is described across the practice, without a Norwegian breakdown."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://afry.com/en/services/operations-digital-solutions/cyber-security/ot-cyber-security",
@@ -46,21 +63,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915229719",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://afry.com/no-no",
       "type": "company-site",
       "checked": "2026-12-14"
     }
-  ],
-  "notes": "The former Advansia listing is now under AFRY. Group-wide cybersecurity figures do not establish staffing in Norway.",
-  "brreg_employees": 369,
-  "brreg_employees_as_of": "2026-11-12",
-  "founded": "2015-03-24",
-  "former_names": [
-    "WR START UP 121 AS",
-    "ÅF REINERTSEN AS",
-    "ÅF ENGINEERING AS"
   ]
 }

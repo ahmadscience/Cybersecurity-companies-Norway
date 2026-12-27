@@ -3,15 +3,14 @@
 
 This tool deliberately does not write to the dataset. It downloads each
 company's homepage, follows a few likely "about / team / services" links, and
-prints the sentences that mention headcount, testers, certifications or a
+prints the sentences that mention services, headcount, certifications or a
 Norwegian address. A maintainer then decides what is true and records the exact
 source URL in the company's JSON file.
 
 The reason for the human gate is visible in the data: companies describe
-themselves in incompatible ways ("170+ ansatte", "our 12 pentesters", "a team of
-specialists"), and several of the entries in the original list have no
-verifiable web presence at all. A scraper that "extracted the number" would
-invent facts, which is the one thing this dataset must never do.
+themselves in incompatible ways ("170+ ansatte", "a team of specialists"), and
+several entries in the original list have no verifiable web presence. A scraper
+that "extracted the number" would invent facts.
 
 Usage:
     python3 scripts/fetch_signals.py --all
@@ -24,45 +23,38 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+
+from config import REPO
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPANY_DIR = ROOT / "data" / "companies"
 CACHE_DIR = ROOT / ".build-tmp" / "site-cache"
 REPORT_PATH = ROOT / ".build-tmp" / "site-signals.json"
 
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; Cybersecurity-companies-Norway/1.0; "
-    "+https://github.com/; community directory, contact via repository issues)"
-)
+USER_AGENT = f"Mozilla/5.0 (compatible; community directory; +https://github.com/{REPO})"
 
-# Sentences worth a human's attention. Wider than the pentest edition on
-# purpose: a SOC, an OT team and a GRC house describe themselves in different
-# words, and a keyword list tuned for offensive work finds none of them.
+# Sentences worth a human's attention.
 KEYWORDS = (
     "ansatte", "medarbeider", "employees", "employee", "headcount", "staff",
     "pentester", "pentest", "penetrasjonstest", "sikkerhetstester", "tester",
     "testers", "etisk hacking", "red team", "specialist", "spesialist",
     "ekspert", "expert", "konsulent", "consultant", "team",
-    "soc", "mdr", "overvåkning", "monitoring", "incident response",
-    "beredskap", "hendelseshåndtering", "gis", "forensics", "etterforskning",
-    "ciso", "grc", "nis2", "dora", "gdpr", "personvern", "compliance",
     "iso 27001", "iso/iec 27001", "crest", "osstmm", "offensive security",
-    "oscp", "owasp", "nsm", "godkjent", "certif", "partner",
+    "oscp", "owasp", "nsm", "godkjent", "certif", "soc", "mdr", "overvåk",
+    "incident response", "beredskap", "hendelseshåndtering", "forensi",
+    "etterforsk", "ciso", "grc", "nis2", "dora", "gdpr", "personvern",
 )
 
 # Any of these in a snippet usually means we found a real Norwegian presence.
 NORWAY_HINTS = (
     "oslo", "bergen", "trondheim", "stavanger", "tromsø", "tromso", "kristiansand",
-    "grimstad", "sandnes", "fornebu", "lysaher", "høvik", "gjerdrum", "drammen",
+    "grimstad", "sandnes", "fornebu", "lysaker", "høvik", "gjerdrum", "drammen",
     "norge", "norway", "postboks", "org.nr", "org nr", "organisasjonsnummer",
-    "n0", "\nno",
 )
 
 ABOUT_HINTS = (
@@ -70,7 +62,6 @@ ABOUT_HINTS = (
     "folka", "people", "who-we-are", "company", "selskapet", "expertise",
     "ekspertise", "services", "tjenester", "kontakt", "contact", "careers",
     "karriere", "jobs", "offensive", "pentest", "sikkerhetstesting",
-    "soc", "mdr", "tjenester", "capabilities", "kompetanse", "ekspertise",
 )
 
 
@@ -125,12 +116,13 @@ def fetch(url: str, cache_key: str) -> str | None:
     # Norwegian URLs carry ae/oe/aa characters that must be percent-encoded
     # before they can go on the wire.
     url = urllib.parse.quote(url, safe=":/?&=#%+~@[]!$'()*,;")
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "nb-NO,nb;q=0.9,en;q=0.8"})
+    headers = {"User-Agent": USER_AGENT, "Accept-Language": "nb-NO,nb;q=0.9,en;q=0.8"}
+    request = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=25) as response:
             charset = response.headers.get_content_charset() or "utf-8"
             body = response.read().decode(charset, errors="replace")
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError):
+    except (OSError, ValueError):
         return None
     cached.write_text(body, encoding="utf-8")
     time.sleep(0.25)
@@ -142,7 +134,7 @@ def snippets(text: str, terms: tuple[str, ...], limit: int, width: int = 300) ->
     seen: set[str] = set()
     for line in text.split("\n"):
         line = line.strip()
-        if not line or len(line) < 12:
+        if len(line) < 12:
             continue
         low = line.lower()
         if not any(term in low for term in terms):
@@ -187,16 +179,10 @@ def candidate_pages(base: str, links: list[tuple[str, str]], limit: int = 4) -> 
         if rank:
             scored.append((rank, clean))
     scored.sort(key=lambda pair: -pair[0])
-    picked: list[str] = []
-    for _, url in scored:
-        if url not in picked:
-            picked.append(url)
-        if len(picked) >= limit:
-            break
-    return picked
+    return list(dict.fromkeys(url for _, url in scored))[:limit]
 
 
-def load(only_id: str | None, category: str | None) -> list[tuple[Path, dict]]:
+def load(only_id: str | None, category: str | None) -> list[dict]:
     out = []
     for path in sorted(COMPANY_DIR.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
@@ -204,7 +190,7 @@ def load(only_id: str | None, category: str | None) -> list[tuple[Path, dict]]:
             continue
         if category and record.get("category") != category:
             continue
-        out.append((path, record))
+        out.append(record)
     return out
 
 
@@ -219,21 +205,12 @@ def main() -> int:
         parser.error("pass --all, --id <id> or --category <name>")
 
     report: dict[str, dict] = {}
-    for path, record in load(args.id, args.category):
+    for record in load(args.id, args.category):
         website = record.get("website")
-        if not website:
-            report[record["id"]] = {"website": None, "reachable": False, "pages": [], "claims": [], "contacts": []}
-            print(f"\n=== {record['id']}: no website on record")
-            continue
-        try:
-            body = fetch(website, record["id"] + "-home")
-        except (urllib.error.URLError, OSError, ValueError) as exc:
-            print(f"\n=== {record['id']}: FETCH ERROR {type(exc).__name__} {website}")
-            report[record["id"]] = {"website": website, "reachable": False, "pages": [], "claims": [], "contacts": []}
-            continue
+        body = fetch(website, record["id"] + "-home") if website else None
         if not body:
             report[record["id"]] = {"website": website, "reachable": False, "pages": [], "claims": [], "contacts": []}
-            print(f"\n=== {record['id']}: UNREACHABLE {website}")
+            print(f"\n=== {record['id']}: " + (f"UNREACHABLE {website}" if website else "no website on record"))
             continue
 
         extractor = _Extractor()
@@ -244,17 +221,13 @@ def main() -> int:
         contacts = snippets(text, NORWAY_HINTS, 4, width=160)
 
         for page in pages[1:]:
-            try:
-                page_body = fetch(page, record["id"] + "-" + re.sub(r"[^a-z0-9]+", "-", page.lower())[-40:])
-            except (urllib.error.URLError, OSError, ValueError):
-                continue
+            page_body = fetch(page, record["id"] + "-" + re.sub(r"[^a-z0-9]+", "-", page.lower())[-40:])
             if not page_body:
                 continue
             sub = _Extractor()
             sub.feed(page_body)
-            sub_text = sub.text
-            claims.extend(snippets(sub_text, KEYWORDS, 4))
-            contacts.extend(snippets(sub_text, NORWAY_HINTS, 2, width=160))
+            claims.extend(snippets(sub.text, KEYWORDS, 4))
+            contacts.extend(snippets(sub.text, NORWAY_HINTS, 2, width=160))
 
         report[record["id"]] = {
             "website": website,

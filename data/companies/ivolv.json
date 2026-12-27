@@ -9,10 +9,10 @@
   "office_cities": [
     "Stavanger"
   ],
-  "brreg_employees": 24,
-  "brreg_employees_as_of": "2026-09-14",
+  "brreg_employees": 22,
+  "brreg_employees_as_of": "2026-12-14",
   "specialty": "Monitoring, endpoint and email protection and incident response.",
-  "capabilities": [
+  "services": [
     "soc",
     "incident-response",
     "email-security",
@@ -21,7 +21,7 @@
   "founded": "2021-06-14",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ivolv.no",
@@ -31,7 +31,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/927371022",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.ivolv.no/",
@@ -41,8 +41,7 @@
     {
       "url": "https://www.ivolv.no/tjenester",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.ivolv.no/tjeneste/irt",

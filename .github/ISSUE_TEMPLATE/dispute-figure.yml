@@ -1,5 +1,5 @@
-name: Dispute a figure
-description: Contest a number or a claim about your own company
+name: Dispute a claim
+description: Contest something the list says about your company
 title: "Dispute: "
 labels: ["dispute"]
 body:
@@ -12,21 +12,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this if a figure about **your own company** is wrong and you want it corrected or
-        removed. This is the formal path, and it takes precedence over the general update form. If you
-        want the whole row gone, use the removal form instead: that is honoured too, and it does not
-        need a reason.
-
-        What this list will and will not do:
-
-        - It **will** correct or remove a figure that is wrong, unclear, or about the wrong legal
-          entity.
-        - It **will** record your figure as *your own statement*, sourced to you, rather than as an
-          independently verified fact.
-        - It **will** remove your company from the list on request, for any reason or none.
-        - It **will not** remove a competitor, and it **will not** accept a correction that contradicts
-          a public source without an explanation of the discrepancy: normally both versions get
-          recorded in the notes instead.
+        Use this when the list says something wrong about **your own company**. Wrong or unclear facts are
+        corrected or removed, and your statement is recorded as your own. If a public source says
+        otherwise, the notes will mention both. To leave the list entirely, use the removal form.
 
   - type: input
     id: company
@@ -39,15 +27,14 @@ body:
   - type: dropdown
     id: field
     attributes:
-      label: Which figure or claim is disputed?
+      label: What is disputed?
       options:
-        - Norwegian office status
+        - Location in Norway
         - Organisation number / wrong legal entity
-        - In-house security staff figure, or its basis
         - Employees figure
         - Delivery model
         - Speciality line
-        - Capability tags
+        - Services
         - Certifications
         - Website
         - The company is described as something it is not
@@ -66,9 +53,7 @@ body:
     id: position
     attributes:
       label: Your position, and why
-      description: |
-        Request a correction or withdrawal. For a replacement number, give the date, entity,
-        geography and roles counted. Explain discrepancies with published figures.
+      description: For a new number, give the date and what it covers.
     validations:
       required: true
 
@@ -90,11 +75,3 @@ body:
         - "I represent this company (agency, legal, PR)"
     validations:
       required: true
-
-  - type: checkboxes
-    id: confirmation
-    attributes:
-      label: Confirmation
-      options:
-        - label: I am asking only to have the figure corrected, and I am content for the company to stay listed.
-        - label: I would also like the company removed from the list, and I understand that request is honoured under the rules in docs/methodology.md.

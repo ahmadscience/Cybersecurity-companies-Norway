@@ -9,23 +9,25 @@
   "office_cities": [
     "Asker"
   ],
+  "brreg_employees": 12,
+  "brreg_employees_as_of": "2026-12-14",
   "delivery": "in-house",
   "delivery_source": "https://www.bsure.io/about-us",
   "delivery_note": "The company builds and operates its own platform from Norway and defines its delivery as the platform itself, run read-only inside the customer's own subscription.",
   "specialty": "Identity reporting and access visibility for Microsoft environments.",
-  "capabilities": [
+  "services": [
     "identity-access-management"
   ],
   "founded": "2022-05-03",
+  "notes": "A Norwegian platform company rather than a consultancy: the delivery is software the customer runs, not consultants on site, and it is listed because identity visibility is the whole product rather than a feature of something else. Its own team builds, sells and supports it.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.bsure.io/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.bsure.io/about-us",
@@ -36,15 +38,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/929419766",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://www.bsure.io/solutions",
       "type": "company-site",
       "checked": "2026-12-14"
     }
-  ],
-  "notes": "A Norwegian platform company rather than a consultancy: the delivery is software the customer runs, not consultants on site, and it is listed because identity visibility is the whole product rather than a feature of something else. Its own team builds, sells and supports it.",
-  "brreg_employees": 13,
-  "brreg_employees_as_of": "2026-05-11"
+  ]
 }

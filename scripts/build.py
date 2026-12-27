@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
-"""Generate every published artefact from the dataset. Standard library only.
+"""Generate every published file from the dataset. Standard library only.
 
     data/companies/*.json  ->  README.md
-                            ->  site/index.html   (self-contained: CSS and JS inlined)
-                            ->  export/companies.{csv,json,yaml}
-
-Because the README, the website and the exports all come from the same files,
-they cannot drift apart. CI regenerates them on merge, and `--check` fails the
-build if a contributor edited a company file but did not regenerate.
+                            ->  site/index.html, site/llms.txt, site/sitemap.xml
+                            ->  export/companies.{csv,json,yaml}, export/README.md
 
 Usage:
     python3 scripts/build.py
@@ -18,25 +14,24 @@ from __future__ import annotations
 
 import argparse
 import csv
-import html
 import io
 import json
 import re
 import sys
-import urllib.parse
+from collections import Counter
 from datetime import date
+from html import escape
 from pathlib import Path
+
+from config import PENTEST_VIEW, REPO, SIBLING_REPO, SIBLING_URL, SITE_URL, TEXT
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPANY_DIR = ROOT / "data" / "companies"
 TEMPLATE_DIR = ROOT / "templates"
-SITE_DIR = ROOT / "site"
-EXPORT_DIR = ROOT / "export"
+FIELDS = list(json.loads((ROOT / "data" / "schema.json").read_text(encoding="utf-8"))["properties"])
+ISSUES = f"https://github.com/{REPO}/issues/new?template="
 
-REPO = "ahmadscience/Cybersecurity-companies-Norway"
-SITE_URL = "https://ahmadscience.github.io/Cybersecurity-companies-Norway/"
-
-CAPABILITY_LABELS = {
+SERVICE_LABELS = {
     "penetration-testing": "Penetration testing",
     "red-teaming": "Red teaming",
     "purple-teaming": "Purple teaming",
@@ -86,46 +81,28 @@ CAPABILITY_LABELS = {
     "tabletop-exercises": "Tabletop exercises",
 }
 
-CATEGORY_LABELS = {
-    "norwegian": "Norwegian",
-    "nordic": "Nordic",
-    "international": "International",
+# The list order: Norwegian location first, then where the group is based.
+SECTIONS = [
+    ("norwegian", "Norwegian companies",
+     "Headquartered in Norway, or locally owned, with a registered Norwegian entity or address."),
+    ("nordic", "Nordic groups in Norway",
+     "Headquartered in Denmark, Finland, Iceland or Sweden, with a Norwegian entity."),
+    ("international", "International groups in Norway",
+     "Headquartered outside the Nordics, with a Norwegian entity."),
+    ("abroad", "No Norwegian entity found",
+     "These may serve Norway from abroad. Check who signs the contract and where support is based."),
+]
+
+DELIVERY_LABELS = {
+    "in-house": "own staff",
+    "mixed": "own staff and partners",
+    "partner-network": "partners",
+    "unknown": "not established",
 }
 
-# The chip that says what kind of claim the in-house staff figure is. `published`
-# and `attested` are both confirmed by somebody who can be held to it; `estimate`
-# is the maintainer's guarded guess and reads as one; `crowd` is a real published
-# number that is not a payroll.
-STAFF_BASIS_CHIP = {
-    "company-site": ("chip-site", "published",
-                     "The company publishes this figure itself"),
-    "attestation": ("chip-attested", "attested",
-                    "A named person vouches for this figure first-hand rather than the company publishing it. See the sources"),
-    "estimate": ("chip-estimated", "estimated",
-                 "A guarded estimate by the list maintainer from market knowledge, not published by the company and not vouched for first-hand. The weakest basis above unknown, so treat it as a starting point"),
-    "crowd-platform": ("chip-crowd", "crowd",
-                       "A crowdsourcing platform's contracted researcher pool, not employees"),
-}
-
-STAFF_SCOPE_LABEL = {
-    "security-only": "security staff only",
-    "security-and-it": "security and IT staff together",
-    "whole-company": "a company-wide figure",
-}
-
-DELIVERY_CHIP = {
-    "in-house": ("chip-inhouse", "in-house",
-                 "The company's own employees deliver the Norwegian work"),
-    "mixed": ("chip-mixed", "mixed",
-              "Mostly the company's own staff, with subcontractors for peaks or specialisms"),
-    "partner-network": ("chip-partner", "partner-sourced",
-                        "Work is resold or subcontracted to another provider"),
-    "unknown": ("chip-registry", "unknown",
-                "How the work is delivered has not been established"),
-}
-
-# Legal suffixes stay uppercase when we tidy a registry name for display.
-UPPERCASE_TOKENS = {"AS", "ASA", "ANS", "DA", "ENK", "NUF", "SA", "STI", "IKS", "AVD", "FLI", "BA", "KF"}
+# Services and cities shown in a table cell before the rest collapse into "+N".
+MAX_SERVICES = 4
+MAX_CITIES = 3
 
 
 def pretty_legal(name: str) -> str:
@@ -133,416 +110,249 @@ def pretty_legal(name: str) -> str:
     if not name or not name.isupper():
         return name
     words = []
-    for word in name.replace("&", "& ").split():
+    for word in name.split():
         stripped = word.strip(".,&")
-        # Short all-caps tokens are acronyms (IT, EDB, DNV, NFH, WM) and stay as
-        # they are; AS/ASA and friends are legal forms and always stay uppercase.
-        is_acronym = stripped.isalpha() and stripped.isupper() and len(stripped) <= 4
-        if stripped in UPPERCASE_TOKENS or is_acronym or not stripped.isalpha():
-            words.append(word)
-        else:
-            words.append(word[:1] + word[1:].lower())
-    text = " ".join(words).replace("& ", "& ")
-    return text.replace("&", "&").strip()
+        # Short tokens are acronyms (IT, EDB, DNV) or legal forms (AS, ASA) and stay uppercase.
+        keep = len(stripped) <= 4 or not stripped.isalpha()
+        words.append(word if keep else word.capitalize())
+    return " ".join(words)
 
 
-DISCLAIMER = (
-    "For information only. Coverage may be incomplete and details may be inaccurate or out of date. "
-    "Listing and order imply no endorsement or quality rating. The project provides no warranty. "
-    "To the extent permitted by law, maintainers and contributors accept no liability for losses "
-    "arising from use of this directory."
-)
+def section_of(record: dict) -> str:
+    return record["category"] if record["office_in_norway"] else "abroad"
 
 
-def in_house_staff(record: dict):
-    if record.get("security_staff_basis") != "crowd-platform":
-        return record.get("security_staff")
-    return None
-
-
-def headcount(record: dict):
-    """The employee figure to order by: the company's own, else the registry's."""
-    return record["employees_total"] if record.get("employees_total") is not None else record.get("brreg_employees") or 0
-
-
-def rank_key(record: dict):
-    """Ordering: office in Norway first, then in-house security staff, then headcount.
-
-    This is an ordering of known numbers, not a quality rating. A company with no
-    staff count sorts last, which reflects what it publishes rather than how good
-    it is, and the column says so.
-
-    Only in-house counts boost the rank. A crowdsourcing platform's researcher
-    pool is a real number but it is not a payroll, so it sorts below every
-    company with staff while keeping its own label.
-    """
-    staff = in_house_staff(record)
-    basis = record.get("security_staff_basis")
-    # 0 = confirmed by the company or a named person, 1 = labelled estimate,
-    # 2 = no in-house figure at all.
-    if staff is not None and basis in {"company-site", "attestation"}:
-        basis_group = 0
-    elif staff is not None and basis == "estimate":
-        basis_group = 1
-    else:
-        basis_group = 2
-    in_house = staff is not None and basis in {"company-site", "attestation", "estimate"}
-    return (
-        0 if record.get("office_in_norway") else 1,
-        0 if in_house else 1,
-        basis_group,
-        -(staff or 0),
-        -headcount(record),
-        record["name"].lower(),
-    )
+def rank_key(record: dict) -> tuple[int, str]:
+    """Norwegian location first, then A to Z. Size and services play no part."""
+    order = [key for key, _, _ in SECTIONS]
+    return order.index(section_of(record)), record["name"].casefold()
 
 
 def load_companies() -> list[dict]:
-    records = []
-    for path in sorted(COMPANY_DIR.glob("*.json")):
-        records.append(json.loads(path.read_text(encoding="utf-8")))
-    records.sort(key=rank_key)
-    return records
+    records = (json.loads(path.read_text(encoding="utf-8")) for path in COMPANY_DIR.glob("*.json"))
+    return sorted(records, key=rank_key)
 
 
-def update_url(name: str, subject: str = "Update") -> str:
-    """Prefill the public correction form with the listing name."""
-    query = urllib.parse.urlencode(
-        {"template": "update-company.yml", "company": name, "title": f"{subject}: {name}"}
-    )
-    return f"https://github.com/{REPO}/issues/new?{query}"
+def shorten(items: list[str], limit: int) -> tuple[list[str], int]:
+    """The items to show, and how many are left out."""
+    return items[:limit], max(0, len(items) - limit)
 
 
-def days_since(value: str | None, today: date) -> int | None:
-    if not value:
-        return None
-    try:
-        return (today - date.fromisoformat(value)).days
-    except ValueError:
-        return None
+def domain(url: str) -> str:
+    return re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
 
 
-def staleness(days: int | None) -> str:
-    if days is None:
-        return "stale"
-    if days <= 182:
-        return "fresh"
-    if days <= 365:
-        return "aging"
-    return "stale"
+def headcount(record: dict) -> tuple[int, str, str] | None:
+    """(figure, origin, date): the company's own number, else the registry's."""
+    if "employees_total" in record:
+        return record["employees_total"], "company", record["employees_as_of"]
+    if "brreg_employees" in record:
+        return record["brreg_employees"], "registry", record["brreg_employees_as_of"]
+    return None
 
 
-def employees_cell(record: dict, for_html: bool) -> str:
-    total = record.get("employees_total")
-    brreg = record.get("brreg_employees")
-    as_of = record.get("employees_as_of")
-    brreg_as_of = record.get("brreg_employees_as_of")
-    not_stated = '<span class="muted">Not stated</span>' if for_html else "Not stated"
-
-    if total is None and brreg is None:
-        return not_stated
-
-    if total is not None:
-        chip = '<span class="chip chip-site" title="Stated by the company">site</span>' if for_html else " (site)"
-        value = f'<span class="num-strong">{total:,}</span> {chip}' if for_html else f"{total:,}{chip}"
-        if as_of:
-            value += f'<span class="as-of">as of {as_of}</span>' if for_html else f"<br><sub>{as_of}</sub>"
-        if brreg is not None and brreg != total:
-            registry = (
-                f'<span class="as-of">registry: {brreg:,}'
-                + (f" ({brreg_as_of})" if brreg_as_of else "")
-                + "</span>"
-            ) if for_html else f"<br><sub>registry: {brreg:,} {brreg_as_of or ''}</sub>"
-            value += registry
-        return value
-
-    chip = '<span class="chip chip-registry" title="Headcount reported to Enhetsregisteret for this legal entity">registry</span>' if for_html else " (registry)"
-    value = f'<span class="num-strong">{brreg:,}</span> {chip}' if for_html else f"{brreg:,}{chip}"
-    if for_html and brreg_as_of:
-        value += f'<span class="as-of">as of {brreg_as_of}</span>'
-    elif not for_html and brreg_as_of:
-        value += f"<br><sub>{brreg_as_of}</sub>"
-    return value
+def legal_name(record: dict) -> str:
+    """The registered name, unless it is only the display name plus AS."""
+    legal = record.get("legal_name", "")
+    plain = re.sub(r"\s+(AS|ASA)$", "", legal, flags=re.I)
+    return "" if plain.casefold() == record["name"].casefold() else pretty_legal(legal)
 
 
-def staff_cell(record: dict, for_html: bool) -> str:
-    """The headline column: in-house security staff, or an explicit unknown.
-
-    When the number is unknown the row says ?? and offers a prefilled issue
-    instead of a plausible-looking blank, because a blank reads as zero.
-    """
-    staff = record.get("security_staff")
-    if staff is None:
-        if for_html:
-            url = html.escape(update_url(record["name"], "In-house security staff"))
-            return (
-                '<span class="unknown" title="No in-house security staff count has been established for this company">??</span>'
-                f' <a class="fill" href="{url}" rel="noopener" '
-                'title="Suggest a sourced staff count for review">add it</a>'
-            )
-        return "??"
-
-    label = f"{staff:,}" + ("+" if record.get("security_staff_is_minimum") else "")
-    basis = record.get("security_staff_basis")
-    css, text, title = STAFF_BASIS_CHIP.get(basis, ("chip-registry", basis or "unknown", "Basis not recorded"))
-    if record.get("security_staff_scope") and record["security_staff_scope"] != "security-only":
-        title += f". This figure counts {STAFF_SCOPE_LABEL.get(record['security_staff_scope'], record['security_staff_scope'])}"
-        text += " · " + STAFF_SCOPE_LABEL[record["security_staff_scope"]]
-    if for_html:
-        return (f'<span class="num-strong num-tester">{label}</span> '
-                f'<span class="chip {css}" title="{title}">{text}</span>')
-    return f"**{label}** <sub>{text}</sub>"
-
-
-def delivery_cell(record: dict, for_html: bool) -> str:
-    delivery = record.get("delivery")
-    if delivery is None:
-        return '<span class="unknown" title="How the work is delivered has not been established">?</span>' if for_html else "?"
-    css, text, title = DELIVERY_CHIP.get(delivery, ("chip-registry", delivery, ""))
-    if for_html:
-        return f'<span class="chip {css}" title="{title}">{text}</span>'
-    return text
-
-
-def capabilities_cell(record: dict, for_html: bool, limit: int = 4) -> str:
-    specialty = record.get("specialty")
-    capabilities = record.get("capabilities") or []
-    if for_html:
-        out = f'<p class="specialty">{specialty}</p>' if specialty else ""
-        if capabilities:
-            labels = [CAPABILITY_LABELS.get(c, c) for c in capabilities]
-            shown, rest = labels[:limit], max(0, len(labels) - limit)
-            tags = "".join(f'<span class="service-tag">{label}</span>' for label in shown)
-            if rest:
-                tags += f'<span class="service-more">+{rest} more</span>'
-            out += f'<div class="services">{tags}</div>'
-        else:
-            out += '<span class="muted">Not stated</span>'
-        return out
-    if not capabilities:
-        return specialty or "Not stated"
-    labels = [CAPABILITY_LABELS.get(c, c) for c in capabilities]
-    shown, rest = labels[:3], max(0, len(labels) - 3)
-    tags = " · ".join(shown) + (f' <sub>+{rest}</sub>' if rest else "")
-    return f"{specialty}<br><sub>{tags}</sub>" if specialty else tags
-
-
-def office_cell(record: dict, for_html: bool) -> str:
-    cities = ", ".join(record.get("office_cities") or [])
-    if record.get("office_in_norway"):
-        mark = '<span class="yes">Yes</span>' if for_html else "Yes"
-        if cities:
-            mark += f'<span class="cities">{cities}</span>' if for_html else f" ({cities})"
-        else:
-            mark += '<span class="cities">address not recorded</span>' if for_html else ""
-        return mark
-    mark = '<span class="no">No</span>' if for_html else "No"
-    note = "no Norwegian entity" if record.get("org_nr") is None else "not recorded"
-    return mark + (f'<span class="cities">{note}</span>' if for_html else f" ({note})")
-
-
-def company_cell(record: dict, for_html: bool) -> str:
-    name = record["name"]
-    website = record.get("website")
-    legal = record.get("legal_name")
-    former = record.get("former_names") or []
+def subtitle(record: dict) -> str:
+    """Legal and former names, when they add something to the display name."""
     bits = []
-    if legal and legal.upper().replace(" ", "") != name.upper().replace(" ", ""):
-        bits.append(pretty_legal(legal))
+    if legal_name(record):
+        bits.append(legal_name(record))
+    former, rest = shorten(record.get("former_names", []), 2)
     if former:
-        shown = ", ".join(pretty_legal(f) for f in former[:2])
-        if len(former) > 2:
-            shown += f" and {len(former) - 2} more"
-        bits.append("formerly " + shown)
-    flagged = record.get("verification") in {"unverified", "partial"}
-    if for_html:
-        button = (f'<button type="button" class="expand" aria-expanded="false" '
-                  f'aria-controls="detail-{record["id"]}">{name}</button>')
-        out = button
-        if flagged:
-            out += ' <span class="chip chip-flag" title="See the notes">' + record["verification"] + "</span>"
-        if bits:
-            out += f'<span class="company-meta">{" · ".join(bits)}</span>'
-        if website:
-            out += f'<a class="company-site" href="{website}" rel="noopener">{website.replace("https://", "").rstrip("/")}</a>'
-        out += f'<a class="company-site" href="{html.escape(update_url(name))}" aria-label="Suggest a correction for {html.escape(name)}">Suggest a correction</a>'
-        return out
-    out = f"**{name}**"
-    if flagged:
-        out += f' <sub>({record["verification"]})</sub>'
-    if bits:
-        out += f"<br><sub>{' · '.join(bits)}</sub>"
-    if website:
-        out += f"<br>[{website.replace('https://', '').rstrip('/')}]({website})"
-    return out + f"<br><sub>[Suggest a correction]({update_url(name)})</sub>"
+        bits.append("formerly " + ", ".join(map(pretty_legal, former)) + (f" and {rest} more" if rest else ""))
+    return " · ".join(filter(None, bits))
 
 
-def org_cell(record: dict, for_html: bool) -> str:
-    org_nr = record.get("org_nr")
-    founded = record.get("founded")
-    year = founded[:4] if founded else None
-    if for_html:
-        out = f'<code>{org_nr}</code>' if org_nr else '<span class="muted">n/a</span>'
-        if year:
-            out += f'<span class="as-of">founded {year}</span>'
-        return out
-    out = org_nr or "n/a"
-    if year:
-        out += f"<br><sub>founded {year}</sub>"
-    return out
+# ---- README -----------------------------------------------------------------
+
+def readme_row(record: dict) -> str:
+    company = f"**{record['name']}**"
+    if record["verification"] != "verified":
+        company += f" ({record['verification']})"
+    if legal_name(record):
+        company += f"<br><sub>{legal_name(record)}</sub>"
+    if "website" in record:
+        company += f"<br>[{domain(record['website'])}]({record['website']})"
+
+    cities, rest = shorten(record.get("office_cities", []), MAX_CITIES)
+    location = ", ".join(cities) + (f" +{rest}" if rest else "") or "None found"
+
+    services, rest = shorten([SERVICE_LABELS[s] for s in record["services"]], MAX_SERVICES)
+    offer = ", ".join(services) + (f" +{rest}" if rest else "") or "Not confirmed"
+
+    staff = headcount(record)
+    employees = f"{staff[0]:,}<br><sub>{staff[1]}</sub>" if staff else "Not stated"
+    cells = [company, location, offer, employees, record.get("org_nr", "None"), record["last_verified"]]
+    return "| " + " | ".join(cell.replace("|", "\\|") for cell in cells) + " |"
 
 
-def verified_cell(record: dict, for_html: bool, today: date) -> str:
-    value = record.get("last_verified")
-    days = days_since(value, today)
-    state = staleness(days)
-    ages = {"fresh": "within 6 months", "aging": "6-12 months", "stale": "over 12 months"}
-    if for_html:
-        return (f'<span class="dot dot-{state}" title="Verified {ages[state]} ago"></span> '
-                f'<span class="as-of">{value or "unknown"}</span>')
-    return f"{value or 'unknown'}"
-
-
-README_COLUMNS = [
-    "Company",
-    "In-house security staff",
-    "Employees",
-    "Office in Norway",
-    "Delivery",
-    "Speciality and capabilities",
-    "Org. no.",
-    "Last updated",
-]
-
-
-def readme_table(records: list[dict], today: date) -> str:
-    lines = ["| " + " | ".join(README_COLUMNS) + " |", "| " + " | ".join("---" for _ in README_COLUMNS) + " |"]
-    for record in records:
-        lines.append("| " + " | ".join([
-            company_cell(record, False),
-            staff_cell(record, False),
-            employees_cell(record, False),
-            office_cell(record, False),
-            delivery_cell(record, False),
-            capabilities_cell(record, False),
-            org_cell(record, False),
-            verified_cell(record, False, today),
-        ]) + " |")
-    return "\n".join(lines)
-
-
-def search_blob(record: dict) -> str:
-    parts = [
-        record["name"],
-        record.get("legal_name") or "",
-        " ".join(record.get("former_names") or []),
-        " ".join(record.get("office_cities") or []),
-        " ".join(record.get("capabilities") or []),
-        " ".join(CAPABILITY_LABELS.get(c, c) for c in record.get("capabilities") or []),
-        record.get("specialty") or "",
-        record.get("org_nr") or "",
-        record.get("delivery") or "",
-        record.get("notes") or "",
-    ]
-    return " ".join(parts).lower().replace('"', "")
-
-
-def site_rows(records: list[dict], today: date, ranks: dict[str, int]) -> str:
+def readme_tables(sections: list[tuple[str, str, str, list[dict]]]) -> str:
     out = []
-    for record in records:
-        days = days_since(record.get("last_verified"), today)
-        state = staleness(days)
-        staff = in_house_staff(record)
-        has_employees = record.get("employees_total") is not None or record.get("brreg_employees") is not None
-        attrs = {
-            "data-name": record["name"].lower(),
-            "data-rank": ranks.get(record["id"], 0),
-            "data-category": record["category"],
-            "data-category-label": CATEGORY_LABELS.get(record["category"], record["category"]),
-            "data-office": "true" if record.get("office_in_norway") else "false",
-            "data-employees": headcount(record) if has_employees else "",
-            "data-staff": staff if staff is not None else "",
-            "data-staff-basis": record.get("security_staff_basis") or "",
-            "data-delivery": record.get("delivery") or "",
-            "data-has-employees": "true" if has_employees else "false",
-            "data-has-staff": "true" if staff is not None else "false",
-            "data-org": record.get("org_nr") or "",
-            "data-capabilities": " ".join(record.get("capabilities") or []),
-            "data-capability-count": str(len(record.get("capabilities") or [])),
-            "data-verification": record.get("verification", ""),
-            "data-verified": record.get("last_verified") or "",
-            "data-detail-id": f"detail-{record['id']}",
-            "data-search": search_blob(record),
-            "data-verified-state": state,
-        }
-        attr_text = " ".join(f'{key}="{html.escape(str(value))}"' for key, value in attrs.items())
-        out.append(f'          <tr class="data-row" {attr_text}>')
-        out.append(f'            <td class="cell-company" data-label="Company">{company_cell(record, True)}</td>')
-        out.append(f'            <td class="num" data-label="In-house security staff">{staff_cell(record, True)}</td>')
-        out.append(f'            <td class="num" data-label="Employees">{employees_cell(record, True)}</td>')
-        out.append(f'            <td data-label="Office in Norway">{office_cell(record, True)}</td>')
-        out.append(f'            <td data-label="Delivery">{delivery_cell(record, True)}</td>')
-        out.append(f'            <td data-label="Speciality and capabilities">{capabilities_cell(record, True)}</td>')
-        out.append(f'            <td data-label="Org. no. / founded">{org_cell(record, True)}</td>')
-        out.append(f'            <td class="num" data-label="Last updated">{verified_cell(record, True, today)}</td>')
-        out.append("          </tr>")
-
-        # Detail row: everything a reader needs to audit the row.
-        blocks = []
-        if record.get("notes"):
-            blocks.append(f'<div class="detail-block"><h4>Notes</h4><p>{record["notes"]}</p></div>')
-        facts = []
-        if record.get("legal_name"):
-            facts.append(f'Legal name: <code>{record["legal_name"]}</code>')
-        if record.get("org_nr"):
-            facts.append(f'Org. no.: <code>{record["org_nr"]}</code>')
-        if record.get("founded"):
-            facts.append(f"Registered: {record['founded']}")
-        if record.get("former_names"):
-            facts.append("Former names: " + ", ".join(record["former_names"]))
-        if record.get("certifications"):
-            facts.append("Certifications: " + ", ".join(record["certifications"]))
-        if record.get("employees_note"):
-            facts.append("Headcount note: " + record["employees_note"])
-        if record.get("security_staff_note"):
-            facts.append("Staff note: " + record["security_staff_note"])
-        if record.get("security_staff_basis"):
-            basis_line = "Staff basis: " + record["security_staff_basis"]
-            if record.get("security_staff_scope"):
-                basis_line += f" ({STAFF_SCOPE_LABEL.get(record['security_staff_scope'], record['security_staff_scope'])})"
-            facts.append(basis_line)
-        if record.get("delivery_note"):
-            facts.append("Delivery: " + record["delivery_note"])
-        if record.get("capabilities"):
-            facts.append("Capabilities: " + ", ".join(CAPABILITY_LABELS.get(c, c) for c in record["capabilities"]))
-        facts.append(f"Verification: {record.get('verification', 'unknown')}"
-                     + (f" by {record['verified_by']}" if record.get("verified_by") else ""))
-        blocks.append('<div class="detail-block"><h4>Record</h4><ul>'
-                      + "".join(f"<li>{fact}</li>" for fact in facts) + "</ul></div>")
-        sources = record.get("sources") or []
-        source_items = "".join(
-            f'<li><a href="{s["url"]}" rel="noopener">{s["url"]}</a> '
-            f'<span class="src-type">{s.get("type")} · checked {s.get("checked")}</span>'
-            + (f'<br><span class="src-type">{s["note"]}</span>' if s.get("note") else "")
-            + "</li>"
-            for s in sources
-        )
-        blocks.append(f'<div class="detail-block"><h4>Sources</h4><ul>{source_items}</ul></div>')
-        out.append(f'          <tr class="detail-row is-hidden" id="detail-{record["id"]}">'
-                   f'<td colspan="8"><div class="detail-grid">{"".join(blocks)}</div></td></tr>')
-    return "\n".join(out)
+    for _, title, note, rows in sections:
+        out += [f"### {title} ({len(rows)})", "", note, "",
+                "| Company | Location in Norway | Services | Employees | Org. no. | Last checked |",
+                "| --- | --- | --- | --- | --- | --- |", *map(readme_row, rows), ""]
+    return "\n".join(out).rstrip()
 
 
-def stat_tile(value, label: str, muted: bool = False) -> str:
-    css = "stat-value is-muted" if muted else "stat-value"
-    return f'<li><span class="{css}">{value}</span><span class="stat-label">{label}</span></li>'
+# ---- website ----------------------------------------------------------------
 
+def staleness(verified: str, today: date) -> tuple[str, str]:
+    """The dot's CSS state and the wording of its tooltip."""
+    days = (today - date.fromisoformat(verified)).days
+    if days <= 182:
+        return "fresh", "within 6 months"
+    return ("aging", "6 to 12 months ago") if days <= 365 else ("stale", "over 12 months ago")
+
+
+def tags(labels: list[str]) -> str:
+    shown, rest = shorten(labels, MAX_SERVICES)
+    return ('<div class="services">' + "".join(f'<span class="service-tag">{label}</span>' for label in shown)
+            + (f'<span class="service-more">+{rest} more</span>' if rest else "") + "</div>")
+
+
+def detail_blocks(record: dict) -> str:
+    """Everything a reader needs to audit the row."""
+    facts = [(label, record.get(key)) for label, key in (
+        ("Legal name", "legal_name"), ("Org. no.", "org_nr"), ("Registered", "founded"),
+        ("Registry entity deleted", "registry_deleted_on"), ("Former names", "former_names"),
+        ("Municipalities", "office_cities"), ("Certifications", "certifications"),
+        ("Company headcount", "employees_total"), ("Headcount note", "employees_note"),
+        ("Registry headcount", "brreg_employees"), ("Delivery note", "delivery_note"))]
+    facts.insert(6, ("Services", [SERVICE_LABELS[s] for s in record["services"]]))
+    facts.append(("Verification", f"{record['verification']}, {record.get('verified_by', 'reviewer not recorded')}"))
+    if not PENTEST_VIEW:
+        facts.append(("Also listed in", "the pentest list" if record.get("pentest_list") else None))
+    facts.append(("Not in the full list", record.get("pentest_only_reason")))
+    items = "".join(
+        f"<li>{label}: {escape(', '.join(value) if isinstance(value, list) else str(value))}</li>"
+        for label, value in facts if value not in (None, []))
+    sources = "".join(
+        f'<li><a href="{escape(s["url"])}" rel="noopener">{escape(s["url"])}</a> '
+        f'<span class="src-type">{s["type"]}, checked {s["checked"]}'
+        + (f'. {escape(s["note"])}' if "note" in s else "") + "</span></li>" for s in record["sources"])
+    blocks = [("Notes", f"<p>{escape(record['notes'])}</p>")] if "notes" in record else []
+    blocks += [("Record", f"<ul>{items}</ul>"), ("Sources", f"<ul>{sources}</ul>")]
+    return "".join(f'<div class="detail-block"><h4>{title}</h4>{body}</div>' for title, body in blocks)
+
+
+def site_row(record: dict, today: date) -> str:
+    name = escape(record["name"])
+    company = (f'<button type="button" class="expand" aria-expanded="false" '
+               f'aria-controls="detail-{record["id"]}">{name}</button>')
+    if record["verification"] != "verified":
+        company += f' <span class="chip chip-flag" title="See the notes">{record["verification"]}</span>'
+    if subtitle(record):
+        company += f'<span class="company-meta">{escape(subtitle(record))}</span>'
+    if "website" in record:
+        company += (f'<a class="company-site" href="{escape(record["website"])}" rel="noopener">'
+                    f'{escape(domain(record["website"]))}</a>')
+    if "pentest_only_reason" not in record and record.get("pentest_list"):
+        company += f'<a class="company-site" href="{SIBLING_URL}#{record["id"]}">{TEXT["SIBLING_LINK"]}</a>'
+
+    cities, rest = shorten(record.get("office_cities", []), MAX_CITIES)
+    location = (f'<span class="yes">{", ".join(cities)}</span>'
+                + (f'<span class="as-of">+{rest} more</span>' if rest else "")
+                if cities else '<span class="muted">none found</span>')
+
+    offer = f'<p class="specialty">{escape(record["specialty"])}</p>' if "specialty" in record else ""
+    offer += (tags([SERVICE_LABELS[s] for s in record["services"]]) if record["services"]
+              else '<span class="muted">not confirmed</span>')
+    if "delivery" in record:
+        offer += f'<span class="as-of">delivered by {DELIVERY_LABELS[record["delivery"]]}</span>'
+
+    staff = headcount(record)
+    employees = (f'<span class="num-strong">{staff[0]:,}</span>'
+                 f'<span class="as-of">{staff[1]}</span><span class="as-of">{staff[2]}</span>' if staff
+                 else '<span class="muted">not stated</span>')
+    org = f'<code>{record["org_nr"]}</code>' if "org_nr" in record else '<span class="muted">none</span>'
+    if "founded" in record:
+        org += f'<span class="as-of">founded {record["founded"][:4]}</span>'
+    state, age = staleness(record["last_verified"], today)
+    checked = f'<span class="dot dot-{state}" title="Checked {age}"></span> {record["last_verified"]}'
+
+    data = {
+        "section": section_of(record),
+        "services": " ".join(record["services"]),
+        "cities": "|".join(record.get("office_cities", [])),
+        "employees": staff[0] if staff else "",
+        "verification": record["verification"],
+    }
+    attrs = "".join(f' data-{key}="{escape(str(value))}"' for key, value in data.items())
+    cells = "".join(f'<td data-label="{label}">{body}</td>' for label, body in (
+        ("Company", company), ("Location in Norway", location), ("Services", offer),
+        ("Employees", employees), ("Org. no.", org), ("Last checked", checked)))
+    return (f'<tr class="data-row" id="{record["id"]}"{attrs}>{cells}</tr>\n'
+            f'<tr class="detail-row is-hidden" id="detail-{record["id"]}"><td colspan="6">'
+            f'<div class="detail-grid">{detail_blocks(record)}</div></td></tr>')
+
+
+def site_tables(sections: list[tuple[str, str, str, list[dict]]], today: date) -> str:
+    columns = (("name", "Company"), ("location", "Location in Norway"), ("services", "Services"),
+               ("employees", "Employees"), ("org", "Org. no."), ("checked", "Last checked"))
+    head = "".join(f'<th scope="col" class="col-{key}" data-key="{key}">'
+                   f'<button type="button" class="sort">{label}</button></th>' for key, label in columns)
+    return "\n".join(
+        f'<section class="tier" id="{key}">\n'
+        f'<h2 class="section-heading">{title} <span class="count">{len(rows)}</span></h2>\n'
+        f'<p class="tier-note">{note}</p>\n<div class="table-scroll"><table class="companies">'
+        f'<caption class="visually-hidden">{title}, A to Z</caption>\n<thead><tr>{head}</tr></thead>\n<tbody>\n'
+        + "\n".join(site_row(record, today) for record in rows) + "\n</tbody></table></div>\n</section>"
+        for key, title, note, rows in sections)
+
+
+def options(pairs) -> str:
+    return "\n".join(f'<option value="{escape(value)}">{escape(label)}</option>' for value, label in pairs)
+
+
+def json_ld(records: list[dict], description: str, last_updated: str) -> str:
+    """schema.org data: the dataset, and each company as a list item."""
+    author = {"@type": "Person", "name": "Ahmad Abdur Rehman", "url": "https://ahmad.science/",
+              "sameAs": "https://www.linkedin.com/in/ahmadscience/"}
+
+    def organization(record: dict) -> dict:
+        entry = {"@type": "Organization", "name": record["name"], "url": record.get("website"),
+                 "legalName": record.get("legal_name"), "description": record.get("specialty"),
+                 "knowsAbout": [SERVICE_LABELS[s] for s in record["services"]]}
+        if "org_nr" in record:
+            entry["identifier"] = {"@type": "PropertyValue", "propertyID": "organisasjonsnummer",
+                                   "value": record["org_nr"]}
+        if record["office_in_norway"]:
+            entry["address"] = {"@type": "PostalAddress", "addressCountry": "NO",
+                                "addressLocality": record["office_cities"][0]}
+        return {key: value for key, value in entry.items() if value}
+
+    graph = [{
+        "@type": "Dataset", "@id": f"{SITE_URL}#dataset", "name": TEXT["HEADLINE"], "description": description,
+        "url": SITE_URL, "sameAs": f"https://github.com/{REPO}", "keywords": TEXT["KEYWORDS"],
+        "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
+        "creator": author, "dateModified": last_updated, "spatialCoverage": "Norway",
+        "isBasedOn" if PENTEST_VIEW else "hasPart": f"{SIBLING_URL}#dataset",
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": mime, "contentUrl": f"{SITE_URL}export/companies.{ext}"}
+            for ext, mime in (("csv", "text/csv"), ("json", "application/json"), ("yaml", "application/yaml"))],
+    }, {
+        "@type": "ItemList", "name": TEXT["HEADLINE"], "numberOfItems": len(records),
+        "itemListElement": [{"@type": "ListItem", "position": i, "item": organization(record)}
+                            for i, record in enumerate(records, 1)],
+    }]
+    text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+    return text.replace("</", "<\\/")
+
+
+# ---- exports ----------------------------------------------------------------
 
 YAML_KEYWORDS = {"true", "false", "null", "yes", "no", "on", "off", "~", ""}
 
 # Scalars YAML would reinterpret if left plain. Dates would become Date objects
 # and digit strings would become integers, so the YAML export would silently
-# disagree with the JSON export about types -- an org_nr that arrives as a
+# disagree with the JSON export about types: an org_nr that arrives as a
 # number breaks anyone joining on it. Anything matching these is quoted to keep
 # the export type-faithful.
 YAML_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}([T ].*)?$")
@@ -555,9 +365,9 @@ def yaml_scalar(value) -> str:
         return "null"
     if isinstance(value, bool):
         return "true" if value else "false"
-    if isinstance(value, (int, float)):
+    if isinstance(value, int):
         return str(value)
-    text = str(value)
+    text = value
     needs_quotes = (
         text.strip() != text
         or text.lower() in YAML_KEYWORDS
@@ -579,339 +389,151 @@ def yaml_lines(value, indent: int) -> list[str]:
     the result with a real YAML parser so a mistake here cannot ship.
     """
     pad = " " * indent
+    lines: list[str] = []
     if isinstance(value, dict):
-        lines: list[str] = []
         for key, item in value.items():
-            if isinstance(item, (dict, list)) and item:
+            if isinstance(item, list) and item:
                 lines.append(f"{pad}{key}:")
                 lines.extend(yaml_lines(item, indent + 2))
-            elif isinstance(item, dict):
-                lines.append(f"{pad}{key}: {{}}")
-            elif isinstance(item, list):
-                lines.append(f"{pad}{key}: []")
             else:
-                lines.append(f"{pad}{key}: {yaml_scalar(item)}")
+                lines.append(f"{pad}{key}: {'[]' if item == [] else yaml_scalar(item)}")
         return lines
-    if isinstance(value, list):
-        lines = []
-        for item in value:
-            if isinstance(item, (dict, list)) and item:
-                nested = yaml_lines(item, indent + 2)
-                lines.append(f"{pad}- {nested[0][indent + 2:]}")
-                lines.extend(nested[1:])
-            else:
-                lines.append(f"{pad}- {yaml_scalar(item)}")
-        return lines
-    return [f"{pad}{yaml_scalar(value)}"]
+    for item in value:
+        if isinstance(item, dict):
+            nested = yaml_lines(item, indent + 2)
+            lines.append(f"{pad}- {nested[0][indent + 2:]}")
+            lines.extend(nested[1:])
+        else:
+            lines.append(f"{pad}- {yaml_scalar(item)}")
+    return lines
 
 
 def flat_row(record: dict) -> dict:
     row = {}
     for key, value in record.items():
-        if isinstance(value, list):
-            if key == "sources":
-                row[key] = "; ".join(f'{s["url"]} ({s.get("type")}, {s.get("checked")})' for s in value)
-            else:
-                row[key] = "; ".join(str(item) for item in value)
-        elif isinstance(value, bool):
-            row[key] = "true" if value else "false"
+        if key == "sources":
+            row[key] = "; ".join(f'{s["url"]} ({s["type"]}, {s["checked"]})' for s in value)
+        elif isinstance(value, list):
+            row[key] = "; ".join(value)
         else:
-            row[key] = "" if value is None else value
+            row[key] = str(value).lower() if isinstance(value, bool) else value
     return row
+
+
+def csv_text(records: list[dict]) -> str:
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(map(flat_row, records))
+    return buffer.getvalue()
+
+
+def render(template: str, values: dict) -> str:
+    """Fill {{KEY}} placeholders. An unknown key is an error, not a gap on the page."""
+    return re.sub(r"\{\{(\w+)\}\}", lambda match: str(values[match[1]]), template)
+
+
+def outputs(records: list[dict], today: date) -> dict[Path, str]:
+    """Every generated file and its content."""
+    # From the data, never the clock, or --check would go stale overnight.
+    last_updated = max(max(r["last_verified"], *(s["checked"] for s in r["sources"])) for r in records)
+    sections = [(key, title, note, [r for r in records if section_of(r) == key]) for key, title, note in SECTIONS]
+    cities = Counter(city for r in records for city in r.get("office_cities", []))
+    services = Counter(service for r in records for service in r["services"])
+    values = {
+        "TOTAL": len(records),
+        "WITH_OFFICE": sum(r["office_in_norway"] for r in records),
+        "WITH_ORG_NR": sum("org_nr" in r for r in records),
+        "WITH_HEADCOUNT": sum(headcount(r) is not None for r in records),
+        "VERIFIED": sum(r["verification"] == "verified" for r in records),
+        **{f"COUNT_{key.upper()}": len(rows) for key, _, _, rows in sections},
+        "CITIES": len(cities),
+        "TOP_CITIES": ", ".join(f"{city} ({n})" for city, n in cities.most_common(6)),
+        "TOP_SERVICES": ", ".join(f"{SERVICE_LABELS[s].lower() if s != 'soc' else 'SOC / MDR'} ({n})"
+                                  for s, n in services.most_common(6)),
+        "LAST_UPDATED": last_updated,
+        # shields.io splits a badge on single dashes, so a date needs them doubled.
+        "LAST_UPDATED_BADGE": last_updated.replace("-", "--"),
+        "REPO": REPO, "SITE_URL": SITE_URL, "SIBLING_REPO": SIBLING_REPO, "SIBLING_URL": SIBLING_URL,
+        "ISSUES": ISSUES,
+    }
+    values |= {key: text.format(**values) for key, text in TEXT.items()}
+
+    def source(name: str) -> str:
+        path = TEMPLATE_DIR / name
+        # The support block is optional: only one of the two directories has it.
+        return path.read_text(encoding="utf-8").rstrip() if path.exists() or "support" not in name else ""
+
+    values |= {
+        "SUPPORT": source("support.html"),
+        "README_SUPPORT": f"\n{source('support.md')}\n" if source("support.md") else "",
+        "README_TABLES": readme_tables(sections),
+        "RENAMES": "\n".join(
+            f"- **{r['name']}**: {' → '.join(map(pretty_legal, r['former_names'] + [r['legal_name']]))}"
+            for r in records if "former_names" in r),
+        "CSS": f"{source('site.css')}\n{source('support.css')}".rstrip(),
+        "JS": source("site.js"),
+        "JSON_LD": json_ld(records, values["DESCRIPTION"], last_updated),
+        "SITE_TABLES": site_tables(sections, today),
+        "SERVICE_OPTIONS": options((s, SERVICE_LABELS[s]) for s in sorted(services, key=SERVICE_LABELS.get)),
+        "CITY_OPTIONS": options((c, f"{c} ({n})") for c, n in sorted(cities.items())),
+        "LLMS_LIST": "\n".join(
+            f"\n## {title}\n\n" + "\n".join(
+                f"- [{r['name']}]({r.get('website', SITE_URL + '#' + r['id'])}): "
+                + "; ".join(filter(None, [
+                    r.get("specialty", "").rstrip("."),
+                    ", ".join(shorten(r.get("office_cities", []), MAX_CITIES)[0]),
+                    "org.nr " + r["org_nr"] if "org_nr" in r else "",
+                    "" if r["verification"] == "verified" else r["verification"]]))
+                for r in rows)
+            for _, title, _, rows in sections),
+    }
+
+    def fill(name: str) -> str:
+        return render(source(name), values) + "\n"
+
+    exports = {
+        "generated": last_updated,
+        "count": len(records),
+        "license": "CC BY 4.0",
+        "attribution": "Started in 2023 by Ahmad Abdur Rehman (https://ahmad.science/).",
+        "source_repository": f"https://github.com/{REPO}",
+        "related_dataset": f"https://github.com/{SIBLING_REPO}",
+        "methodology": f"https://github.com/{REPO}/blob/main/docs/methodology.md",
+        "companies": records,
+    }
+    return {
+        ROOT / "README.md": fill("README.md.tmpl"),
+        ROOT / "site" / "index.html": fill("site.html.tmpl"),
+        ROOT / "site" / "llms.txt": fill("llms.txt.tmpl"),
+        ROOT / "site" / "sitemap.xml": (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"  <url><loc>{SITE_URL}</loc><lastmod>{last_updated}</lastmod></url>\n</urlset>\n"),
+        ROOT / "export" / "README.md": fill("export.md.tmpl"),
+        ROOT / "export" / "companies.csv": csv_text(records),
+        ROOT / "export" / "companies.json": json.dumps(exports, indent=2, ensure_ascii=False) + "\n",
+        ROOT / "export" / "companies.yaml": "\n".join(yaml_lines(exports, 0)) + "\n",
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="fail if any generated file is out of date")
-    parser.add_argument("--today", help="override today's date (YYYY-MM-DD)")
+    parser.add_argument("--today", type=date.fromisoformat, default=date.today(), help="override today (YYYY-MM-DD)")
     args = parser.parse_args()
 
-    today = date.fromisoformat(args.today) if args.today else date.today()
-    records = load_companies()
-    if not records:
-        sys.exit("no company records found")
-
-    with_office = [r for r in records if r.get("office_in_norway")]
-    without_office = [r for r in records if not r.get("office_in_norway")]
-    with_org = [r for r in records if r.get("org_nr")]
-    # "Publishing a headcount" means the company states the figure itself. Many
-    # more rows carry a registry figure, which is a different claim.
-    with_employees = [r for r in records if r.get("employees_total") is not None]
-    with_any_headcount = [r for r in records if r.get("employees_total") is not None or r.get("brreg_employees") is not None]
-    with_staff = [r for r in records if in_house_staff(r) is not None]
-    confirmed_staff = [r for r in records if r.get("security_staff_basis") in {"company-site", "attestation"}]
-    estimated_staff = [r for r in records if r.get("security_staff_basis") == "estimate"]
-    # A source refresh need not imply a full review of the listing.
-    last_verified = max(r["last_verified"] for r in records)
-    last_updated = max(last_verified, max(s["checked"] for r in records for s in r["sources"]))
-    # The build output must depend only on the data, not on the day it runs, or
-    # `--check` would report every checkout as stale the next morning.
-    generated = last_updated
-    tag_use: dict[str, int] = {}
-    for record in records:
-        for capability in record.get("capabilities") or []:
-            tag_use[capability] = tag_use.get(capability, 0) + 1
-
-    counts = {
-        "TOTAL": len(records),
-        "WITH_OFFICE": len(with_office),
-        "WITH_ORG_NR": len(with_org),
-        "WITH_EMPLOYEES": len(with_employees),
-        "WITH_ANY_HEADCOUNT": len(with_any_headcount),
-        "WITH_STAFF": len(with_staff),
-        "CONFIRMED_STAFF": len(confirmed_staff),
-        "PUBLISHED_STAFF": sum(1 for r in records if r.get("security_staff_basis") == "company-site"),
-        "ATTESTED_STAFF": sum(1 for r in records if r.get("security_staff_basis") == "attestation"),
-        "ESTIMATED_STAFF": len(estimated_staff),
-        "CROWD_STAFF": sum(1 for r in records if r.get("security_staff_basis") == "crowd-platform"),
-        "UNKNOWN_STAFF": len(records) - len(with_staff),
-        "IN_HOUSE": sum(1 for r in records if r.get("delivery") == "in-house"),
-        "MIXED": sum(1 for r in records if r.get("delivery") == "mixed"),
-        "PARTNER": sum(1 for r in records if r.get("delivery") == "partner-network"),
-        "DELIVERY_UNKNOWN": sum(1 for r in records if r.get("delivery") in {None, "unknown"}),
-        "CAPABILITY_TAGS": len(tag_use),
-        "CAPABILITY_LINKS": sum(tag_use.values()),
-        "COUNT_PRIMARY": len(with_office),
-        "COUNT_SECONDARY": len(without_office),
-        "COUNT_NORWEGIAN": sum(1 for r in records if r["category"] == "norwegian"),
-        "COUNT_NORDIC": sum(1 for r in records if r["category"] == "nordic"),
-        "COUNT_INTERNATIONAL": sum(1 for r in records if r["category"] == "international"),
-        "LAST_UPDATED": last_updated,
-        "GENERATED": generated,
-        "REPO": REPO,
-        "SUPPORT_URL": f"https://github.com/{REPO}/issues/new?template=sponsorship.yml",
-        "EXPERIS_URL": "https://www.experis.no/nb/v%C3%A5re-tjenester/kompetanseomr%C3%A5der/cybersikkerhet",
-        "AUDIT_PATH": "docs/provider-review-2026-12-14.md",
-        "DISCLAIMER": DISCLAIMER,
-        "SITE_URL": SITE_URL,
-        # shields.io splits a badge on single dashes, so a date needs them doubled.
-        "LAST_UPDATED_BADGE": last_updated.replace("-", "--"),
-    }
-    counts["WITH_PARTNERS"] = counts["PARTNER"] + counts["MIXED"]
-    # A badge that reads "confirmed-0" looks broken rather than honest, so it is
-    # only drawn when there is something behind it.
-    counts["CONFIRMED_BADGE"] = (
-        "[![confirmed](https://img.shields.io/badge/confirmed%20by%20the%20company%20or%20a%20named%20person-"
-        f"{counts['CONFIRMED_STAFF']}-green)](#how-to-read-the-columns)"
-        if counts["CONFIRMED_STAFF"]
-        else "[![confirmed](https://img.shields.io/badge/confirmed%20by%20the%20company%20or%20a%20named%20person-none%20yet-lightgrey)](#how-to-read-the-columns)"
-    )
-
-    # ---- README -----------------------------------------------------------
-    readme_template = (TEMPLATE_DIR / "README.md.tmpl").read_text(encoding="utf-8")
-
-    renames = []
-    for record in records:
-        if record.get("former_names"):
-            history = " → ".join(record["former_names"] + [record.get("legal_name") or record["name"]])
-            renames.append(f"- **{record['name']}**: *{history}*")
-            if record.get("notes"):
-                # Keep the prose separate from the mechanical registry history, and
-                # use one arrow style throughout.
-                renames.append(f"  - {record['notes'].replace('->', '→')}")
-    rename_block = "\n".join(renames) if renames else "_No renames recorded yet._"
-
-    readme = readme_template
-    for key, value in counts.items():
-        readme = readme.replace("{{" + key + "}}", str(value))
-    readme = readme.replace("{{TABLE_PRIMARY}}", readme_table(with_office, today))
-    readme = readme.replace("{{TABLE_SECONDARY}}", readme_table(without_office, today))
-    readme = readme.replace("{{RENAMES}}", rename_block)
-
-    # ---- site -------------------------------------------------------------
-    site_template = (TEMPLATE_DIR / "site.html.tmpl").read_text(encoding="utf-8")
-    css = (TEMPLATE_DIR / "site.css").read_text(encoding="utf-8")
-    js = (TEMPLATE_DIR / "site.js").read_text(encoding="utf-8")
-    capability_options = "\n          ".join(
-        f'<option value="{slug}">{label}</option>'
-        for slug, label in sorted(CAPABILITY_LABELS.items(), key=lambda kv: kv[1])
-    )
-    stats = "\n      ".join([
-        stat_tile(counts["TOTAL"], "companies listed"),
-        stat_tile(counts["WITH_STAFF"], "staff figures incl. estimates"),
-        stat_tile(counts["CONFIRMED_STAFF"], "published or attested"),
-        stat_tile(counts["ESTIMATED_STAFF"], "labelled estimates"),
-        stat_tile(counts["UNKNOWN_STAFF"], "staff count still unknown"),
-        stat_tile(f"{counts['CAPABILITY_TAGS']}", "capability tags in use"),
-        stat_tile(counts["WITH_OFFICE"], "with Norwegian presence"),
-        stat_tile(counts["WITH_ANY_HEADCOUNT"], "with a headcount figure"),
-    ])
-
-    site = site_template
-    site = site.replace("{{CSS}}", css).replace("{{JS}}", js)
-    site = site.replace("{{TITLE}}", "Cybersecurity and information security companies in Norway")
-    site = site.replace("{{HEADLINE}}", "Cybersecurity companies in Norway")
-    site = site.replace(
-        "{{DESCRIPTION}}",
-        # Kept under about 155 characters so search results show it whole.
-        f"Open directory of {counts['TOTAL']} cybersecurity companies in Norway: in-house security staff, "
-        "capabilities and links to sources.",
-    )
-    site = site.replace(
-        "{{LEDE}}",
-        f"Explore {counts['TOTAL']} listings for cybersecurity and information security in "
-        "Norway: penetration testing, red teaming and security assessment, 24/7 SOC and incident response, "
-        "cloud and OT security, identity, forensics, governance and training. "
-        "Open a company name to check the sources and limits of each claim.",
-    )
-    # Structured data lets search engines and AI answer engines read the page as
-    # a dataset with a licence, a creator and downloadable files.
-    json_ld = {
-        "@context": "https://schema.org",
-        "@type": "Dataset",
-        "name": "Cybersecurity and information security companies in Norway",
-        "alternateName": ["Cybersikkerhetsselskaper i Norge", "Pentest companies in Norway"],
-        "description": (
-            f"A community-maintained directory of {counts['TOTAL']} cybersecurity and information "
-            "security providers serving Norway, with in-house staff counts, delivery models, capability tags "
-            "and links to sources."
-        ),
-        "url": SITE_URL,
-        "sameAs": f"https://github.com/{REPO}",
-        "keywords": [
-            "cybersecurity companies Norway", "pentest Norway", "penetration testing Norway",
-            "SOC Norway", "information security consultancy Norway", "cybersikkerhet", "sikkerhetstesting",
-        ],
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "isAccessibleForFree": True,
-        "creator": {"@type": "Person", "name": "Ahmad Abdur Rehman", "url": "https://ahmad.science/"},
-        "dateModified": last_updated,
-        "spatialCoverage": {"@type": "Place", "name": "Norway"},
-        "distribution": [
-            {"@type": "DataDownload", "encodingFormat": fmt, "contentUrl": f"{SITE_URL}export/companies.{ext}"}
-            for ext, fmt in (("csv", "text/csv"), ("json", "application/json"), ("yaml", "application/yaml"))
-        ],
-    }
-    site = site.replace("{{JSON_LD}}", json.dumps(json_ld, ensure_ascii=False, indent=2).replace("</", "<\\/"))
-    site = site.replace("{{STATS}}", stats)
-    site = site.replace("{{CAPABILITY_OPTIONS}}", capability_options)
-    ranks = {record["id"]: index for index, record in enumerate(records)}
-    site = site.replace("{{ROWS_PRIMARY}}", site_rows(with_office, today, ranks))
-    site = site.replace("{{ROWS_SECONDARY}}", site_rows(without_office, today, ranks))
-    for key, value in counts.items():
-        site = site.replace("{{" + key + "}}", str(value))
-
-    # ---- exports ----------------------------------------------------------
-    field_order = [
-        "id", "name", "legal_name", "website", "category", "org_nr", "office_in_norway", "office_cities",
-        "security_staff", "security_staff_basis", "security_staff_is_minimum", "security_staff_scope",
-        "security_staff_source", "security_staff_note",
-        "employees_total", "employees_source", "employees_note", "employees_as_of", "brreg_employees",
-        "brreg_employees_as_of",
-        "delivery", "delivery_source", "delivery_note",
-        "specialty", "capabilities", "certifications", "founded", "former_names", "notes",
-        "verification", "last_verified", "verified_by", "sources",
-    ]
-    rows = [flat_row(r) for r in records]
-    buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=field_order, extrasaction="ignore", lineterminator="\n")
-    writer.writeheader()
-    for row in rows:
-        writer.writerow(row)
-    csv_text = buffer.getvalue()
-
-    metadata = {
-        "generated": generated,
-        "last_verified": last_verified,
-        "count": len(records),
-        "license": "CC BY 4.0",
-        "attribution": "Started in 2023 by Ahmad Abdur Rehman (https://ahmad.science/, https://www.linkedin.com/in/ahmadscience/) as a list of penetration testing companies in Norway. Continued as an open dataset covering cybersecurity and information security companies.",
-        "source_repository": f"https://github.com/{REPO}",
-        "provider_review": f"https://github.com/{REPO}/blob/main/{counts['AUDIT_PATH']}",
-        "methodology": "https://github.com/" + REPO + "/blob/main/docs/methodology.md",
-        "notes": [
-            DISCLAIMER,
-            f"Suggest a correction at https://github.com/{REPO}/issues/new?template=update-company.yml",
-            "Missing security_staff means unknown. Exclude crowd-platform figures from employee counts.",
-            "whenever security_staff is set, security_staff_basis says what kind of claim it is: "
-            "company-site (published by the company), attestation (vouched for first-hand), estimate "
-            "(the maintainer's guarded estimate, the weakest basis) or crowd-platform (a researcher pool, not staff).",
-            "security_staff is never taken from Enhetsregisteret: brreg_employees is a whole-entity headcount and "
-            "cannot be split into security and non-security staff.",
-            "delivery says whether the Norwegian work is done by the company's own staff, mixed, or resold to a "
-            "partner network; null or unknown means it was not established.",
-            "capabilities summarise services described in the sources, and specialty is a plain-language summary.",
-            "office_in_norway is false only when no Norwegian entity was found, not when staff are absent.",
-            "brreg_* fields come from Enhetsregisteret, the Norwegian register of legal entities.",
-        ],
-    }
-    json_text = json.dumps({**metadata, "companies": records}, indent=2, ensure_ascii=False) + "\n"
-
-    yaml_text = "\n".join(yaml_lines({**metadata, "companies": [
-        {**{key: r[key] for key in field_order if key in r}, **{k: v for k, v in r.items() if k not in field_order}}
-        for r in records
-    ]}, 0)) + "\n"
-
-    exports_readme = f"""# Exports
-
-Generated from [`data/companies/`](../data/companies) by `scripts/build.py`. Do not edit by hand.
-
-| File | Contents |
-| --- | --- |
-| `companies.csv` | One row per company, lists joined with `; `. |
-| `companies.json` | Same records, plus metadata. |
-| `companies.yaml` | Same as JSON, in YAML. |
-
-**Attribution (required by the licence):** this dataset was started in 2023 by
-[Ahmad Abdur Rehman](https://ahmad.science/) ([LinkedIn](https://www.linkedin.com/in/ahmadscience/))
-as a list of penetration testing companies in Norway, and is published under [CC BY 4.0](../LICENSE).
-If you reuse it, credit the author and link to <https://github.com/{REPO}>.
-
-{DISCLAIMER}
-
-[Suggest a correction](https://github.com/{REPO}/issues/new?template=update-company.yml).
-Check `security_staff_basis` before comparing figures. Missing values mean unknown.
-A figure can be
-`company-site` (published), `attestation` (vouched for first-hand), `estimate` (the maintainer's
-guarded estimate) or `crowd-platform` (a researcher pool, not staff). Registry headcounts live in
-`brreg_employees` and are never presented as security staff. `delivery` is `in-house`, `mixed`,
-`partner-network` or `unknown`. `capabilities` summarise services described in the sources and `specialty` is a
-plain-language summary. `office_in_norway` is `false` only when no Norwegian entity was found.
-
-Dataset version: {last_updated}.
-"""
-
-    outputs = {
-        ROOT / "README.md": readme,
-        SITE_DIR / "index.html": site,
-        EXPORT_DIR / "companies.csv": csv_text,
-        EXPORT_DIR / "companies.json": json_text,
-        EXPORT_DIR / "companies.yaml": yaml_text,
-        EXPORT_DIR / "README.md": exports_readme,
-        SITE_DIR / "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n",
-        SITE_DIR / "sitemap.xml": (
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            f"  <url><loc>{SITE_URL}</loc><lastmod>{last_updated}</lastmod></url>\n"
-            "</urlset>\n"
-        ),
-    }
-
-    if args.check:
-        stale = []
-        for path, content in outputs.items():
-            existing = path.read_text(encoding="utf-8") if path.exists() else None
-            if existing != content:
-                stale.append(path.relative_to(ROOT))
-        if stale:
-            print("generated files are out of date:")
-            for path in stale:
-                print(f"  - {path}")
-            print("\nrun: python3 scripts/build.py")
-            return 1
-        print(f"generated files are up to date ({len(outputs)} files)")
-        return 0
-
-    for path, content in outputs.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
-        print(f"wrote {path.relative_to(ROOT)}")
-    print(f"\n{len(records)} companies · {counts['WITH_OFFICE']} with a Norwegian office · "
-          f"{counts['WITH_STAFF']} with an in-house staff count "
-          f"({counts['CONFIRMED_STAFF']} confirmed, {counts['ESTIMATED_STAFF']} estimated) · "
-          f"crowd pools: {counts['CROWD_STAFF']} · {counts['UNKNOWN_STAFF']} still unknown · "
-          f"{counts['PARTNER']} partner-sourced, {counts['MIXED']} mixed, {counts['IN_HOUSE']} in-house · "
-          f"{counts['CAPABILITY_TAGS']} capability tags used")
+    files = outputs(load_companies(), args.today)
+    stale = [path for path, content in files.items()
+             if not path.exists() or path.read_text(encoding="utf-8") != content]
+    for path in stale:
+        if not args.check:
+            path.write_text(files[path], encoding="utf-8")
+        print(f"{'stale' if args.check else 'wrote'} {path.relative_to(ROOT)}")
+    if args.check and stale:
+        print("run: python3 scripts/build.py")
+        return 1
+    print(f"{len(files)} generated files are up to date")
     return 0
 
 

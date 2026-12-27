@@ -3,26 +3,27 @@
   "name": "Cobalt",
   "website": "https://www.cobalt.io",
   "category": "international",
+  "pentest_list": true,
   "office_in_norway": false,
-  "office_cities": [],
   "delivery": "partner-network",
   "delivery_source": "https://www.cobalt.io",
   "delivery_note": "Testing can draw on external researchers. This describes the platform model and does not exclude internal staff.",
   "specialty": "Platform for penetration testing, red teaming and automated testing with a network of external specialists.",
-  "capabilities": [
+  "services": [
     "penetration-testing",
     "red-teaming",
     "crowdsourced-testing",
     "vulnerability-assessment",
-    "automated-pentesting"
+    "automated-pentesting",
+    "application-security"
   ],
   "certifications": [
     "ISO 27001"
   ],
   "notes": "Cobalt (cobalt.io) is a crowdsourced pentest platform with no Norwegian entity. Note that an unrelated Norwegian company, COBALT AS (org.nr 924359005, Oslo), shares the name and must not be confused with it.",
   "verification": "partial",
-  "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "last_verified": "2026-12-27",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/",
@@ -39,8 +40,7 @@
     {
       "url": "https://www.cobalt.io",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://www.cobalt.io/services",
@@ -50,8 +50,7 @@
     {
       "url": "https://www.cobalt.io/about",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "The 500+ figure describes a network of vetted testers."
+      "checked": "2026-12-14"
     }
   ]
 }

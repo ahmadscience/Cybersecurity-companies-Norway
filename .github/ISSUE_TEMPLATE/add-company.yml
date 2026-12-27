@@ -1,5 +1,5 @@
 name: Add a company
-description: Suggest a cybersecurity or information security provider that should be on the list
+description: Suggest a company that sells security work in Norway
 title: "Add company: "
 labels: ["new company"]
 body:
@@ -12,12 +12,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for adding a company. **Every number needs a source URL**: a row with no evidence
-        cannot be merged, because the value of this list is that its facts can be checked.
-
-        If you know the company belongs on the list but cannot verify the details, that is still
-        useful: submit it and answer "I could not find this" where that is the case. A clearly
-        labelled unknown beats a guess.
+        Facts need a public source. If you cannot find something, leave it out or say so.
 
   - type: input
     id: name
@@ -51,7 +46,7 @@ body:
   - type: dropdown
     id: office
     attributes:
-      label: Does it have an office in Norway?
+      label: Is it registered or located in Norway?
       description: "Yes requires a registered Norwegian entity or a Norwegian address published by the company. 'No' only means no Norwegian entity was found."
       options:
         - "Yes: registered Norwegian entity or published Norwegian address"
@@ -63,21 +58,8 @@ body:
   - type: input
     id: cities
     attributes:
-      label: Norwegian cities, if any
+      label: Where in Norway?
       placeholder: Oslo, Bergen
-    validations:
-      required: false
-
-  - type: input
-    id: staff
-    attributes:
-      label: In-house security staff, and where that figure comes from
-      description: |
-        The number of cybersecurity people on the company's own payroll, and the URL. Only if the
-        company publishes a count or you can vouch for it first-hand: most do not publish one, so
-        leaving this empty is normal. A registry headcount is not a security staff count, and the
-        build refuses it as one.
-      placeholder: "12, https://example.no/om-oss"
     validations:
       required: false
 
@@ -85,7 +67,7 @@ body:
     id: employees
     attributes:
       label: Employees (whole company), and where that figure comes from
-      description: "Give the number and the URL. This is a whole-company headcount, not a security staff count."
+      description: "The number and the URL. Count the whole company."
       placeholder: "170, https://example.no/om-oss"
     validations:
       required: false
@@ -95,23 +77,22 @@ body:
     attributes:
       label: How is the Norwegian work delivered?
       description: |
-        This is the column that separates a provider from a reseller: a services page looks the same
-        either way. Say how you know in the evidence field below.
+        Say how you know under Sources.
       options:
-        - "In-house: the company's own employees do the work"
-        - "Mixed: mostly own staff, with subcontractors for peaks or specialisms"
-        - "Partner network: no real delivery team here, the work is resold or subcontracted"
+        - "Own employees"
+        - "Own employees and subcontractors"
+        - "Partners or subcontractors"
         - "Not established"
     validations:
       required: true
 
   - type: textarea
-    id: capabilities
+    id: services
     attributes:
-      label: Capability tags
+      label: Services
       description: |
-        Pick from this list, one per line, and only what the company itself publishes. Grouped for
-        reading only: penetration-testing, red-teaming, purple-teaming, social-engineering,
+        One per line, and only what the company describes on its own pages:
+        penetration-testing, red-teaming, purple-teaming, social-engineering,
         vulnerability-assessment, vulnerability-management, automated-pentesting,
         attack-surface-management, bug-bounty-platform, crowdsourced-testing, physical-security,
         crypto-blockchain-audit, ai-security, application-security, api-security, mobile-security, code-review,
@@ -131,7 +112,7 @@ body:
     id: specialty
     attributes:
       label: Speciality, in one factual line
-      description: What is this company actually known for? Plain language, no marketing.
+      description: What the company does, in plain language.
       placeholder: "OT security specialist for industry and energy"
     validations:
       required: false
@@ -142,7 +123,7 @@ body:
       label: Sources
       description: One URL per line, and say which claim each source supports.
       placeholder: |
-        https://example.no/om-oss (headcount, staff count and capabilities)
+        https://example.no/om-oss (headcount and services)
         https://data.brreg.no/enhetsregisteret/api/enheter/999999999 (registration and address)
     validations:
       required: true
@@ -151,7 +132,7 @@ body:
     id: notes
     attributes:
       label: Anything else
-      description: Renames, acquisitions, current names, or anything a reader needs to interpret the entry.
+      description: Renames, acquisitions or anything else a reader should know.
     validations:
       required: false
 
@@ -159,7 +140,7 @@ body:
     id: affiliation
     attributes:
       label: Are you connected to this company?
-      description: Working for or with the company is welcome. Please disclose your connection.
+      description: You are welcome to add your own company.
       options:
         - "No"
         - "Yes: I work for or with this company"

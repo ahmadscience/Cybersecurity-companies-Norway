@@ -9,89 +9,69 @@
 <link rel="canonical" href="{{SITE_URL}}">
 <link rel="alternate" type="text/csv" href="export/companies.csv" title="Dataset as CSV">
 <link rel="alternate" type="application/json" href="export/companies.json" title="Dataset as JSON">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain text summary">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Cybersecurity companies in Norway">
+<meta property="og:site_name" content="{{HEADLINE}}">
 <meta property="og:url" content="{{SITE_URL}}">
 <meta property="og:title" content="{{TITLE}}">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:image" content="{{SITE_URL}}og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cybersecurity companies in Norway: an open directory with in-house security staff, capabilities and sources">
+<meta property="og:image:alt" content="{{HEADLINE}}: an open directory sorted by Norwegian location">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{{JSON_LD}}
-</script>
+<script type="application/ld+json">{{JSON_LD}}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23040708'/><text x='2' y='12' font-family='monospace' font-size='11' fill='%2339d353'>&gt;_</text></svg>">
 <style>
 {{CSS}}
 </style>
+<noscript><style>.detail-row { display: table-row !important; }</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#companies">skip to the list</a>
 
-<div class="term">
-  <div class="term-bar">
-    <span class="term-title">cybersec-norway :: {{TOTAL}} providers :: last updated {{LAST_UPDATED}}</span>
+<header class="term">
+  <div class="term-bar"><span class="term-title">{{TOTAL}} companies, last updated {{LAST_UPDATED}}</span></div>
+  <div class="hero wrap">
+    <h1 class="title">{{HEADLINE}}</h1>
+    <p class="lede">{{LEDE}}</p>
+    <p class="lede" lang="nb">{{LEDE_NB}}</p>
+    <p class="sibling">{{SIBLING_PITCH}} <a href="{{SIBLING_URL}}">{{SIBLING_HEADLINE}}</a></p>
+{{SUPPORT}}
+    <ul class="stats">
+      <li><span class="stat-value">{{WITH_OFFICE}}</span><span class="stat-label">with an entity or address in Norway</span></li>
+      <li><span class="stat-value">{{COUNT_NORWEGIAN}}</span><span class="stat-label">Norwegian companies</span></li>
+      <li><span class="stat-value">{{CITIES}}</span><span class="stat-label">municipalities covered</span></li>
+      <li><span class="stat-value">{{VERIFIED}}</span><span class="stat-label">fully verified rows</span></li>
+    </ul>
+    <p class="actions">
+      <a class="button button-primary" href="#companies">browse the list</a>
+      <a class="button" href="export/companies.csv">csv</a>
+      <a class="button" href="export/companies.json">json</a>
+      <a class="button" href="{{ISSUES}}update-company.yml">correct a listing</a>
+      <button class="button" type="button" id="palette-toggle">palette: paper</button>
+    </p>
   </div>
-
-  <header class="hero">
-    <div class="wrap">
-      <p class="prompt-line"><span class="prompt">$</span> find ./norway -type company -capability security --in-house</p>
-      <h1 class="title">Cybersecurity companies in Norway<span class="cursor"></span></h1>
-      <p class="lede">{{LEDE}}</p>
-      <p class="byline">
-        started 2023 by <a href="https://ahmad.science/">Ahmad Abdur Rehman</a> as a pentest list, widened here, maintained in the open
-      </p>
-
-      <aside class="support" aria-label="Maintainer affiliation and project support">
-        <a class="support-feature" href="{{EXPERIS_URL}}">
-          <span class="support-label">Maintainer affiliation</span>
-          <strong>Experis</strong>
-          <span>Cybersecurity in Norway ↗</span>
-        </a>
-        <div class="support-action">
-          <a href="{{SUPPORT_URL}}"><span aria-hidden="true">♡</span> Sponsor via GitHub</a>
-          <small>Opens a public inquiry. The maintainer works at Experis. Support has no influence on listings, figures or order.</small>
-        </div>
-      </aside>
-      <p class="buyer-note"><strong>Disclaimer.</strong> {{DISCLAIMER}}</p>
-      <p class="buyer-note"><strong>Before buying</strong>, confirm who will do the work, which tasks go to partners,
-        where data will be handled and what the contract covers. Check references and certification scope.</p>
-      <p class="buyer-note"><a href="https://github.com/{{REPO}}/blob/main/{{AUDIT_PATH}}">Read the provider review from 14 December 2026</a>.
-        No reviewed company page gave an exact current count of security practitioners in Norway.
-        Open the sources to check the scope of first-hand figures.</p>
-      <ul class="stats">
-        {{STATS}}
-      </ul>
-
-      <p class="hero-actions">
-        <a class="button button-primary" href="#companies">[ browse the list ]</a>
-        <a class="button" href="#notice-heading">[ how to read the data ]</a>
-        <a class="button" href="https://github.com/{{REPO}}/issues/new?template=update-company.yml">[ correct a listing ]</a>
-        <a class="button" href="export/companies.csv">[ csv ]</a>
-        <a class="button" href="export/companies.json">[ json ]</a>
-        <button class="button" type="button" id="palette-toggle">palette: paper</button>
-      </p>
-    </div>
-  </header>
-</div>
+</header>
 
 <main class="wrap">
-  <!-- The list leads and the reasoning follows: the caveats and the ordering rules
-       sit below the table. The hero links down to them so they stay reachable. -->
   <section class="panel" aria-labelledby="filters-heading">
     <h2 id="filters-heading" class="panel-heading">Filter</h2>
     <div class="controls">
       <div class="field field-search">
         <label for="search">search</label>
-        <input type="search" id="search" placeholder="company, city, speciality, org. no. or tag&hellip;" autocomplete="off">
+        <input type="search" id="search" placeholder="company, former name, org. no. or service" autocomplete="off">
       </div>
       <div class="field">
-        <label for="capability">capability</label>
-        <select id="capability">
-          <option value="">all capabilities</option>
-          {{CAPABILITY_OPTIONS}}
+        <label for="city">location</label>
+        <select id="city"><option value="">all of Norway</option>
+{{CITY_OPTIONS}}
+        </select>
+      </div>
+      <div class="field">
+        <label for="service">service</label>
+        <select id="service"><option value="">all services</option>
+{{SERVICE_OPTIONS}}
         </select>
       </div>
       <div class="field">
@@ -99,199 +79,64 @@
         <select id="verification">
           <option value="">any status</option>
           <option value="verified">verified</option>
-          <option value="partial">partly verified</option>
+          <option value="partial">partial</option>
           <option value="unverified">unverified</option>
         </select>
       </div>
-      <div class="field field-reset">
-        <button class="button" type="button" id="reset">[ reset ]</button>
-      </div>
+      <button class="button" type="button" id="reset">reset</button>
     </div>
-
-    <div class="chips" role="group" aria-label="Filter shortcuts">
-      <button class="chip chip-filter is-active" type="button" data-filter="category" data-value="">all {{TOTAL}}</button>
-      <button class="chip chip-filter" type="button" data-filter="office" data-value="true">Norwegian registration or address {{WITH_OFFICE}}</button>
-      <button class="chip chip-filter" type="button" data-filter="staff" data-value="confirmed">published or attested {{CONFIRMED_STAFF}}</button>
-      <button class="chip chip-filter" type="button" data-filter="staff" data-value="known">all staff figures {{WITH_STAFF}}</button>
-      <button class="chip chip-filter" type="button" data-filter="staff" data-value="unknown">staff count unknown {{UNKNOWN_STAFF}}</button>
-      <button class="chip chip-filter" type="button" data-filter="delivery" data-value="in-house">delivers in-house {{IN_HOUSE}}</button>
-      <button class="chip chip-filter" type="button" data-filter="delivery" data-value="partner">partner or mixed {{WITH_PARTNERS}}</button>
-      <button class="chip chip-filter" type="button" data-filter="headcount" data-value="true">has headcount figure {{WITH_ANY_HEADCOUNT}}</button>
-      <button class="chip chip-filter" type="button" data-filter="category" data-value="norwegian">norwegian {{COUNT_NORWEGIAN}}</button>
-      <button class="chip chip-filter" type="button" data-filter="category" data-value="nordic">nordic {{COUNT_NORDIC}}</button>
-      <button class="chip chip-filter" type="button" data-filter="category" data-value="international">international {{COUNT_INTERNATIONAL}}</button>
+    <div class="chips" role="group" aria-label="Where the company is based">
+      <button class="chip chip-filter is-active" type="button" aria-pressed="true" data-value="">all {{TOTAL}}</button>
+      <button class="chip chip-filter" type="button" aria-pressed="false" data-value="norwegian">norwegian {{COUNT_NORWEGIAN}}</button>
+      <button class="chip chip-filter" type="button" aria-pressed="false" data-value="nordic">nordic {{COUNT_NORDIC}}</button>
+      <button class="chip chip-filter" type="button" aria-pressed="false" data-value="international">international {{COUNT_INTERNATIONAL}}</button>
+      <button class="chip chip-filter" type="button" aria-pressed="false" data-value="abroad">no entity found {{COUNT_ABROAD}}</button>
     </div>
-
-    <p class="result-count" id="result-count" role="status" aria-live="polite">showing {{TOTAL}} of {{TOTAL}} companies</p>
+    <p class="result-count" id="result-count" role="status">showing {{TOTAL}} of {{TOTAL}} companies</p>
   </section>
 
-  <section id="companies">
-    <div id="tier-primary">
-      <h2 class="section-heading"><span class="prompt">&gt;</span> Norwegian registration or address <span class="count">{{COUNT_PRIMARY}}</span></h2>
-      <div class="table-scroll">
-        <table class="companies" id="table-primary">
-          <caption class="visually-hidden">Cybersecurity providers with a registered Norwegian presence, ordered by confirmed in-house security staff, then estimates, then employees</caption>
-          <colgroup>
-            <col class="col-company"><col class="col-num"><col class="col-num"><col class="col-office">
-            <col class="col-delivery"><col class="col-services"><col class="col-org"><col class="col-verified">
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col" data-key="name"><button type="button" class="sort">Company</button></th>
-              <th scope="col" data-key="staff" class="num-col"><button type="button" class="sort">In-house security staff</button></th>
-              <th scope="col" data-key="employees" class="num-col"><button type="button" class="sort">Employees</button></th>
-              <th scope="col" data-key="office"><button type="button" class="sort">Office in Norway</button></th>
-              <th scope="col" data-key="delivery"><button type="button" class="sort">Delivery</button></th>
-              <th scope="col" data-key="capabilities"><button type="button" class="sort">Speciality and capabilities</button></th>
-              <th scope="col" data-key="org"><button type="button" class="sort">Org. no. / founded</button></th>
-              <th scope="col" data-key="verified" class="num-col"><button type="button" class="sort">Last updated</button></th>
-            </tr>
-          </thead>
-          <tbody>
-            {{ROWS_PRIMARY}}
-          </tbody>
-        </table>
-      </div>
-    </div>
+  <div id="companies">
+{{SITE_TABLES}}
+  </div>
 
-    <div id="tier-secondary" class="tier-secondary">
-      <h2 class="section-heading"><span class="prompt">&gt;</span> no Norwegian registration or address established <span class="count">{{COUNT_SECONDARY}}</span></h2>
-      <p class="tier-note">
-        Confirm the contracting entity, support hours and delivery location with each provider.
-      </p>
-      <div class="table-scroll">
-        <table class="companies" id="table-secondary">
-          <caption class="visually-hidden">Cybersecurity providers with no Norwegian entity found, ordered by confirmed in-house security staff, then estimates, then employees</caption>
-          <colgroup>
-            <col class="col-company"><col class="col-num"><col class="col-num"><col class="col-office">
-            <col class="col-delivery"><col class="col-services"><col class="col-org"><col class="col-verified">
-          </colgroup>
-          <thead>
-            <tr>
-              <th scope="col" data-key="name"><button type="button" class="sort">Company</button></th>
-              <th scope="col" data-key="staff" class="num-col"><button type="button" class="sort">In-house security staff</button></th>
-              <th scope="col" data-key="employees" class="num-col"><button type="button" class="sort">Employees</button></th>
-              <th scope="col" data-key="office"><button type="button" class="sort">Office in Norway</button></th>
-              <th scope="col" data-key="delivery"><button type="button" class="sort">Delivery</button></th>
-              <th scope="col" data-key="capabilities"><button type="button" class="sort">Speciality and capabilities</button></th>
-              <th scope="col" data-key="org"><button type="button" class="sort">Org. no. / founded</button></th>
-              <th scope="col" data-key="verified" class="num-col"><button type="button" class="sort">Last updated</button></th>
-            </tr>
-          </thead>
-          <tbody>
-            {{ROWS_SECONDARY}}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <p class="table-note">
-      <span class="unknown">??</span> means no in-house staff count has been established yet, and the row carries a button to send one in.
-      <span class="key"><span class="dot dot-fresh"></span> updated within 6 months</span>
-      <span class="key"><span class="dot dot-aging"></span> 6-12 months</span>
-      <span class="key"><span class="dot dot-stale"></span> over 12 months</span>
+  <section class="panel prose" aria-labelledby="about-heading">
+    <h2 id="about-heading" class="panel-heading">About this list</h2>
+    <h3>Which companies are included?</h3>
+    <p>{{SCOPE}} Each company's own pages must describe the service, and its location is checked in
+      <a href="https://data.brreg.no/enhetsregisteret/api/docs/index.html">Enhetsregisteret</a>, the Norwegian
+      register of legal entities. Rows that fall short are marked partial or unverified. {{HISTORY}}</p>
+    <h3>How is the list ordered?</h3>
+    <p>By Norwegian location. Companies with an entity or address in Norway come first: Norwegian companies,
+      then Nordic groups, then international groups. Within each group the order is A to Z. Size and
+      sponsorship do not count, and this is not a quality ranking.</p>
+    <h3>Where in Norway are they?</h3>
+    <p>The most common locations are {{TOP_CITIES}}. A location means a registered workplace for the whole
+      company. Ask where the security team sits.</p>
+    <h3>What do they offer?</h3>
+    <p>The most common services are {{TOP_SERVICES}}.</p>
+    <h3>How reliable is it?</h3>
+    <p>Open a company name to see its sources and the date each was checked. Employee numbers cover the whole
+      company, not the security team. Data collection used AI-assisted tools and some facts will be out of
+      date. A listing is not an endorsement. The maintainer works at Experis, which is listed.</p>
+    <h3>What should I ask before buying?</h3>
+    <p>Who does the work, where they sit, which parts go to partners, and what any certificate covers.</p>
+    <p class="actions">
+      <a class="button button-primary" href="{{ISSUES}}add-company.yml">add a company</a>
+      <a class="button" href="{{ISSUES}}dispute-figure.yml">dispute a claim</a>
+      <a class="button" href="{{ISSUES}}remove-company.yml">ask to be removed</a>
+      <a class="button" href="https://github.com/{{REPO}}/blob/main/docs/methodology.md">methodology</a>
+      <a class="button" href="https://github.com/{{REPO}}">repository</a>
     </p>
-  </section>
-
-  <section class="panel" aria-labelledby="order-heading">
-    <h2 id="order-heading" class="panel-heading">How the list is ordered</h2>
-    <ol class="order-list">
-      <li>A Norwegian registration or published address puts a provider in the first group. Check whether the office is staffed.</li>
-      <li><strong>In-house security staff is the primary signal.</strong> Companies whose count is confirmed sort above those with an estimate, which sort above those where nothing could be established. Within each group, more staff sorts higher. A crowdsourced researcher pool is not a payroll, so those rows sort below every company with staff. Unknown shows <span class="unknown">??</span> rather than a guess.</li>
-      <li><strong>Employees: the secondary signal</strong>, used where staff counts tie or are missing.</li>
-      <li><strong>A missing number is not a zero.</strong> A company with <span class="unknown">??</span> sorts below one with a number because no number has been established, which is a fact about what is known, not about its skill.</li>
-      <li><strong>The label matters as much as the number.</strong> <span class="chip chip-site">published</span> comes from the company itself; <span class="chip chip-attested">attested</span> from a named person vouching for it first-hand; those two are the confirmed ones. <span class="chip chip-estimated">estimated</span> is a guarded estimate by the maintainer, the weakest basis above unknown, and <span class="chip chip-crowd">crowd</span> is a researcher pool, not staff.</li>
-    </ol>
-    <p class="caveat">Fifteen security staff at a specialist boutique and fifteen inside a 4,000-person consultancy are very different propositions, and nothing here is ranked by quality. Read the columns, not the order.</p>
-  </section>
-
-  <section class="panel" aria-labelledby="delivery-heading">
-    <h2 id="delivery-heading" class="panel-heading">Why there is a delivery column</h2>
-    <div class="prose">
-      <p>
-        A lot of security work sold in Norway is not delivered by the company selling it. A services page
-        looks the same whether a firm has forty analysts on its own payroll or one account manager and a
-        subcontractor on speed dial, and the difference matters if you are buying incident response at
-        03:00 or want to know who is accountable when a test misses something.
-      </p>
-      <p>
-        So each row says how the work is delivered: <span class="chip chip-inhouse">in-house</span> when
-        the company's own employees do it, <span class="chip chip-mixed">mixed</span> when it is mostly
-        own staff with subcontractors for peaks or specialisms, and
-        <span class="chip chip-partner">partner-sourced</span> when the provider resells or subcontracts work. <span class="unknown">?</span> means we have not
-        established it, which says something about our research and nothing about the company. A partner
-        network is a legitimate way to buy: it is just a different thing to buy, and it should not be a
-        surprise after the contract is signed.
-      </p>
-    </div>
-  </section>
-
-  <section class="notice" aria-labelledby="notice-heading">
-    <h2 id="notice-heading" class="notice-heading">! read this before you rely on any number here</h2>
-    <ul>
-      <li>Open a company name to inspect sources and dates. A listing may be based on a company statement, registry record or contributor report. AI-assisted research and drafting can introduce errors.</li>
-      <li>A “confirmed” figure is published or attested and may lack independent verification. The maintainer works at Experis and supplied its figure. Digital Trust’s founder supplied its figure.</li>
-      <li><strong>The estimates are the weakest numbers here.</strong> They are labelled <span class="chip chip-estimated">estimated</span> everywhere they appear, and they can be replaced by a published figure or a named attestation at any time. A registry headcount is never used as a security staff count, because the registry reports whole entities.</li>
-      <li><strong>Order reflects available figures</strong>, and <strong>nothing here is a recommendation</strong>. No company is endorsed, ranked or paid for, and no vendor's work has been tested.</li>
-    </ul>
-  </section>
-
-  <section class="panel" aria-labelledby="method-heading">
-    <h2 id="method-heading" class="panel-heading">How this list is maintained</h2>
-    <div class="prose">
-      <p>
-        Every company has one JSON file in <code>data/companies/</code>. This page, the README and the
-        CSV and JSON exports are all generated from those files, so they cannot disagree with each other.
-      </p>
-      <p>
-        Norwegian office status, company registration numbers and registry headcounts come from
-        <a href="https://data.brreg.no/enhetsregisteret/api/docs/index.html">Enhetsregisteret</a>, the
-        Norwegian register of legal entities, which is open data. A headcount stated by the company
-        itself is marked <span class="chip chip-site">site</span>; a registry figure is marked
-        <span class="chip chip-registry">registry</span>; a staff count somebody vouched for first-hand is
-        marked <span class="chip chip-attested">attested</span>; and one the maintainer estimated from
-        market knowledge is marked <span class="chip chip-estimated">estimated</span>. Read the label
-        before the number.
-      </p>
-      <p>
-        Where the staff count is unknown the row says <span class="unknown">??</span>,
-        and automated checks flag records older than 12 months and reject those older than 24 months. Click any company name for its notes, its
-        capability tags and its sources.
-      </p>
-      <p>
-        Anyone can suggest a correction with a public source. Include the date, legal entity, location
-        and roles counted. Disclose any affiliation. Companies may withdraw a figure or their listing.
-        GitHub issues are public. Leave out confidential information.
-      </p>
-      <p class="contribute">
-        <a class="button button-primary" href="https://github.com/{{REPO}}/blob/main/CONTRIBUTING.md">[ add a company ]</a>
-        <a class="button" href="https://github.com/{{REPO}}/issues/new?template=dispute-figure.yml">[ dispute a figure ]</a>
-        <a class="button" href="https://github.com/{{REPO}}/issues/new?template=remove-company.yml">[ ask to be removed ]</a>
-        <a class="button" href="https://github.com/{{REPO}}">[ repository ]</a>
-      </p>
-    </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <p class="credit">
-      <strong>Started in 2023 by <a href="https://ahmad.science/">Ahmad Abdur Rehman</a>.</strong>
-      First published as a list of 39 penetration testing companies, expanded in the
-      <a href="https://ahmad.science/2025/05/06/50-selskaper-som-tilbyr-sikkerhetstesting-pentest-i-norge-2025-utgaven/">2025 edition</a>,
-      and widened here to cybersecurity and information security providers, still as an open dataset.
-    </p>
-    <p class="fine-print">
-      Data licensed <a href="https://github.com/{{REPO}}/blob/main/LICENSE">CC BY 4.0</a>, reuse it freely,
-      including commercially, with attribution. Code licensed
-      <a href="https://github.com/{{REPO}}/blob/main/LICENSE-CODE">MIT</a>.
-      Dataset version {{LAST_UPDATED}}; every row carries the date it was last checked.
-    </p>
-    <p class="hire">
-      Hiring security people, or scoping security work of your own?
-      <a class="button button-primary" href="https://www.linkedin.com/in/ahmadscience/" rel="me noopener">[ connect on linkedin ]</a>
-      <a class="button" href="https://ahmad.science/">[ ahmad.science ]</a>
-    </p>
+    <p>Started in 2023 by <a href="https://ahmad.science/">Ahmad Abdur Rehman</a>
+      (<a href="https://www.linkedin.com/in/ahmadscience/" rel="me noopener">LinkedIn</a>).
+      Related list: <a href="{{SIBLING_URL}}">{{SIBLING_HEADLINE}}</a>.</p>
+    <p>Data is <a href="https://github.com/{{REPO}}/blob/main/LICENSE">CC BY 4.0</a>, code is
+      <a href="https://github.com/{{REPO}}/blob/main/LICENSE-CODE">MIT</a>. Dataset version {{LAST_UPDATED}}.</p>
   </div>
 </footer>
 

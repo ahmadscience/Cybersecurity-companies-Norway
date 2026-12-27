@@ -13,29 +13,27 @@
   "delivery_source": "https://www.devtec.no/",
   "delivery_note": "The company describes itself as a consultancy and software house doing the identity work with its own people.",
   "specialty": "Identity and access management software and consulting for public and private organisations.",
-  "capabilities": [
+  "services": [
     "identity-access-management"
   ],
   "founded": "2017-11-13",
+  "former_names": [
+    "NORDIC IDENTITY SOLUTIONS AS"
+  ],
+  "notes": "The indexed company description supports IAM services. The interactive website did not expose a complete catalogue.",
   "verification": "partial",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.devtec.no/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     },
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/920015042",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     }
-  ],
-  "notes": "The indexed company description supports IAM services. The interactive website did not expose a complete catalogue.",
-  "brreg_employees_as_of": "2025-04-12",
-  "former_names": [
-    "NORDIC IDENTITY SOLUTIONS AS"
   ]
 }

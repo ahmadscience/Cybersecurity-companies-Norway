@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thank you for helping maintain this public directory. Sponsorship gives no control over
-        listings, ordering, staffing figures or reviews. This is a public conversation.
+        listings, order or reviews. This is a public conversation.
         Keep payment details, personal contact information and confidential terms out of the issue.
   - type: input
     id: organisation

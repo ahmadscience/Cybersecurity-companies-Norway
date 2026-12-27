@@ -7,17 +7,26 @@
   "org_nr": "915641938",
   "office_in_norway": true,
   "office_cities": [
-    "Stavanger"
+    "Stavanger",
+    "Bergen",
+    "Oslo",
+    "Trondheim"
   ],
+  "brreg_employees": 85,
+  "brreg_employees_as_of": "2026-12-15",
   "specialty": "Risk analysis, security advisory, preparedness and crisis exercises.",
-  "capabilities": [
+  "services": [
     "risk-management",
     "crisis-management",
     "tabletop-exercises"
   ],
+  "founded": "2015-06-22",
+  "former_names": [
+    "NEW PROACTIMA AS"
+  ],
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://www.proactima.no",
@@ -27,19 +36,12 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/915641938",
       "type": "registry",
-      "checked": "2026-12-14"
+      "checked": "2026-12-27"
     },
     {
       "url": "https://proactima.com/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "brreg_employees": 81,
-  "brreg_employees_as_of": "2026-09-14",
-  "founded": "2015-06-22",
-  "former_names": [
-    "NEW PROACTIMA AS"
   ]
 }

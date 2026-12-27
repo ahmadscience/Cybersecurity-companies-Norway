@@ -9,11 +9,17 @@
   "office_cities": [
     "Oslo"
   ],
+  "employees_total": 160,
+  "employees_source": "https://gritera.com/om-oss/",
+  "employees_note": "Over 160 employees across the wider group.",
+  "employees_as_of": "2026-12-14",
+  "brreg_employees": 35,
+  "brreg_employees_as_of": "2026-11-12",
   "delivery": "in-house",
   "delivery_source": "https://gritera.com/en/about-us/",
   "delivery_note": "The company describes its own advisers as the ones doing the work, and names them on the service pages.",
   "specialty": "Information security governance, identity, technical security and crisis exercises.",
-  "capabilities": [
+  "services": [
     "risk-management",
     "compliance",
     "identity-access-management",
@@ -22,9 +28,10 @@
     "vciso"
   ],
   "founded": "2023-10-04",
+  "notes": "Part of the Gritera group, alongside Gritera Advisory, Analytics and Quality; this is the entity that sells the security work.",
   "verification": "verified",
   "last_verified": "2026-12-14",
-  "verified_by": "Codex (AI-assisted public source review)",
+  "verified_by": "AI-assisted public source review",
   "sources": [
     {
       "url": "https://gritera.com/en/services/information-security/",
@@ -41,7 +48,7 @@
     {
       "url": "https://data.brreg.no/enhetsregisteret/api/enheter/832332402",
       "type": "registry",
-      "checked": "2026-12-14",
+      "checked": "2026-12-27",
       "note": "Registered purpose: services related to information security, including IT governance and cyber security"
     },
     {
@@ -57,15 +64,7 @@
     {
       "url": "https://gritera.com/tjenester/informasjonssikkerhet/",
       "type": "company-site",
-      "checked": "2026-12-14",
-      "note": "Service scope reviewed for the directory."
+      "checked": "2026-12-14"
     }
-  ],
-  "notes": "Part of the Gritera group, alongside Gritera Advisory, Analytics and Quality; this is the entity that sells the security work.",
-  "brreg_employees": 35,
-  "brreg_employees_as_of": "2026-11-12",
-  "employees_total": 160,
-  "employees_source": "https://gritera.com/om-oss/",
-  "employees_as_of": "2026-12-14",
-  "employees_note": "Over 160 employees across the wider group."
+  ]
 }

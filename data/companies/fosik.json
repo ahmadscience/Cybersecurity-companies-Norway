@@ -1,0 +1,43 @@
+{
+  "id": "fosik",
+  "name": "FOSIK",
+  "legal_name": "FOSIK AS",
+  "website": "https://fosik.no",
+  "category": "norwegian",
+  "pentest_list": true,
+  "org_nr": "938602042",
+  "office_in_norway": true,
+  "office_cities": [
+    "Tromsø"
+  ],
+  "specialty": "Penetration testing, risk assessment and training from Tromsø.",
+  "services": [
+    "penetration-testing",
+    "risk-management",
+    "security-training"
+  ],
+  "founded": "2026-09-11",
+  "notes": "Founded in 2026. The registry shows no registered employees for this entity.",
+  "verification": "verified",
+  "last_verified": "2026-12-26",
+  "verified_by": "AI-assisted public source review",
+  "sources": [
+    {
+      "url": "https://data.brreg.no/enhetsregisteret/api/enheter/938602042",
+      "type": "registry",
+      "checked": "2026-12-27"
+    },
+    {
+      "url": "https://fosik.no/penetrasjonstest-tromso",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "penetration testing of networks, systems and web applications"
+    },
+    {
+      "url": "https://fosik.no/tjenester",
+      "type": "company-site",
+      "checked": "2026-12-26",
+      "note": "service list"
+    }
+  ]
+}

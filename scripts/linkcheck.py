@@ -2,7 +2,7 @@
 """Check every source URL in the dataset. Standard library only.
 
 Link rot is how a verified directory quietly becomes wrong, so this runs weekly
-and on every pull request.
+and on pull requests that touch company data.
 
 The important design decision: a 403 or 429 from a company site is **not** a
 broken link. Several perfectly healthy vendors (and the registry's own
@@ -13,7 +13,6 @@ failures count as broken.
 
 Usage:
     python3 scripts/linkcheck.py
-    python3 scripts/linkcheck.py --only-broken
     python3 scripts/linkcheck.py --json report.json
 """
 
@@ -21,20 +20,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import socket
 import sys
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from config import REPO
+
 ROOT = Path(__file__).resolve().parent.parent
 COMPANY_DIR = ROOT / "data" / "companies"
 
-USER_AGENT = (
-    "Mozilla/5.0 (compatible; Cybersecurity-companies-Norway-linkcheck/1.0; "
-    "+https://github.com/ahmadscience/Cybersecurity-companies-Norway)"
-)
+USER_AGENT = f"Mozilla/5.0 (compatible; linkcheck/1.0; +https://github.com/{REPO})"
 TIMEOUT = 25
 
 # Hosts that reliably answer bots are still worth marking, so a maintainer can
@@ -57,74 +54,58 @@ def probe(url: str) -> tuple[str, str, str]:
             return url, "blocked", f"HTTP {exc.code} (bots refused; verify by hand)"
         if exc.code in {404, 410}:
             return url, "broken", f"HTTP {exc.code}"
-        if 500 <= exc.code < 600:
-            return url, "warning", f"HTTP {exc.code} (server error, may be transient)"
         return url, "warning", f"HTTP {exc.code}"
     except urllib.error.URLError as exc:
-        reason = getattr(exc, "reason", exc)
-        if isinstance(reason, socket.gaierror):
-            return url, "broken", f"DNS failure: {reason}"
-        return url, "broken", f"connection failed: {reason}"
-    except (TimeoutError, socket.timeout):
+        return url, "broken", f"connection failed: {exc.reason}"
+    except TimeoutError:
         return url, "warning", "timed out"
     except Exception as exc:  # noqa: BLE001
         return url, "warning", f"{type(exc).__name__}: {exc}"
 
 
-def collect() -> list[tuple[str, str]]:
+def collect() -> list[tuple[str, set[str]]]:
     """Every unique source URL with the companies that rely on it."""
-    seen: dict[str, list[str]] = {}
+    seen: dict[str, set[str]] = {}
     for path in sorted(COMPANY_DIR.glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
-        urls = [s.get("url") for s in record.get("sources", []) if s.get("url")]
-        if record.get("website"):
-            urls.append(record["website"])
-        for field in ("employees_source", "security_staff_source", "delivery_source"):
-            if record.get(field):
-                urls.append(record[field])
-        for url in urls:
-            if url:
-                seen.setdefault(url, []).append(record["id"])
+        urls = [s["url"] for s in record["sources"]]
+        urls += [record.get(field) for field in ("website", "employees_source", "delivery_source")]
+        for url in filter(None, urls):
+            seen.setdefault(url, set()).add(record["id"])
     return sorted(seen.items())
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--only-broken", action="store_true", help="print only broken links")
     parser.add_argument("--json", help="also write a JSON report to this path")
-    parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
 
     urls = collect()
     if not urls:
         sys.exit("no source URLs found")
 
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(lambda item: probe(item[0]) + (item[1],), urls))
 
-    buckets: dict[str, list[tuple[str, str, list[str]]]] = {"broken": [], "blocked": [], "warning": [], "ok": []}
+    buckets: dict[str, list[tuple[str, str, set[str]]]] = {"broken": [], "blocked": [], "warning": [], "ok": []}
     for url, status, detail, owners in results:
         buckets[status].append((url, detail, owners))
 
-    if not args.only_broken:
-        for status in ("broken", "blocked", "warning"):
-            for url, detail, owners in buckets[status]:
-                print(f"{status.upper():8} {url} - {detail} (used by: {', '.join(sorted(set(owners)))})")
-        print()
+    for status in ("broken", "blocked", "warning"):
+        for url, detail, owners in buckets[status]:
+            print(f"{status.upper():8} {url}: {detail} (used by: {', '.join(sorted(owners))})")
 
-    print(f"checked {len(urls)} unique source URLs: "
+    print(f"\nchecked {len(urls)} unique source URLs: "
           f"{len(buckets['ok'])} ok, {len(buckets['blocked'])} blocked by bot filters, "
           f"{len(buckets['warning'])} warnings, {len(buckets['broken'])} broken")
 
     if buckets["broken"]:
-        print("\nBroken links need fixing. Replace the source or restore the claim:")
-        for url, detail, owners in buckets["broken"]:
-            print(f"  - {url} ({detail}) used by {', '.join(sorted(set(owners)))}")
+        print("Broken links need fixing. Replace the source or restore the claim.")
 
     if args.json:
         Path(args.json).write_text(
             json.dumps(
-                {status: [{"url": u, "detail": d, "companies": sorted(set(o))} for u, d, o in items]
+                {status: [{"url": u, "detail": d, "companies": sorted(o)} for u, d, o in items]
                  for status, items in buckets.items()},
                 indent=2,
                 ensure_ascii=False,
