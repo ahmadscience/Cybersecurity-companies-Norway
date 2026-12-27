@@ -2290,7 +2290,7 @@
       "office_cities": [
         "Oslo"
       ],
-      "specialty": "The website could not be verified. Current services and availability are unknown.",
+      "specialty": "Penetration testing, incident handling and digital investigation.",
       "services": [
         "penetration-testing",
         "vulnerability-assessment",
@@ -2301,7 +2301,7 @@
       "former_names": [
         "PETER NICOLAISEN HOLDING AS"
       ],
-      "notes": "Registry entity MILY SCIENTIFIC AS, Oslo (formerly PETER NICOLAISEN HOLDING AS). The company website refuses automated requests, so the services were taken from search engine excerpts of its own pages and need confirming by hand. The registered purpose of this entity is investment and property, and no page naming it as the one that delivers the tests has been read.",
+      "notes": "The company website refuses automated requests, so the services were taken from search engine excerpts of its own pages and need confirming by hand. The site states org. no. 926289055, which is MILY SCIENTIFIC AS in Enhetsregisteret. The registered purpose of that entity is investment and property.",
       "verification": "partial",
       "last_verified": "2026-12-27",
       "verified_by": "AI-assisted public source review",
@@ -2331,14 +2331,14 @@
         {
           "url": "https://www.mily.no/sikkerhetstesting",
           "type": "other",
-          "checked": "2026-12-26",
-          "note": "search engine excerpt of the company's own page, page not opened: penetration testing and vulnerability analysis"
+          "checked": "2026-12-27",
+          "note": "search engine excerpt of the company's own page, page not opened: vulnerability analysis and penetration testing"
         },
         {
           "url": "https://www.mily.no/hendelsehandtering-cyberangrep-og-datainnbrudd",
           "type": "other",
-          "checked": "2026-12-26",
-          "note": "search engine excerpt of the company's own page, page not opened: incident handling"
+          "checked": "2026-12-27",
+          "note": "search engine excerpt of the company's own page, page not opened: incident handling, and org. no. 926289055"
         },
         {
           "url": "https://www.mily.no/digital-etterforskning",
@@ -5768,6 +5768,12 @@
           "url": "https://www.softwareone.com/nb-no/cloud-services/sikkerhet-i-sky",
           "type": "company-site",
           "checked": "2026-12-14"
+        },
+        {
+          "url": "https://www.softwareone.com/nb-no/digital-workplace-services/workplace-security/emea/managed-soc-service",
+          "type": "company-site",
+          "checked": "2026-12-27",
+          "note": "search engine excerpt of the company's own page, page not opened: managed SOC service, delivered from SOCs in Europe"
         }
       ]
     },

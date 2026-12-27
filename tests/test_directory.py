@@ -8,9 +8,11 @@ Standard library only, no network.
 import ast
 import contextlib
 import copy
+import errno
 import io
 import json
 import re
+import socket
 import sys
 import tempfile
 import unittest
@@ -136,6 +138,18 @@ class Refresh(unittest.TestCase):
 
 
 class LinkCheck(unittest.TestCase):
+    def test_no_answer_is_a_warning_but_a_dead_link_is_broken(self):
+        def status(error: Exception) -> str:
+            with mock.patch.object(linkcheck.urllib.request, "urlopen", side_effect=error):
+                return linkcheck.probe("https://example.no")[1]
+
+        failure = linkcheck.urllib.error.URLError
+        self.assertEqual(status(failure(TimeoutError("timed out"))), "warning")
+        self.assertEqual(status(failure(OSError(errno.ENETUNREACH, "unreachable"))), "warning")
+        self.assertEqual(status(failure(ConnectionRefusedError())), "broken")
+        self.assertEqual(status(failure(socket.gaierror(-2, "Name or service not known"))), "broken")
+        self.assertEqual(status(linkcheck.urllib.error.HTTPError("", 404, "", {}, None)), "broken")
+
     def test_unreachable_links_get_a_second_attempt(self):
         failed, gone = ("broken", "connection failed: x"), ("broken", "HTTP 404")
         answers = {"up": [failed, ("ok", "HTTP 200")], "down": [failed, failed], "gone": [gone]}
