@@ -102,7 +102,8 @@ listed one, `org_nr_is_acquirer` is set and the acquirer's history is left out.
 ## How facts are collected
 
 - `enrich_brreg.py` reads names, addresses, workplaces and headcount from Enhetsregisteret and reports
-  deleted, bankrupt or closing entities.
+  deleted, bankrupt or closing entities. It runs on a schedule and proposes changes for a person to
+  review. Nothing is published without that review.
 - `fetch_signals.py` finds relevant sentences on company pages. It never writes data.
 - `validate.py` checks every record against the schema and the rules above.
 - `linkcheck.py` tests every source link each week.

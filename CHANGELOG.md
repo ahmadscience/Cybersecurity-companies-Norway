@@ -4,6 +4,10 @@ Editions follow the blog-list lineage: the 2023 pentest list, the 2025 update, t
 now the wider cybersecurity directory. Corrections are listed because a directory's corrections are
 its most useful output.
 
+## Unreleased
+
+- Every company is compared with Enhetsregisteret once a month. Changes are proposed for review.
+
 ## 2026.2: Norwegian location first
 
 105 companies. The list and the
